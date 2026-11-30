@@ -310,13 +310,13 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const train = trainOn(prog.mods);
   const hero = !train ? html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Suivi nutrition</div>
-      <h1>${name ? name + " : ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
+      <h1>${name ? name + " : " : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil.</p>
     </div>` : html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Bloc ${ps.block} — ${block.n}</div>
-      <h1>${titreGrille ? (name ? name + ", " : "") + titreGrille
-        : next ? (name ? name + ", " : "") + "prochaine séance : " + next.s.t.toLowerCase() : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
+      <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? titreGrille
+        : next ? "prochaine séance : " + next.s.t.toLowerCase() : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">${ps.wib === 4 ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
       ${precision}

@@ -22,7 +22,9 @@ async def mdb_set(page, path, patch):
     await page.evaluate("([p, x]) => { const db = JSON.parse(localStorage.getItem('__mockdb') || '{}'); db[p] = { ...(db[p] || {}), ...x }; localStorage.setItem('__mockdb', JSON.stringify(db)); }", [path, patch])
 
 NEW_SK_RUGBY = ["sk_pied_place", "sk_offload", "sk_passe_sol"]
+NEW_SK_RUGBY2 = ["sk_pied_pression", "sk_touche_lancer", "sk_melee_placement"]
 NEW_SK_FOOT = ["sk_foot_controle", "sk_foot_frappe", "sk_foot_une_deux"]
+NEW_SK_FOOT2 = ["sk_foot_protection", "sk_foot_defense_1v1", "sk_foot_centre_reprise", "sk_foot_passe_longue", "sk_foot_interception", "sk_foot_remise_pression"]
 NEW_SK_HAND = ["sk_hand_tir", "sk_hand_reception"]
 NEW_SK_BASKET = ["sk_basket_tir", "sk_basket_closeout", "sk_basket_crossover"]
 NEW_EX = ["sdt_sumo", "trap_bar", "trap_bar_dyn", "good_morning", "floor_press", "dc_incline_barre", "rowing_pendlay", "rowing_tbar", "tractions_neutre",
@@ -49,7 +51,9 @@ async def run():
             ok(r["nRug"] >= 16 and r["inRug"] == r["nRug"] and r["rugby7"] == r["nR7"] and r["nR7"] >= 15, "fiches technique rugby (XV et 7) : 13 + 3 du 3 novembre 2026", r)
             ok(set(NEW_SK_FOOT) <= set(r["foot"]) and set(NEW_SK_HAND) <= set(r["hand"]), "fiches technique football et handball (3 novembre 2026)", [r["foot"], r["hand"]])
             ok(set(NEW_SK_BASKET) <= set(r["basket"]), "fiches technique basket : tir en suspension, close-out, crossover (17 novembre 2026)", r["basket"])
+            ok(set(NEW_SK_FOOT2) <= set(r["foot"]), "fiches technique football : protection, défense 1 contre 1, centre-volée, passe longue, interception, pressing (30 novembre 2026)", r["foot"])
             ok(all(i in r["ids"] for i in NEW_SK_RUGBY), "nouvelles fiches rugby : coup de pied placé, passe après contact, passe du sol", r["ids"])
+            ok(all(i in r["ids"] for i in NEW_SK_RUGBY2), "lot n° 3 (30 novembre 2026) : jeu au pied de pression, lancer en touche, placement en mêlée", r["ids"])
             ok(not r["noRef"], "chaque fiche technique cite au moins une étude", r["noRef"])
             ok(r["inWeek"] == 0, "jamais de fiche technique tirée au sort pour la séance terrain de la semaine (rugby, football, handball, basket, 60 semaines)", r["inWeek"])
             ok(not r["hardNoWarn"] and r["hard"] >= 6, "chaque fiche avec contact porte son avertissement de sécurité", r)
@@ -76,6 +80,10 @@ async def run():
                 ciq: ["endive", "panais", "kiwi", "noisettes", "potiron", "poireau", "agneau", "clementine"].map((k) => [k, CONTENT.ING[k] && CONTENT.ING[k][7]]) }; }""")
             ok(all(x[1] and x[2] is True and x[3] is False for x in r2["ok"]), "3 recettes de novembre : de saison en automne, pas en été", r2["ok"])
             ok(all(isinstance(x[1], int) for x in r2["ciq"]), "ingrédients des recettes de saison reliés à la table Ciqual (code)", r2["ciq"])
+            r3 = await co.evaluate("""() => { const R = Object.fromEntries(RECETTES.map((x) => [x.id, x]));
+              const ids = ["salade_endives_poulet", "veloute_panais_noisettes"];
+              return ids.map((i) => [i, !!R[i], R[i] ? recSeason(R[i], "A") : null, R[i] ? recSeason(R[i], "H") : null, R[i] ? recSeason(R[i], "E") : null]); }""")
+            ok(all(x[1] and x[2] is True and x[3] is True and x[4] is False for x in r3), "2 recettes du 30 novembre 2026 : de saison en automne et en hiver, pas en été", r3)
             ok(r["hal"] == "veloute_potiron" and r["noel"] == "dinde_chataignes" and r["paques"] == "agneau_printemps", "recette du moment : Halloween, Noël, Pâques", r)
             ok(r["cdm_debut"] is False and r["cdm_fin"] == "pates_match", "grande compétition : pâtes de veille de match seulement la dernière semaine", r)
             ok(r["noel_veg"] != "dinde_chataignes" and r["nov"] is False, "client végétarien : pas de dinde à Noël ; hors événement, recette de saison", r)
@@ -107,7 +115,7 @@ async def run():
             ok(await tech.count() == 1, "écran terrain : onglet « Technique »")
             await tech.click(); await c.wait_for_timeout(300)
             n = await c.locator("button.tcard").count()
-            ok(n >= 13, "écran terrain : les fiches technique du rugby", n)
+            ok(n >= 16, "écran terrain : les fiches technique du rugby", n)
             await c.locator("button.tcard", has_text="Plaquage de face").click(); await c.wait_for_timeout(600)
             t = await c.inner_text("body")
             ok("Contact au bouclier" in t and "Sécurité" in t and "Jamais seul" in t, "fiche : niveau de contact et consignes de sécurité", t[:300])
@@ -125,7 +133,21 @@ async def run():
             await c.locator("button.tcard", has_text="Passe vissée").click(); await c.wait_for_timeout(500)
             t = await c.inner_text("body")
             ok("Sans contact" in t and "Seulement avec ton club" not in t, "fiche sans contact : pas d'avertissement")
+            await c.get_by_role("button", name="Retour").first.click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Placement et engagement en mêlée").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Preatoni" in t and "Seulement avec ton club" in t, "fiche mêlée (lot n° 3) : étude citée, mineur réservé au club", t[:300])
             await mdb_set(c, "clients/u_p1", {"birthYear": 1998})
+            await c.goto(URL + "?as=p1"); await c.wait_for_timeout(1300)
+            await c.locator(".tweek").get_by_role("button", name="Toutes les séances", exact=True).click(); await c.wait_for_timeout(500)
+            await c.get_by_role("radio", name="Technique").click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Lancer en touche").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Sayers" in t and "Sans contact" in t, "fiche lancer en touche (lot n° 3) : étude citée, sans contact", t[:300])
+            await c.get_by_role("button", name="Retour").first.click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Jeu au pied de pression").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Lazarczuk" in t and "Sans contact" in t, "fiche jeu au pied de pression (lot n° 3) : étude citée, sans contact", t[:300])
             # nouvelle fiche rugby (coup de pied placé), puis un client footballeur : ses fiches technique
             await c.goto(URL + "?as=p1"); await c.wait_for_timeout(1300)
             await c.locator(".tweek").get_by_role("button", name="Toutes les séances", exact=True).click(); await c.wait_for_timeout(500)
@@ -139,11 +161,19 @@ async def run():
             await c.locator(".tweek").get_by_role("button", name="Toutes les séances", exact=True).click(); await c.wait_for_timeout(500)
             await c.get_by_role("radio", name="Technique").click(); await c.wait_for_timeout(300)
             n = await c.locator("button.tcard").count()
-            ok(n >= 3, "client footballeur : ses fiches technique", n)
+            ok(n >= 9, "client footballeur : ses fiches technique (dont les 6 du 30 novembre 2026)", n)
             await c.locator("button.tcard", has_text="Contrôle orienté").click(); await c.wait_for_timeout(600)
             t = await c.inner_text("body")
             ok("McGuckian" in t and "Points clés" in t, "fiche contrôle orienté : étude citée et points clés")
             await c.screenshot(path=f"{OUT}/04_fiche_controle.png", full_page=True)
+            await c.get_by_role("button", name="Retour").first.click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Position défensive et pas chassés").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Dos'Santos" in t and "Toucher" in t, "fiche défense 1 contre 1 : étude citée, contact « toucher »", t[:300])
+            await c.get_by_role("button", name="Retour").first.click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Presser immédiatement").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Stølen" in t and "Sans contact" in t, "fiche pressing : étude citée, sans contact", t[:300])
             # client basketteur : ses fiches technique (17 novembre 2026)
             await mdb_set(c, "clients/u_p1", {"sportId": "basket", "sport": "Basket-ball"})
             await c.goto(URL + "?as=p1"); await c.wait_for_timeout(1300)

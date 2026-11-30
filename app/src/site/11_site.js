@@ -239,6 +239,9 @@ function Landing() {
   const demo = useMemo(() => demoWorld().demo_lucas, []);
   const dprog = PB.vitesse;
   const offers = OFFERS;
+  /* ligne de réassurance sous les boutons du haut : le plus petit prix à 1 mois parmi les formules en vente, jamais un chiffre écrit en dur */
+  const heroPrices = offers.map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
+  const heroPrice = heroPrices.length ? Math.min(...heroPrices.map(Number)) : null;
   const sm = (settings && settings.surmesure) || {};
   /* essai gratuit de 7 jours : un code public créé dans l'espace coach (Codes & essais), appliqué à la fin de l'inscription */
   const essai = settings && settings.essai && settings.essai.on && settings.essai.code ? settings.essai : null;
@@ -262,6 +265,7 @@ function Landing() {
         <h1>Ton programme, tes séances et tes progrès au même endroit.</h1>
         <p className="muted">Des programmes construits par un préparateur physique de haut niveau (UBB Sevens champion de France, Girondins de Bordeaux, CREPS de Bordeaux, bobsleigh), et un suivi chaque semaine, où que tu t'entraînes.</p>
         <div className="btnrow">${essai ? html`<${Btn} onClick=${tryIt}>Essayer 7 jours gratuitement</${Btn}>` : null}<${Btn} kind=${essai ? "ghost" : undefined} onClick=${() => setAuth("signup")}>Créer mon compte</${Btn}><${Btn} kind="ghost" onClick=${() => setAuth("login")}>J'ai déjà un compte</${Btn}><${Btn} kind="ghost" onClick=${() => setContact(true)}>Me contacter</${Btn}></div>
+        ${heroPrice != null ? html`<p className="small muted">${"Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours"}</p>` : null}
         <${InstallButton} />
       </div>
       <div className="l-card"><${AthleteCard} data=${demo} stats=${cardStats(demo, demo.plan, dprog, {})} size=${260} idp="l" /><p className="muted small center">Ta carte athlète évolue avec tes séances, tes bilans et tes tests.</p></div>

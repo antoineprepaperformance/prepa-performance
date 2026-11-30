@@ -179,6 +179,13 @@ RECETTES = [
       ["batch", "classique"], batch=True, astuce="Tout cuit sur une seule plaque : prépare 3 portions d'un coup, elles se gardent 3 jours au réfrigérateur."),
     R("kiwis_noisettes", "Kiwis, fromage blanc et noisettes", "collation", 3, [("fromage_blanc", 150), ("kiwi", 150), ("avoine", 15), ("noisettes", 15)],
       ["Épluche et coupe les kiwis.", "Sers sur le fromage blanc avec les flocons et les noisettes concassées."], ["rapide", "sans_cuisson"]),
+    # recettes de saison (30 novembre 2026)
+    R("salade_endives_poulet", "Salade d'endives, poulet et clémentines", "midi", 20, [("poulet", 120), ("endive", 150), ("clementine", 100), ("noix", 15), ("huile_olive", 8), ("citron", 5)],
+      ["Fais cuire le poulet à la poêle 8 minutes, laisse tiédir puis coupe en lanières.", "Émince les endives, ajoute les clémentines en quartiers et les noix.", "Assaisonne d'huile d'olive et de citron, mélange avec le poulet."],
+      ["a_emporter", "classique"], astuce="La version classique de bistrot, sans le roquefort : plus légère, même équilibre."),
+    R("veloute_panais_noisettes", "Velouté de panais aux noisettes", "soir", 30, [("panais", 300), ("oignon", 50), ("pdt", 100), ("lait", 150), ("huile_olive", 6), ("noisettes", 10)],
+      ["Fais revenir l'oignon émincé 3 minutes dans l'huile.", "Ajoute le panais et la pomme de terre en cubes, couvre d'eau (400 ml), cuis 25 minutes.", "Mixe avec le lait, sale et poivre.", "Parsème de noisettes concassées avant de servir."],
+      ["batch", "sans_viande"], batch=True, astuce="Se congèle très bien : prépare 4 portions d'un coup."),
     # collations et récupération
     R("shake_recup", "Shake récup banane-whey", "collation", 3, [("lait", 250), ("whey", 30), ("banane", 100), ("avoine", 30)],
       ["Mixe tous les ingrédients 30 secondes.", "À boire dans l'heure qui suit l'entraînement."], ["apres_effort", "rapide"]),

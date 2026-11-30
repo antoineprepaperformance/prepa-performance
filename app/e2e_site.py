@@ -75,6 +75,9 @@ async def run():
         await home.goto(URL); await home.evaluate("window.__fakefs.reset()"); await home.reload()
         ok(await has(home, "Comment ça marche"), "accueil : section « Comment ça marche »")
         ok(await home.locator(".l-sec .pcard").count() == 8, "accueil : 8 programmes")
+        hero = await home.locator(".l-hero").inner_text()
+        ok("Dès " in hero and "paiement unique, sans abonnement" in hero and "rétractation de 14 jours" in hero and "9,90" not in hero,
+           "accueil : ligne de réassurance sous les boutons du haut, prix calculé (grille du 17 novembre, plus de Lite à 9,90 €)", hero[:200])
         # partenariat commercial : le lien remunere et son annonce sont indissociables (L121-1)
         pt = home.locator("#partenaire")
         ptxt = await pt.inner_text() if await pt.count() else ""

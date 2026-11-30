@@ -222,9 +222,12 @@ async def run():
             await large.close()
 
             # ---------- les textes de la repartition, traduits ----------
+            # le prénom (« Léa ») n'est plus concaténé en JS avec le titre de la page du jour (src/04_client.js) :
+            # chacun devient son propre texte dans la page, pour rester traduisible sans jamais tenter de traduire
+            # un prénom (voir JOURNAL.md du 30 novembre 2026). On teste donc le titre seul, sans le prénom.
             for lang, att in (("en", {"Ma répartition dans la semaine": "My week layout", "Lundi": "Monday", "Répartir automatiquement": "Spread automatically",
-                                      "5 jours d'entraînement par semaine.": "5 training days per week.", "Léa, repos aujourd'hui": "Léa, rest day today",
-                                      "Léa, aujourd'hui : bas du corps + poussée": "Léa, today: lower body + push", "3 séances à rattraper.": "3 sessions to catch up."}),
+                                      "5 jours d'entraînement par semaine.": "5 training days per week.", "repos aujourd'hui": "rest today",
+                                      "aujourd'hui : bas du corps + poussée": "today: lower body + push", "3 séances à rattraper.": "3 sessions to catch up."}),
                               ("es", {"Ma répartition dans la semaine": "Mi reparto en la semana", "Jeudi": "Jueves", "à rattraper": "por recuperar",
                                       "1 jour d'entraînement par semaine.": "1 día de entrenamiento por semana."})):
                 lp = await A.new_page(); hook(lp, "langue-" + lang)

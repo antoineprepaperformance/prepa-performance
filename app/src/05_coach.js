@@ -337,9 +337,11 @@ function ClientDetail({ row, demoData, db, lib, exo, settings, note, msgSeen, ta
   const [tab, setTab] = useState(tab0 || "vue");
   const today = todayISO();
   const plan = data.plan && data.plan.status !== "pending" ? data.plan : null;
-  const prog = persoProg(sportProg(progOf(plan ? plan.programId : (data.profile && data.profile.request && data.profile.request.programId), lib), data.profile), data.profile);
+  const profV = profPlan(data.profile, plan);
+  const prog = persoProg(sportProg(progOf(plan ? plan.programId : (data.profile && data.profile.request && data.profile.request.programId), lib), profV), profV);
   const stats = useMemo(() => computeStats(data, plan, prog, lib, today), [data, plan, prog, lib, today]);
   const p = data.profile || row.profile || {};
+  const pmods = modsOf(profPlan(p, plan));
   const info = rowInfo({ profile: p, plan: data.plan, replies: data.replies }, lib, today, settings);
   const msgNew = !row.demo && msgUnreadCoach(p, msgSeen);
   const tabs = [{ v: "vue", n: "Vue d'ensemble" }, { v: "messages", n: "Messages" + (msgNew ? " (nouveau)" : "") }, { v: "bilans", n: "Bilans" }, { v: "seances", n: "Séances" }, { v: "terrain", n: "Sport & terrain" }, { v: "tests", n: "Tests" }, { v: "videos", n: "Vidéos" + ((info.sum.videoPending || 0) ? " (" + info.sum.videoPending + ")" : "") }, { v: "pdf", n: "Fichiers PDF" + (Object.keys(data.pdfs || {}).length ? " (" + Object.keys(data.pdfs || {}).length + ")" : "") }, { v: "nutrition", n: "Nutrition" }, { v: "sante", n: "Santé" }, { v: "ia", n: "Coach IA" + ((info.sum.aiPending || 0) ? " (" + info.sum.aiPending + ")" : "") }, { v: "plan", n: "Plan" }, { v: "notes", n: "Notes" }]
@@ -349,7 +351,7 @@ function ClientDetail({ row, demoData, db, lib, exo, settings, note, msgSeen, ta
     <button type="button" className="linkbtn back-l" onClick=${onBack}>‹ Tous les clients</button>
     <header className="page-h"><div><div className="eyebrow">${prog ? prog.n : "Sans programme"}${plan ? " · " + offerName(plan.offer) + " · " + planDur(plan) : ""}</div>
       <h1 className="who"><${Avatar} profile=${p} photo=${data.media && data.media.photo && data.media.photo.data} size=${48} /><span>${p.name || "Client"}</span>${row.demo ? html`<${Pill}>EXEMPLE</${Pill}>` : null}</h1>
-      <div className="chips"><${Pill} tone=${info.status.tone}>${info.status.n}</${Pill}>${p.lang && p.lang !== "fr" ? html`<${Pill} tone="gold">Langue : ${langFr(p.lang)}</${Pill}>` : null}${modsOf(p) && !modsAll(modsOf(p)) ? html`<${Pill} tone="gold">${modsLabel(modsOf(p))}</${Pill}>` : null}${info.alerts.map((a, i) => html`<${Pill} key=${i} tone=${a.tone}>${a.n}</${Pill}>`)}</div></div>
+      <div className="chips"><${Pill} tone=${info.status.tone}>${info.status.n}</${Pill}>${p.lang && p.lang !== "fr" ? html`<${Pill} tone="gold">Langue : ${langFr(p.lang)}</${Pill}>` : null}${pmods && !modsAll(pmods) ? html`<${Pill} tone="gold">${modsLabel(pmods)}</${Pill}>` : null}${info.alerts.map((a, i) => html`<${Pill} key=${i} tone=${a.tone}>${a.n}</${Pill}>`)}</div></div>
       <div className="contactcol">${p.email ? html`<div className="contact"><span>${p.email}</span><${CopyBtn} text=${p.email} /></div>` : null}${p.phone ? html`<div className="contact"><span>${p.phone}</span><${CopyBtn} text=${p.phone} /></div>` : null}</div></header>
     <div className="tabs-scroll"><${Seg} options=${tabs} value=${tab} onChange=${setTab} /></div>
     ${!data.ready ? html`<p className="muted">Chargement…</p>` : null}

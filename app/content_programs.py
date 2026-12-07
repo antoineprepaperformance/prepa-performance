@@ -502,7 +502,10 @@ SCREENING = [
 # « auto » : sans réponse personnelle d'Antoine ; « noAI » : sans coach IA (protège l'allocation gratuite de l'IA, partagée entre tous les clients).
 # « retired » : plus en vente, gardée pour les commandes déjà passées ; « durs » : vendue sur la grille 1, 3, 6, 12 mois
 # (sans « durs », ses prix sont ceux de l'ancienne grille : 1, 2, 3 mois).
+# « nut » : nutrition seule (7 décembre 2026) : la partie nutrition d'Autonomie, sans séances d'entraînement ;
+# l'application force le suivi « nutrition seulement » (27_materiel.js, profPlan), le programme choisi sert d'objectif.
 OFFERS = [
+    {"id": "nut", "n": "Nutrition seule", "desc": "La nutrition complète, sans programme d'entraînement : objectif calculé selon ton profil, journal des repas, plats types, scan des produits et recettes, avec la santé au quotidien et le suivi de l'eau. Sans coach IA et sans réponse personnelle d'Antoine.", "prix": [5.9, 15, 27, 49], "auto": True, "noAI": True, "nut": True},
     {"id": "auto", "n": "Autonomie", "desc": "En autonomie : tous les programmes et les profils, des séances guidées qui s'ajustent toutes seules à tes résultats, les tests, les séances terrain, flash et récup, la santé au quotidien et la nutrition complète (objectif calculé, journal des repas, plats types, scan des produits, recettes). Sans coach IA et sans réponse personnelle d'Antoine.", "prix": [12.9, 33, 59, 109], "auto": True, "noAI": True},
     {"id": "ia", "n": "Autonomie + coach IA", "desc": "Autonomie + le coach IA (une intelligence artificielle) : il répond à tes questions, estime tes repas en photo, analyse ton bilan chaque semaine et ajuste ton programme dans des limites de sécurité. Sans réponse personnelle d'Antoine.", "prix": [19, 49, 89, 159], "auto": True},
     {"id": "suivi2", "n": "Suivi", "desc": "Autonomie + coach IA + la réponse d'Antoine à ton bilan chaque semaine (sous 48 h ouvrées), la messagerie avec Antoine, et les ajustements de ton programme et de tes cibles nutrition selon ses consignes, appliqués par le coach IA.", "prix": [89, 239, 449, 849], "top": True},

@@ -66,7 +66,7 @@ LOCALES="unit_niveau.py unit_instagram.py smoke.py e2e.py e2e_claude_acces.py e2
   e2e_cycle.py e2e_objectifs.py e2e_autoreg.py e2e_demarrage.py e2e_nutriadapt.py e2e_energie.py e2e_equipe.py
   e2e_club.py e2e_gestion.py e2e_semaine.py e2e_echelle.py e2e_simple.py e2e_partenaire.py e2e_repas.py"
 DUSITE="e2e_site.py e2e_site2.py e2e_pay.py e2e_pwa.py e2e_features_site.py e2e_lite.py e2e_terrain_site.py
-  e2e_rules_site.py e2e_messages_site.py e2e_sante_site.py e2e_club_site.py e2e_tarifs.py e2e_factures.py"
+  e2e_rules_site.py e2e_messages_site.py e2e_sante_site.py e2e_club_site.py e2e_tarifs.py e2e_factures.py e2e_nut.py"
 suite() {
   for t in $1; do
     $TO python3 "$t" > "$LOG/$t.txt" 2>&1; c=$?

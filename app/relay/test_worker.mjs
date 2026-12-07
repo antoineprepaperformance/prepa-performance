@@ -71,6 +71,10 @@ b = ev({ client_reference_id: "AbC123uidXYZ__surmesure__26__o26abc", amount_tota
 ok(store[id] && store[id].ok.booleanValue === true && store[id].expected.integerValue === "99900", "Sur mesure 6 mois : prix par défaut (999 €)");
 b = ev({ client_reference_id: "AbC123uidXYZ__surmesure__26__o26abd", amount_total: 59900 }); id = JSON.parse(b).data.object.id; r = await post(b);
 ok(store[id] && store[id].ok.booleanValue === false, "Sur mesure 6 mois payé au prix du Suivi : à vérifier");
+b = ev({ client_reference_id: "AbC123uidXYZ__nut__4__onut4a", amount_total: 590 }); id = JSON.parse(b).data.object.id; r = await post(b);
+ok(store[id] && store[id].ok.booleanValue === true && store[id].offer.stringValue === "nut" && store[id].expected.integerValue === "590", "Nutrition seule 1 mois : prix par défaut (5,90 €)");
+b = ev({ client_reference_id: "AbC123uidXYZ__nut__52__onut52", amount_total: 590 }); id = JSON.parse(b).data.object.id; r = await post(b);
+ok(store[id] && store[id].ok.booleanValue === false && store[id].expected.integerValue === "4900", "Nutrition seule 12 mois payée au prix d'un mois : à vérifier");
 b = ev({ client_reference_id: "AbC123uidXYZ__suivi__8__o8abc", amount_total: 18900 }); id = JSON.parse(b).data.object.id; r = await post(b);
 ok(store[id] && store[id].ok.booleanValue === true && store[id].expected.integerValue === "18900", "ancien lien 2 mois : ancienne grille des réglages (189 €)");
 b = ev({ client_reference_id: "AbC123uidXYZ__suivi__4__o4old", amount_total: 9900 }); id = JSON.parse(b).data.object.id; r = await post(b);

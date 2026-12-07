@@ -141,7 +141,7 @@ async def run():
             link = c.get_by_role("button", name="Conditions de vente")
             if await link.count(): await link.first.click(); await c.wait_for_timeout(400)
             t = await c.inner_text("body")
-            ok("Version du 17 novembre 2026" in t or "17 novembre 2026" in t, "CGV : nouvelle version")
+            ok("Version du 7 déc. 2026" in t and "Nutrition seule (la partie nutrition d'Autonomie" in t, "CGV : nouvelle version (Nutrition seule)")
             ok("6. Codes d'essai, codes offerts et codes de réduction" in t and "L'essai gratuit de 7 jours" in t, "CGV : essai et codes de réduction décrits")
             ok("Autonomie (tous les programmes" in t and "Lite et Lite + Nutrition) gardent jusqu'à leur terme" in t, "CGV : Autonomie décrite, formules retirées protégées")
             await b.close()

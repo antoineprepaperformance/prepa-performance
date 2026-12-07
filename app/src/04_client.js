@@ -120,7 +120,9 @@ function ClientApp({ src, settings, lib, exo, demo, onExit, onSwitch, db, uid, r
   const libAll = useMemo(() => ({ ...(lib || {}), ...(data.lib || {}) }), [lib, data.lib]);
   const exoAll = useMemo(() => ({ ...(exo || {}), ...(data.exo || {}) }), [exo, data.exo]);
   const plan = data.plan && data.plan.status !== "pending" ? data.plan : null;
-  const prog = useMemo(() => (plan ? persoProg(sportProg(progOf(plan.programId, libAll), data.profile), data.profile) : null), [plan, libAll, data.profile]);
+  /* profil vu par l'application : en Nutrition seule, le suivi est « nutrition seulement » (27_materiel.js) */
+  const profV = useMemo(() => profPlan(data.profile, plan), [data.profile, plan]);
+  const prog = useMemo(() => (plan ? persoProg(sportProg(progOf(plan.programId, libAll), profV), profV) : null), [plan, libAll, profV]);
   const stats = useMemo(() => computeStats(data, plan, prog, libAll, today), [data, plan, prog, libAll, today]);
   const profile = data.profile || {};
   const coach = (settings && settings.coach) || data.coach || null;
@@ -137,7 +139,7 @@ function ClientApp({ src, settings, lib, exo, demo, onExit, onSwitch, db, uid, r
   usePrefsApply(data.profile, !!data.ready);
   const saison = useSaison(settings, data.profile, !!(data.ready && plan));
   /* onglets selon le suivi choisi : sans nutrition, pas d'onglet Nutrition ; nutrition seule, pas d'onglet Programme */
-  const mods = modsOf(data.profile);
+  const mods = modsOf(profV);
   const tabs = CLIENT_TABS.filter((t) => !(t.id === "nutrition" && mods && !mods.nutrition) && !(t.id === "programme" && !trainOn(mods)));
   useEffect(() => { if (tab !== "profil" && !tabs.some((t) => t.id === tab)) setTab("today"); }, [tab, tabs.length]);
 
@@ -234,14 +236,16 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const hold = plan.medicalHold ? html`<div className="alert warn"><div><b>Avis médical en attente</b><p>Ton questionnaire santé demande l'avis de ton médecin : tes séances restent en mode Reprise jusqu'à ce que ${coach && coach.name || COACH_NAME_DEFAULT} enregistre cet avis.</p></div></div>` : null;
   if (ps.phase === "avant") {
     const w1 = weekSessions(prog, plan, 1, lib);
+    /* nutrition seule (formule ou choix du client) : pas de tests physiques ni de prérequis d'entraînement */
+    const trainPre = trainOn(prog.mods);
     return html`<div className="stack">
       <div className="hero"><div className="eyebrow">Départ le ${JOURS[parseISO(plan.start).getDay()]} ${fmtD(plan.start)}</div>
-        <h1>Bonjour ${name || ""}, ton programme commence dans ${plural(ps.daysToStart, "jour")}.</h1>
+        <h1>${trainPre ? "Bonjour " + (name || "") + ", ton programme commence dans " + plural(ps.daysToStart, "jour") + "." : "Bonjour " + (name || "") + ", ton suivi nutrition commence dans " + plural(ps.daysToStart, "jour") + "."}</h1>
         <p className="muted">${prog.n} · ${durName(plan.weeks)} · formule ${offerName(plan.offer)}${dated ? " · accès jusqu'au " + fmtD(liteEnd(plan)) : ""}</p></div>
       ${saison ? html`<${SaisonBanner} ed=${saison} data=${data} src=${src} demo=${demo} />` : null}
       ${liteBan}
-      ${!data.tests.t0 ? html`<${Card} title="Fais tes tests de départ" sub="Ils serviront de point de comparaison toutes les 4 semaines."><${Btn} onClick=${() => openTests(0)}>Saisir mes tests</${Btn}></${Card}>` : null}
-      ${prog.prereq ? html`<${Prereq} prog=${prog} />` : null}
+      ${!data.tests.t0 && trainPre ? html`<${Card} title="Fais tes tests de départ" sub="Ils serviront de point de comparaison toutes les 4 semaines."><${Btn} onClick=${() => openTests(0)}>Saisir mes tests</${Btn}></${Card}>` : null}
+      ${prog.prereq && trainPre ? html`<${Prereq} prog=${prog} />` : null}
       ${w1.length ? html`<${Card} title="Ta première semaine">${w1.map((e) => html`<${SessionRow} key=${e.key} e=${e} log=${data.logs[e.key]} onOpen=${() => openSession(e)} />`)}</${Card}>` : null}
       ${plan.message ? html`<${CoachMsg} text=${plan.message} coach=${coach} />` : null}
       <${ArticleCard} />
@@ -312,7 +316,8 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Suivi nutrition</div>
       <h1>${name ? name + " : " : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
-      <p className="muted small">Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil.</p>
+      <p className="muted small">${offerNut(plan) ? "Formule Nutrition seule : tes repères, tes repas et tes bilans sont ici. Pour ajouter des séances de musculation ou de cardio, passe à la formule Autonomie." : "Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil."}</p>
+      ${dated ? html`<p className="muted small">Formule ${offerName(plan.offer)} · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : null}
     </div>` : html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Bloc ${ps.block} — ${block.n}</div>
       <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? titreGrille
@@ -808,19 +813,19 @@ function ClientProfile({ data, plan, prog, src, settings, coach, lib, openMsgs }
     </${Card}>
     <${Modal} open=${edit} title="Ma photo et mon avatar" onClose=${() => setEdit(false)}>${edit ? html`<${AvatarPicker} data=${data} src=${src} onDone=${() => setEdit(false)} />` : null}</${Modal}>
     <${Modal} open=${suivi} title="Mon programme" onClose=${() => setSuivi(false)}>${suivi ? html`<${PersoEditor} data=${data} src=${src} plan=${plan} lib=${lib} onDone=${() => setSuivi(false)} />` : null}</${Modal}>
-    <div id="rg-programme"><${Card} title="Mon programme" sub="Ce que tu travailles, ton matériel et tes jours d'entraînement : tout se change ici."
-      action=${src && src.setProfile ? html`<${Btn} small onClick=${() => setSuivi(true)}>Modifier</${Btn}>` : null}><dl className="dl">
+    <div id="rg-programme"><${Card} title="Mon programme" sub=${offerNut(plan) ? "Formule Nutrition seule : pour ajouter des séances, passe à la formule Autonomie." : "Ce que tu travailles, ton matériel et tes jours d'entraînement : tout se change ici."}
+      action=${src && src.setProfile && !offerNut(plan) ? html`<${Btn} small onClick=${() => setSuivi(true)}>Modifier</${Btn}>` : null}><dl className="dl">
       <dt>Début</dt><dd>${fmtDY(plan && plan.start)}</dd><dt>Fin</dt><dd>${plan ? fmtDY(addDays(plan.start, plan.weeks * 7 - 1)) : "—"}</dd>
       ${plan && plan.offer !== "lite" && plan.untilMs ? html`<dt>Accès</dt><dd>${"jusqu'au " + fmtDY(liteEnd(plan))}</dd>` : null}
       ${plan && plan.offer === "lite" ? html`<dt>Accès Lite</dt><dd>${plan.lite && plan.lite.mode === "abo" && !liteCancelOf(data, plan) ? "abonnement " + (plan.lite.period === "an" ? "annuel" : "mensuel") + ", prochain prélèvement le " + fmtD(isoOf(new Date(plan.untilMs))) : "jusqu'au " + fmtDY(liteEnd(plan))}</dd>` : null}
-      ${matOf(p) ? null : html`<dt>Lieu</dt><dd>${plan && plan.equipment === "maison" ? "À la maison" : "En salle / sur terrain"}</dd>`}
+      ${matOf(p) || offerNut(plan) ? null : html`<dt>Lieu</dt><dd>${plan && plan.equipment === "maison" ? "À la maison" : "En salle / sur terrain"}</dd>`}
       <dt>Profil</dt><dd>${nivName(effNiveau(plan, p))}${plan && plan.medicalHold ? " (Reprise en attendant l'avis médical)" : ""}</dd>
       ${plan && plan.compDate ? html`<dt>Compétition</dt><dd>${fmtDY(plan.compDate)}</dd>` : null}
-      <dt>Ce que je travaille</dt><dd>${modsLabel(modsOf(p))}</dd>
-      ${trainOn(modsOf(p)) ? html`<dt>Matériel</dt><dd>${matOf(p) ? matLabel(matOf(p)) : plan && plan.equipment === "maison" ? "Maison" : "Salle de sport"}</dd>` : null}
-      ${trainOn(modsOf(p)) ? html`<dt>Mes jours</dt><dd>${semaineOf(p) ? html`<${SemaineResume} w=${semaineOf(p)} />` : html`${plural(rythmeOf(p) || natFreq(persoProg(progOf(plan ? plan.programId : null, lib || {}), p)) || 3, "séance") + " par semaine, à placer sur les jours que tu veux"}`}</dd>` : null}
+      <dt>Ce que je travaille</dt><dd>${modsLabel(modsOf(profPlan(p, plan)))}</dd>
+      ${trainOn(modsOf(profPlan(p, plan))) ? html`<dt>Matériel</dt><dd>${matOf(p) ? matLabel(matOf(p)) : plan && plan.equipment === "maison" ? "Maison" : "Salle de sport"}</dd>` : null}
+      ${trainOn(modsOf(profPlan(p, plan))) ? html`<dt>Mes jours</dt><dd>${semaineOf(p) ? html`<${SemaineResume} w=${semaineOf(p)} />` : html`${plural(rythmeOf(p) || natFreq(persoProg(progOf(plan ? plan.programId : null, lib || {}), p)) || 3, "séance") + " par semaine, à placer sur les jours que tu veux"}`}</dd>` : null}
       </dl>
-      ${src && src.setProfile ? html`<p className="muted small">« Modifier » ouvre les trois : musculation, cardio et nutrition (tu peux n'en garder qu'une), ton matériel, et le jour de chaque séance.</p>` : null}
+      ${src && src.setProfile && !offerNut(plan) ? html`<p className="muted small">« Modifier » ouvre les trois : musculation, cardio et nutrition (tu peux n'en garder qu'une), ton matériel, et le jour de chaque séance.</p>` : null}
     </${Card}>
     </div>
     ${plan ? html`<div id="rg-objectifs"><${ObjectifsCard} data=${data} src=${src} plan=${plan} /></div>` : null}

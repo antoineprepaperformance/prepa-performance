@@ -90,6 +90,15 @@ async def run():
         clubn = club.replace("\u202f", " ").replace("\xa0", " ")
         ok(all(x in clubn for x in ("590", "149", "25")) and "posée sur tes jours" in clubn.lower() and "Demander un devis".upper() in club.upper(), "accueil : section « Pour les clubs », ses trois prix, posée sur les jours du club, et le devis", club[:300])
         ok(await home.locator(".l-card svg").count() >= 1, "accueil : carte athlète d'exemple")
+        # bloc « Questions fréquentes » : réponses alignées sur les conditions de vente, aucun prix écrit en dur
+        faq = home.locator(".l-sec", has=home.get_by_role("heading", name="Questions fréquentes")).first
+        ftxt = (await faq.inner_text()) if await faq.count() else ""
+        ok(await faq.locator("details").count() >= 5 and all(x in ftxt for x in ("Est-ce un abonnement", "changer d'avis", "matériel", "débutant", "langue")),
+           "accueil : bloc « Questions fréquentes » (abonnement, rétractation, matériel, niveau, langues)", ftxt[:300])
+        await faq.evaluate("el => el.querySelectorAll('details').forEach(d => { d.open = true; })"); await home.wait_for_timeout(150)
+        fopen = await faq.inner_text()
+        ok("14 jours" in fopen and "sans renouvellement automatique" in fopen and "€" not in fopen,
+           "questions fréquentes : réponses dépliables, aucun prix écrit en dur", fopen[:400])
         ok(await overflow(home) == 0, "accueil ordinateur : pas de défilement horizontal")
         await shot(home, "accueil_ordinateur")
         await home.set_viewport_size({"width": 820, "height": 1180}); await home.wait_for_timeout(300)

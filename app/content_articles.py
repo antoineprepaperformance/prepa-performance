@@ -17,6 +17,56 @@ ARTICLES = [
      "refs": ["Lauersen JB, Bertelsen DM, Andersen LB. The effectiveness of exercise intervention to prevent "
               "sports injuries: a systematic review and meta-analysis of randomised controlled trials. "
               "Br J Sports Med. 2014;48(11):871-877."]},
+    {"id": "rugby-echauffement-commotion", "semaine": "2026-12-07",
+     "titre": "Rugby : l'échauffement compte autant que la séance",
+     "texte": ("Un échauffement, ce n'est pas trois tours de terrain pour « se chauffer ». Bien construit, c'est la "
+               "partie de la séance qui te protège le plus, en particulier la tête et le cou.\n\n"
+               "Ce que montre la science : dans un essai mené sur une saison entière chez des joueurs scolaires, un "
+               "échauffement de contrôle du mouvement fait avant chaque séance (équilibre, cou, épaules, appuis, "
+               "position de contact) a fait baisser le nombre de commotions en match d'environ un tiers. Chez les "
+               "équipes qui le faisaient au moins trois fois par semaine, la baisse atteignait près de 60 %. Fait une "
+               "fois par semaine, l'effet disparaît : c'est la régularité qui protège.\n\n"
+               "Chez toi, ça donne 15 à 20 minutes avant chaque séance de rugby : montée en température, cou à deux ou "
+               "contre résistance, gainage, appuis et changements de direction, puis position de plaquage à vitesse "
+               "lente. Les fiches « Technique » de ton sport (savoir tomber, cou à deux, approche du plaquage) servent "
+               "exactement à ça. Ne saute jamais cette partie parce que tu es en retard : c'est elle qu'il faut garder "
+               "si tu dois raccourcir la séance."),
+     "refs": ["Hislop MD, Stokes KA, Williams S, et al. Reducing musculoskeletal injury and concussion risk in "
+              "schoolboy rugby players with a pre-activity movement control exercise programme: a cluster randomised "
+              "controlled trial. Br J Sports Med. 2017;51(15):1140-1146."]},
+    {"id": "hand-epaule-echauffement", "semaine": "2026-12-14",
+     "titre": "Handball : ton épaule se joue avant la séance",
+     "texte": ("Au handball, l'épaule qui tire encaisse des milliers de lancers par saison. La douleur arrive rarement "
+               "d'un seul geste : elle s'installe, et c'est à ce moment-là qu'il est déjà tard.\n\n"
+               "Ce que montre la science : chez 660 handballeurs de haut niveau suivis une saison, un programme "
+               "d'épaule fait à l'échauffement a réduit d'environ 28 % les problèmes d'épaule (douleur, gêne, arrêt). "
+               "Trois axes : la force des rotateurs externes, le contrôle de l'omoplate, et la mobilité en rotation "
+               "externe.\n\n"
+               "Chez toi, ça donne 5 à 8 minutes avant chaque séance de tir : rotations externes à l'élastique, tirage "
+               "bas vers l'omoplate, puis quelques lancers progressifs avant de monter en intensité. Et un repère "
+               "simple : une épaule qui tire encore la veille au réveil n'est pas une épaule prête, même si la douleur "
+               "part à l'échauffement. Une douleur inhabituelle se montre à un médecin ou à un kiné, pas à un "
+               "programme."),
+     "refs": ["Andersson SH, Bahr R, Clarsen B, Myklebust G. Preventing overuse shoulder injuries among throwing "
+              "athletes: a cluster-randomised controlled trial in 660 elite handball players. Br J Sports Med. "
+              "2017;51(14):1073-1080."]},
+    {"id": "fetes-balance", "semaine": "2026-12-21",
+     "titre": "Les fêtes : ce que la balance dit vraiment",
+     "texte": ("Entre le 24 décembre et le 1er janvier, la balance monte. C'est attendu, c'est mesuré, et ça ne veut "
+               "pas dire ce qu'on croit.\n\n"
+               "Ce que montre la science : près de 3 000 adultes de trois pays se sont pesés tous les jours pendant un "
+               "an. Autour de Noël, le poids monte en moyenne de 0,4 à 0,6 % — soit 300 à 450 g pour quelqu'un de "
+               "75 kg, pas trois kilos. La moitié de cette hausse repart dans les jours qui suivent ; l'autre moitié "
+               "est encore là à l'été suivant. Autrement dit : la semaine de fêtes n'est pas le problème, c'est le "
+               "mois de janvier sans séance qui l'est.\n\n"
+               "Trois choses à faire, et une à ne pas faire. Garde deux séances par semaine, même courtes : les "
+               "séances flash de l'application sont faites pour ça. Garde tes protéines et tes légumes aux repas "
+               "normaux, sans rien changer aux repas de fête. Marche, surtout les jours de grande table. Et ne "
+               "compense pas : sauter le repas suivant ou doubler le cardio ne récupère rien et dérègle la suite. Deux "
+               "jours après un repas de fête, la balance mesure encore surtout de l'eau et de la digestion, pas du "
+               "gras."),
+     "refs": ["Helander EE, Wansink B, Chieh A. Weight gain over the holidays in three countries. N Engl J Med. "
+              "2016;375(12):1200-1202."]},
 ]
 for _a in ARTICLES:
     assert _a.get("id") and _a.get("semaine") and _a.get("titre") and _a.get("texte") and _a.get("refs"), _a.get("id")

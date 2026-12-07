@@ -26,6 +26,8 @@ NEW_SK_RUGBY2 = ["sk_pied_pression", "sk_touche_lancer", "sk_melee_placement"]
 NEW_SK_FOOT = ["sk_foot_controle", "sk_foot_frappe", "sk_foot_une_deux"]
 NEW_SK_FOOT2 = ["sk_foot_protection", "sk_foot_defense_1v1", "sk_foot_centre_reprise", "sk_foot_passe_longue", "sk_foot_interception", "sk_foot_remise_pression"]
 NEW_SK_HAND = ["sk_hand_tir", "sk_hand_reception"]
+NEW_SK_HAND2 = ["sk_hand_tir_appui", "sk_hand_duel", "sk_hand_repli", "sk_hand_passe_course", "sk_hand_feinte_passe", "sk_hand_genou"]
+NEW_ARTICLES = ["rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance"]
 NEW_SK_BASKET = ["sk_basket_tir", "sk_basket_closeout", "sk_basket_crossover"]
 NEW_EX = ["sdt_sumo", "trap_bar", "trap_bar_dyn", "good_morning", "floor_press", "dc_incline_barre", "rowing_pendlay", "rowing_tbar", "tractions_neutre",
           "tractions_serviette", "pompes_plio", "box_jump_assis", "mb_arriere", "mb_melee"]
@@ -52,6 +54,7 @@ async def run():
             ok(set(NEW_SK_FOOT) <= set(r["foot"]) and set(NEW_SK_HAND) <= set(r["hand"]), "fiches technique football et handball (3 novembre 2026)", [r["foot"], r["hand"]])
             ok(set(NEW_SK_BASKET) <= set(r["basket"]), "fiches technique basket : tir en suspension, close-out, crossover (17 novembre 2026)", r["basket"])
             ok(set(NEW_SK_FOOT2) <= set(r["foot"]), "fiches technique football : protection, défense 1 contre 1, centre-volée, passe longue, interception, pressing (30 novembre 2026)", r["foot"])
+            ok(set(NEW_SK_HAND2) <= set(r["hand"]), "lot n° 4 (7 décembre 2026) : 6 fiches handball (tir en appui, duel, repli, réception en course, feinte de passe, genou)", r["hand"])
             ok(all(i in r["ids"] for i in NEW_SK_RUGBY), "nouvelles fiches rugby : coup de pied placé, passe après contact, passe du sol", r["ids"])
             ok(all(i in r["ids"] for i in NEW_SK_RUGBY2), "lot n° 3 (30 novembre 2026) : jeu au pied de pression, lancer en touche, placement en mêlée", r["ids"])
             ok(not r["noRef"], "chaque fiche technique cite au moins une étude", r["noRef"])
@@ -84,6 +87,20 @@ async def run():
               const ids = ["salade_endives_poulet", "veloute_panais_noisettes"];
               return ids.map((i) => [i, !!R[i], R[i] ? recSeason(R[i], "A") : null, R[i] ? recSeason(R[i], "H") : null, R[i] ? recSeason(R[i], "E") : null]); }""")
             ok(all(x[1] and x[2] is True and x[3] is True and x[4] is False for x in r3), "2 recettes du 30 novembre 2026 : de saison en automne et en hiver, pas en été", r3)
+            # Le cabillaud-poireaux reste de saison toute l'année (le poireau l'est, Manger Bouger) ; le chili au
+            # potiron ne l'est qu'en été-automne-hiver, pas au printemps : c'est lui qui vérifie le calendrier.
+            r4 = await co.evaluate("""() => { const R = Object.fromEntries(RECETTES.map((x) => [x.id, x]));
+              const ids = ["cabillaud_poireaux", "chili_potiron"];
+              return ids.map((i) => [i, !!R[i], R[i] ? recSeason(R[i], "H") : null, R[i] ? recSeason(R[i], "P") : null]); }""")
+            ok(all(x[1] and x[2] is True for x in r4) and dict((x[0], x[3]) for x in r4)["chili_potiron"] is False,
+               "2 recettes du 7 décembre 2026 : de saison en hiver, et le chili au potiron pas au printemps", r4)
+            # ---------- article de la semaine ----------
+            r5 = await co.evaluate("""(ids) => { const A = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
+              return { all: ids.map((i) => [i, !!A[i], A[i] ? !!(A[i].refs || []).length : false]),
+                sem: ["2026-12-06", "2026-12-07", "2026-12-14", "2026-12-21", "2027-02-01"].map((d) => [d, (articleOfWeek(d) || {}).id]) }; }""", NEW_ARTICLES)
+            ok(all(x[1] and x[2] for x in r5["all"]), "3 articles de décembre 2026, chacun avec sa source", r5["all"])
+            ok([x[1] for x in r5["sem"]] == ["foot-muscu", "rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "fetes-balance"],
+               "article de la semaine : le plus récent déjà commencé, jamais de trou", r5["sem"])
             ok(r["hal"] == "veloute_potiron" and r["noel"] == "dinde_chataignes" and r["paques"] == "agneau_printemps", "recette du moment : Halloween, Noël, Pâques", r)
             ok(r["cdm_debut"] is False and r["cdm_fin"] == "pates_match", "grande compétition : pâtes de veille de match seulement la dernière semaine", r)
             ok(r["noel_veg"] != "dinde_chataignes" and r["nov"] is False, "client végétarien : pas de dinde à Noël ; hors événement, recette de saison", r)

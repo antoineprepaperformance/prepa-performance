@@ -85,8 +85,10 @@ async def run():
             # coach : non-lu, boîte de réception, réponse
             await co.bring_to_front(); await co.reload(); await co.wait_for_timeout(1500)
             ok(await co.locator(".side-nav .nav-n").inner_text() == "1", "coach : 1 non lu dans le menu")
-            ok(await has(co, "1 message non lu"), "tableau de bord : alerte message non lu")
-            await co.locator(".msg-alert").get_by_role("button", name="Lire").click(); await co.wait_for_timeout(500)
+            # le message non lu n'est plus un bandeau a part : c'est une ligne de « À traiter », cliquable
+            ok(await co.locator(".alerts li", has_text="Message non lu").count() == 1,
+               "tableau de bord : le message non lu est une ligne à traiter")
+            await co.locator(".alerts li button", has_text="Message non lu").first.click(); await co.wait_for_timeout(600)
             ok(await co.locator(".inbox-row.unread", has_text="Léo Message").count() == 1 and await has(co, "Et voilà mon repas"), "boîte de réception : conversation non lue avec aperçu")
             await shot(co, "coach_inbox")
             await co.locator(".inbox-row", has_text="Léo Message").click(); await co.wait_for_timeout(1000)

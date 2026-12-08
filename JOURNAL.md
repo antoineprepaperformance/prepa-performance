@@ -15,6 +15,18 @@ on y lit ce qui a déjà été fait et ce qui a été écarté.
 - **Répondu dans `prepa-idees`** : `IDEES.md` déplace le lot n° 3 dans « Déjà traité » ; `agence/SEMAINE.md` note la ligne du développeur comme faite.
 - **Non fait, faute de temps** : le bloc « Questions fréquentes » de la page d'accueil (point 4 du plan du développeur, marqué « s'il reste du temps ») — repris au prochain passage.
 
+## 8 décembre 2026 · « À traiter » : une seule liste, et un compteur qui dit la vérité
+
+- **Antoine** : « dans l'espace coach, pour les choses à traiter, j'aimerais que ce soit beaucoup plus facile et fluide. Je trouve que c'est pas assez optimisé. »
+- **Le défaut, et il était réel** : le travail à traiter était éparpillé sur **quatre surfaces** — un bandeau « messages non lus », une carte « résiliations », une carte « demandes de devis club », et la liste « À traiter » qui ne voyait **que les alertes clients**. Pour savoir s'il avait tout vu, Antoine devait balayer quatre endroits et un onglet.
+- **Pire, le compteur mentait** : le chiffre du bandeau excluait les points mineurs, la liste juste en dessous les affichait. Le nombre n'était pas fiable.
+- **Ce qui change** : une seule liste réunit les alertes clients, les messages non lus, les résiliations et les demandes de club. **Le compteur est exactement le nombre de lignes affichées** — vérifié par un test, pour que ça le reste.
+- Chaque ligne dit **qui, quoi, et depuis quand** (l'ancienneté à droite), et à gravité égale **le plus ancien remonte** au lieu d'être enterré par ce qui vient d'arriver. Un clic mène là où l'on agit : la fiche au bon onglet, la messagerie, ou la carte concernée.
+- Fini la **coupure silencieuse** à 14 lignes : 12 sont montrées, avec un « Voir les N autres ».
+- **Une erreur de ma part, trouvée par les tests et creusée au lieu d'être contournée** : en déplaçant le bandeau des messages, j'avais écrit `view !== "dash"` au lieu de le supprimer — il apparaissait donc sur **tous les autres écrans**, où il n'avait jamais existé. Sur l'écran Clients, le nom d'un client dans ce bandeau captait le clic destiné au tableau, et `e2e_langues` tombait. Vérifié en remisant mes modifications et en relançant la suite sur `main` intact (elle passait) **avant** de toucher au test. Le bandeau est maintenant supprimé : il faisait doublon sur le tableau de bord, et l'afficher ailleurs n'aurait ajouté que du bruit. Le compte reste sur l'onglet Messages du menu.
+- Tests : `e2e_atraiter.py` (**10 vérifications**, dont l'égalité compteur/lignes et le tri du plus ancien), `e2e_messages.py` passe par la nouvelle ligne. L'espace coach étant en français seul, aucune traduction n'était nécessaire.
+- **Non tranché, laissé à Antoine** : un client qui a 4 points en attente apparaît 4 fois. C'est informatif, mais ça chargera la liste avec 20 clients. Le regroupement par client reste à décider.
+
 ## 26 novembre 2026 (soir) · audit de sécurité, et App Check câblé sans rien casser
 
 - **Antoine** : « est-ce que l'application est bien sécurisée pour les cyberattaques ? Je ne veux pas qu'il y ait de fuite de données », puis « fais App Check ».

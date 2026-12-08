@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Antoine Prépa Performance">
 <meta property="og:description" content="Programmes de préparation physique en ligne par Antoine Limousi, préparateur physique à Bordeaux : perte de poids, muscle, force, vitesse, sports collectifs, course, retour de blessure. Séances guidées, bilans et suivi chaque semaine.">
-<meta name="app-build" content="f84a555ed1">
+<meta name="app-build" content="a11ea5e05c">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -339,6 +339,8 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .alerts button { width: 100%; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 9px 2px; }
 .alerts button:hover { background: var(--surface-2); }
+/* depuis combien de temps ce point attend : pousse a droite, pour trier d'un coup d'oeil */
+.af-j { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .howto { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 75ch; }
 .kvs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
 .kv { display: flex; flex-direction: column; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
@@ -3886,10 +3888,10 @@ function rowInfo(row, lib, today, settings) {
   const lo = p.access && p.access.lastOrder;
   /* paiement automatique : on laisse 15 minutes au relais ; une commande avec code de réduction ne s'active jamais seule (montant inférieur à la grille), elle s'affiche tout de suite */
   const recentAuto = lo && lo.kind === "paiement" && !lo.promo && payMode(settings) === "auto" && Date.now() - new Date(lo.at).getTime() < 15 * 60 * 1000;
-  if (lo && lo.status === "en_attente" && !recentAuto && !(plan && plan.source && plan.source.orderId === lo.id)) alerts.push({ tone: "gold", n: lo.kind === "code" ? "Code " + (lo.code || "") + " à activer" : (lo.kind === "paiement" ? "Paiement Stripe à vérifier · " : "Commande à encaisser · ") + eur2(lo.price || 0) + (lo.promo ? " (code " + lo.promo.code + ", −" + lo.promo.pct + " %)" : ""), k: "plan" });
-  if (lo && lo.withdrawal && !lo.withdrawal.refundedAt) alerts.push({ tone: "bad", n: "Rétractation : rembourser " + eur2(lo.withdrawal.refund || 0), k: "plan" });
-  if (lo && lo.cancel && lo.cancel.stripe !== "ok" && !lo.cancel.doneAt) alerts.push({ tone: "bad", n: "Résiliation : arrêter l'abonnement dans Stripe", k: "plan" });
-  if (lo && lo.cancel && lo.cancel.refund > 0 && !lo.cancel.refundedAt) alerts.push({ tone: "bad", n: "Résiliation : rembourser " + eur2(lo.cancel.refund), k: "plan" });
+  if (lo && lo.status === "en_attente" && !recentAuto && !(plan && plan.source && plan.source.orderId === lo.id)) alerts.push({ at: lo.at || null, tone: "gold", n: lo.kind === "code" ? "Code " + (lo.code || "") + " à activer" : (lo.kind === "paiement" ? "Paiement Stripe à vérifier · " : "Commande à encaisser · ") + eur2(lo.price || 0) + (lo.promo ? " (code " + lo.promo.code + ", −" + lo.promo.pct + " %)" : ""), k: "plan" });
+  if (lo && lo.withdrawal && !lo.withdrawal.refundedAt) alerts.push({ at: lo.at || null, tone: "bad", n: "Rétractation : rembourser " + eur2(lo.withdrawal.refund || 0), k: "plan" });
+  if (lo && lo.cancel && lo.cancel.stripe !== "ok" && !lo.cancel.doneAt) alerts.push({ at: lo.at || null, tone: "bad", n: "Résiliation : arrêter l'abonnement dans Stripe", k: "plan" });
+  if (lo && lo.cancel && lo.cancel.refund > 0 && !lo.cancel.refundedAt) alerts.push({ at: lo.at || null, tone: "bad", n: "Résiliation : rembourser " + eur2(lo.cancel.refund), k: "plan" });
   if (lite && liteNoticeDue(plan)) alerts.push({ tone: "warn", n: "Reconduction annuelle le " + fmtD(isoOf(new Date(plan.untilMs))) + " : envoyer l'information au client", k: "plan" });
   if (plan && plan.source && ["code", "paiement"].includes(plan.source.kind) && !plan.reviewedAt && plan.status === "active" && !auto) alerts.push({ tone: "gold", n: "Nouvel accès (" + (plan.source.kind === "code" ? "code" : "paiement") + ") : vérifier le plan", k: "plan" });
   if ((sum.lastPain || 0) >= 4) alerts.push({ tone: "bad", n: "Douleur " + sum.lastPain + "/10", k: "seances" });
@@ -3926,7 +3928,7 @@ function rowInfo(row, lib, today, settings) {
     if (ps.phase === "fini" && !lite && !datedOk) alerts.push({ tone: "muted", n: "Programme terminé : renouveler ou archiver", k: "plan" });
     if (ps.phase === "fini" && datedOk && plan.offer !== "surmesure") alerts.push({ tone: "gold", n: "Programme terminé : le client choisit le suivant (ou propose-le)", k: "plan" });
   }
-  if (sum.lastCheckinW && !lite && !auto && !(row.replies && row.replies["w" + sum.lastCheckinW])) alerts.push({ tone: plan && plan.offer === "surmesure" ? "warn" : "gold", n: "Bilan S" + sum.lastCheckinW + " à lire" + (sum.lastQuestion ? " · question" : "") + (plan && plan.offer === "surmesure" ? " · Sur mesure, prioritaire" : ""), k: "bilans" });
+  if (sum.lastCheckinW && !lite && !auto && !(row.replies && row.replies["w" + sum.lastCheckinW])) alerts.push({ at: sum.lastCheckinAt || null, tone: plan && plan.offer === "surmesure" ? "warn" : "gold", n: "Bilan S" + sum.lastCheckinW + " à lire" + (sum.lastQuestion ? " · question" : "") + (plan && plan.offer === "surmesure" ? " · Sur mesure, prioritaire" : ""), k: "bilans" });
   const price = plan && plan.status === "active" ? (lite ? litePrice(settings, (plan.lite && plan.lite.period) || "mois", !!(plan.lite && plan.lite.nutri)) : offerPrice(settings, plan.offer, dated ? plan.grantWeeks : plan.weeks)) : null;
   /* revenu mensuel moyen : prix ramené à 4 semaines (Lite annuel : prix / 12 ; 6 et 12 mois : prix / nombre de mois ; accès offert : 0) */
   const mrr = !price ? 0 : lite ? (plan.lite && plan.lite.mode === "code" ? 0 : liteOk ? (plan.lite && plan.lite.period === "an" ? price / 12 : price) : 0)
@@ -3984,10 +3986,13 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
     <main className="c-content">
       <${CoachRulesAlert} errs=${[clients.err, plans.err, replies.err, notes.err, codes.err]} onRetry=${() => setRev((x) => x + 1)} />
       ${!db ? html`<div className="alert warn"><div><b>Enregistrement indisponible ici</b><p>Ouvre l'application depuis claude.ai pour enregistrer tes clients et tes programmes. Les exemples restent consultables.</p></div></div>` : null}
-      ${view === "dash" && msgUnread.length ? html`<div className="alert gold msg-alert"><div><b>${plural(msgUnread.length, "message non lu", "messages non lus")}</b><p>${msgUnread.slice(0, 4).map((r) => r.profile.name || "Client").join(", ")}${msgUnread.length > 4 ? "…" : ""}</p></div><${Btn} small onClick=${() => go("messages")}>Lire</${Btn}></div>` : null}
+      {/* plus de bandeau des messages non lus : il faisait doublon avec « À traiter » sur le tableau de
+          bord, et le poser sur les autres écrans n'aurait fait qu'ajouter du bruit. Le compte reste
+          visible en permanence sur l'onglet Messages du menu (.nav-n). */}
       ${view === "messages" ? html`<${CoachInbox} rows=${rows} seen=${msgSeen} openClient=${openClient} />` : null}
       ${view === "dash" ? html`<${Dashboard} rows=${rows} demoOn=${demoOn} realCount=${realIds.length} setShowDemo=${setShowDemo} openClient=${openClient}
-          onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} onPreview=${() => setPreview(true)} settings=${settings} db=${db} versAthlete=${versAthlete} />` : null}
+          onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} onPreview=${() => setPreview(true)} settings=${settings} db=${db} versAthlete=${versAthlete}
+          msgUnread=${msgUnread} goMessages=${() => go("messages")} />` : null}
       ${view === "equipe" ? html`<${EquipeScreen} db=${db} rows=${rows} openClient=${openClient} />` : null}
       ${view === "clients" ? html`<${ClientsList} rows=${rows} openClient=${openClient} onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} db=${db} settings=${settings} />` : null}
       ${view === "client" && selRow ? html`<${ClientDetail} key=${selRow.cid} row=${selRow} demoData=${selRow.demo ? demo[selRow.cid] : null} db=${db} lib=${lib} exo=${exo}
@@ -4057,7 +4062,7 @@ function CoachRulesAlert({ errs, onRetry }) {
 }
 
 /* résiliations envoyées depuis le formulaire public du site */
-function PublicCancels({ db, rows, openClient }) {
+function PublicCancels({ db, rows, openClient, onCount }) {
   const toast = useToast();
   const [list, setList] = useState([]);
   useEffect(() => {
@@ -4065,17 +4070,20 @@ function PublicCancels({ db, rows, openClient }) {
     try { u = db.collection("resiliations").onSnapshot((s) => setList(s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => !x.done).sort((a, b) => String(a.at).localeCompare(String(b.at)))), () => {}); } catch (e) {}
     return () => { try { u && u(); } catch (e) {} };
   }, [db]);
+  /* le nombre remonte au tableau de bord, pour que « À traiter » compte tout au même endroit.
+     Ce hook est AVANT le retour anticipé : après, il ne s'exécuterait pas quand la liste est vide. */
+  useEffect(() => { if (onCount) onCount(list.length); }, [list.length]);
   if (!list.length) return null;
   const byMail = (m) => rows.find((r) => !r.demo && String((r.profile && r.profile.email) || "").toLowerCase() === m);
   const done = async (x) => { try { await db.doc("resiliations/" + x.id).update({ done: true, doneAt: nowISO() }); toast("Résiliation traitée.", "ok"); } catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); } };
-  return html`<div className="alert bad"><div><b>${plural(list.length, "résiliation reçue", "résiliations reçues")} depuis le site</b>
+  return html`<div className="alert bad" id="a-resiliations"><div><b>${plural(list.length, "résiliation reçue", "résiliations reçues")} depuis le site</b>
     ${list.map((x) => { const r = byMail(x.email); return html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · ${x.name} · ${x.email}${x.ref ? " · commande " + x.ref : ""}${x.msg ? " · « " + x.msg + " »" : ""}
       ${r ? html` · <button type="button" className="linkbtn" onClick=${() => openClient(r.cid)}>Ouvrir la fiche</button>` : " · compte introuvable"} · <button type="button" className="linkbtn" onClick=${() => done(x)}>Traitée</button></p>`; })}
     <p className="small">À faire : arrêter l'abonnement dans Stripe (fin de période), puis confirmer par e-mail au client la date de fin et l'arrêt des prélèvements.</p></div></div>`;
 }
 /* demandes de devis de l'offre club, envoyées depuis la page d'accueil du site */
 const CLUB_OFFRES_N = { saison: "la saison", cycle: "un cycle", joueurs: "saison + accès joueurs" };
-function ClubDemandes({ db, settings }) {
+function ClubDemandes({ db, settings, onCount }) {
   const toast = useToast();
   const [list, setList] = useState([]);
   useEffect(() => {
@@ -4083,6 +4091,9 @@ function ClubDemandes({ db, settings }) {
     try { u = db.collection("demandes_club").onSnapshot((s) => setList(s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => !x.done).sort((a, b) => String(b.at).localeCompare(String(a.at)))), () => {}); } catch (e) {}
     return () => { try { u && u(); } catch (e) {} };
   }, [db]);
+  /* le nombre remonte au tableau de bord, pour que « À traiter » compte tout au même endroit.
+     Ce hook est AVANT le retour anticipé : après, il ne s'exécuterait pas quand la liste est vide. */
+  useEffect(() => { if (onCount) onCount(list.length); }, [list.length]);
   if (!list.length) return null;
   const done = async (x) => { try { await db.doc("demandes_club/" + x.id).update({ done: true, doneAt: nowISO() }); toast("Demande traitée.", "ok"); } catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); } };
   /* le prix de la demande telle qu'elle est faite : ce qu'il reste à écrire dans le devis */
@@ -4092,18 +4103,40 @@ function ClubDemandes({ db, settings }) {
     const j = x.offre === "joueurs" ? nj * (clubPrice(settings, "joueur") || 0) : 0;
     return eur((base || 0) + j) + (j ? " (" + eur(base) + " + " + plural(nj, "joueur") + ")" : "");
   };
-  return html`<div className="alert gold"><div><b>${plural(list.length, "demande de devis club", "demandes de devis club")}</b>
+  return html`<div className="alert gold" id="a-devis"><div><b>${plural(list.length, "demande de devis club", "demandes de devis club")}</b>
     ${list.map((x) => html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · <b>${x.club}</b>${x.sport ? " · " + x.sport : ""}${x.joueurs ? " · " + plural(x.joueurs, "joueur") : ""} · ${CLUB_OFFRES_N[x.offre] || x.offre} → ${chiffre(x)}
       <br /><span className="muted small">${x.name} · ${x.email}${x.tel ? " · " + x.tel : ""}${x.msg ? " · « " + x.msg + " »" : ""}</span>
       · <button type="button" className="linkbtn" onClick=${() => done(x)}>Traitée</button></p>`)}
     <p className="small">À faire : envoyer le devis, puis à l'accord ouvrir la saison ou le cycle au club et créer les accès joueurs.</p></div></div>`;
 }
 /* ---------- Tableau de bord ---------- */
-function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete }) {
+/* « À traiter » : UNE liste, et un compteur qui dit la vérité.
+   Avant, le travail d'Antoine était éparpillé sur quatre surfaces — un bandeau de messages non lus, une
+   carte des résiliations, une carte des demandes de club, et une liste qui ne voyait que les alertes
+   clients. Le compteur, lui, ne comptait pas la même chose que la liste juste en dessous. On réunit
+   tout : chaque ligne dit qui, quoi, depuis quand, et un clic mène là où l'on agit. */
+function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages }) {
+  const [nCancel, setNCancel] = useState(0);
+  const [nDevis, setNDevis] = useState(0);
+  const [tout, setTout] = useState(false);
   const active = rows.filter((r) => r.info.plan && r.info.plan.status === "active" && (r.info.lite ? r.info.liteOk : r.info.dated ? r.info.datedOk : r.info.ps && r.info.ps.phase !== "fini"));
   const alerts = rows.flatMap((r) => r.info.alerts.map((a) => ({ ...a, r })));
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
-  alerts.sort((a, b) => order[a.tone] - order[b.tone]);
+  const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
+  const aFaire = [
+    ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client",
+      sous: a.r.info.prog ? a.r.info.prog.n : "", at: a.at || null,
+      go: () => openClient(a.r.cid, ["plan", "bilans", "seances", "ia", "videos", "sante", "nutrition"].includes(a.k) ? a.k : "vue") })),
+    ...(msgUnread || []).map((r) => ({ tone: "gold", n: "Message non lu", qui: (r.profile && r.profile.name) || "Client", sous: "", at: null, go: goMessages })),
+    ...(nCancel ? [{ tone: "bad", n: plural(nCancel, "résiliation à traiter", "résiliations à traiter"), qui: "Depuis le site", sous: "", at: null, go: () => saute("a-resiliations") }] : []),
+    ...(nDevis ? [{ tone: "gold", n: plural(nDevis, "demande de devis club", "demandes de devis club"), qui: "Depuis le site", sous: "", at: null, go: () => saute("a-devis") }] : []),
+  ];
+  const jours = (at) => { try { return at ? diffDays(String(at).slice(0, 10), todayISO()) : null; } catch (e) { return null; } };
+  /* du plus grave au moins grave, puis du plus ancien au plus récent : ce qui attend depuis longtemps
+     remonte, au lieu de se faire enterrer par ce qui vient d'arriver. */
+  aFaire.sort((a, b) => (order[a.tone] - order[b.tone]) || ((jours(b.at) || 0) - (jours(a.at) || 0)));
+  const nFaire = aFaire.filter((x) => x.tone !== "muted").length;
+  const vus = tout ? aFaire : aFaire.slice(0, 12);
   const wkDone = active.reduce((s, r) => s + Math.min(r.info.weekDone, r.info.weekPlanned), 0), wkPl = active.reduce((s, r) => s + r.info.weekPlanned, 0);
   const mrr = active.reduce((s, r) => s + (r.info.mrr || 0), 0);
   const now = new Date();
@@ -4112,19 +4145,21 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
     <header className="page-h"><div><div className="eyebrow">${JOURS[now.getDay()]} ${fmtD(todayISO())}</div><h1>Bonjour ${name}</h1></div>
       <div className="btnrow"><${Btn} onClick=${onAdd}>Ajouter un client</${Btn}>${window.IS_SITE ? null : html`<${Btn} kind="ghost" onClick=${onImport}>Importer un envoi</${Btn}>`}
         ${versAthlete ? html`<${Btn} kind="quiet" onClick=${versAthlete}>Mon espace athlète</${Btn}>` : null}</div></header>
-    ${window.IS_SITE && db ? html`<${PublicCancels} db=${db} rows=${rows} openClient=${openClient} /><${ClubDemandes} db=${db} settings=${settings} />` : null}
+    ${window.IS_SITE && db ? html`<${PublicCancels} db=${db} rows=${rows} openClient=${openClient} onCount=${setNCancel} /><${ClubDemandes} db=${db} settings=${settings} onCount=${setNDevis} />` : null}
     ${legalMissing(settings).length ? html`<div className="alert warn"><div><b>Informations légales à compléter</b><p>${legalMissing(settings).join(", ")} : elles s'affichent dans tes conditions de vente et tes mentions légales.</p></div></div>` : null}
     ${demoOn ? html`<div className="alert gold"><div><b>${realCount ? "Exemples affichés" : "Exemples affichés en attendant tes premiers clients"}</b><p>Les clients marqués EXEMPLE ne sont pas enregistrés : ils montrent ce que tu verras.</p></div><${Btn} small kind="ghost" onClick=${() => setShowDemo(false)}>Masquer</${Btn}></div>`
       : html`<div className="right"><button type="button" className="linkbtn" onClick=${() => setShowDemo(true)}>Afficher les exemples</button></div>`}
     <div className="stats4">
       <${Stat} n=${active.length} label="Clients actifs" />
-      <${Stat} n=${alerts.filter((a) => a.tone !== "muted").length} label="À traiter" tone=${alerts.some((a) => a.tone === "bad") ? "bad" : ""} />
+      <${Stat} n=${nFaire} label="À traiter" tone=${aFaire.some((a) => a.tone === "bad") ? "bad" : ""} />
       <${Stat} n=${wkPl ? wkDone + "/" + wkPl : "—"} label="Séances cette semaine" sub=${wkPl ? Math.round((wkDone / wkPl) * 100) + " % réalisées" : null} />
       <${Stat} n=${eur(mrr)} label="Revenu mensuel estimé" sub="formules actives" />
     </div>
-    <${Card} title="À traiter" sub=${alerts.length ? plural(alerts.length, "point") : "Rien d'urgent"}>
-      ${alerts.length ? html`<ul className="alerts">${alerts.slice(0, 14).map((a, i) => html`<li key=${i}><button type="button" onClick=${() => openClient(a.r.cid, ["plan", "bilans", "seances", "ia", "videos", "sante", "nutrition"].includes(a.k) ? a.k : "vue")}>
-        <${Pill} tone=${a.tone}>${a.n}</${Pill}><b>${a.r.profile.name || "Client"}</b><span className="muted small">${a.r.info.prog ? a.r.info.prog.n : ""}</span></button></li>`)}</ul>`
+    <${Card} title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") : "Rien d'urgent"}>
+      ${aFaire.length ? html`<ul className="alerts">${vus.map((a, i) => { const j = jours(a.at); return html`<li key=${i}><button type="button" onClick=${a.go}>
+        <${Pill} tone=${a.tone}>${a.n}</${Pill}><b>${a.qui}</b><span className="muted small">${a.sous}</span>
+        ${j !== null && j > 0 ? html`<span className="af-j">${"depuis " + j + " j"}</span>` : null}</button></li>`; })}</ul>
+        ${aFaire.length > vus.length ? html`<div className="center"><button type="button" className="linkbtn" onClick=${() => setTout(true)}>${"Voir les " + (aFaire.length - vus.length) + " autres"}</button></div>` : null}`
         : html`<p className="muted small">Tous les bilans ont une réponse et aucun client n'a d'alerte.</p>`}
     </${Card}>
     <${Card} title="Clients" action=${html`<span className="muted small">${plural(rows.length, "client")}</span>`}><${ClientTable} rows=${rows} openClient=${openClient} /></${Card}>

@@ -1,0 +1,69 @@
+{
+ "semaine": "2026-12-14",
+ "publications": [
+  {
+   "id": "2026-12-14-a",
+   "quand": "2026-12-14T12:30",
+   "type": "story",
+   "images": [
+    "01_story_lundi_chiffre.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un quiz : à publier toi-même"
+  },
+  {
+   "id": "2026-12-14-b",
+   "quand": "2026-12-15T18:30",
+   "type": "post",
+   "images": [
+    "02_post_mardi_force.jpg"
+   ],
+   "auto": true,
+   "legende": "Les fêtes arrivent, l'agenda explose. Bonne nouvelle : tu n'as pas besoin de tout garder pour garder ta force. 🏋️\nUne revue de la littérature a cherché la dose minimale pour ne rien perdre. Chez des adultes jeunes, la force et la masse musculaire ont tenu jusqu'à 32 semaines avec :\n1. une séance de musculation par semaine ;\n2. une seule série par exercice ;\n3. à condition que la charge reste la même.\n\nCe qui fait tout, c'est l'intensité. Garde tes charges, coupe le volume. Pour le cardio, c'est pareil : deux séances par semaine, plus courtes, à la même intensité.\nÇa marche pour quelques semaines de rush, pas pour progresser : en janvier, on remet le volume.\n👉 Enregistre ce post pour la semaine du 21. Samedi, je te donne la séance.\n\nSource : Spiering BA, Mujika I, Sharp MA, Foulis SA. Maintaining physical performance: the minimal dose of exercise needed to preserve endurance and strength over time. J Strength Cond Res. 2021;35(5):1449-1458 (revue ; endurance maintenue jusqu'à 15 semaines avec 2 séances par semaine à fréquence cardiaque d'effort maintenue ; chez les plus âgés, jusqu'à 2 séances et 2 à 3 séries pour garder la masse musculaire).\n\n#preparationphysique #musculation #force #entrainement #fetesdefinannee #rugby #sportcollectif #coachingenligne"
+  },
+  {
+   "id": "2026-12-14-c",
+   "quand": "2026-12-16T11:00",
+   "type": "story",
+   "images": [
+    "03_story_mercredi_recette.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un sondage : à publier toi-même"
+  },
+  {
+   "id": "2026-12-14-d",
+   "quand": "2026-12-17T18:30",
+   "type": "carrousel",
+   "images": [
+    "04_post_jeudi_touche_1.jpg",
+    "05_post_jeudi_touche_2.jpg",
+    "06_post_jeudi_touche_3.jpg",
+    "07_post_jeudi_touche_4.jpg",
+    "08_post_jeudi_touche_5.jpg"
+   ],
+   "auto": true,
+   "legende": "Une touche perdue, c'est souvent un lancer qui change sous la pression. 🏉\nLa fiche du talonneur, en 4 étapes :\n1. En retrait de la ligne, ballon à deux mains au-dessus de la tête, coudes fléchis.\n2. Vise un point au sol sous le sauteur, pas le sauteur lui-même.\n3. Un seul geste fluide des bras et du tronc, poignets jusqu'au bout. Pour lancer plus loin, pousse davantage avec les jambes.\n4. La même routine à chaque lancer : mêmes pieds, même prise, même rythme.\n\nDose : 3 séries de 6 lancers sur deux distances, 90 s de récupération. Ensuite, un sauteur qui bouge et une position annoncée au dernier moment.\nCe qu'on sait : chez trois lanceurs internationaux, le tronc et le coude gardaient la même position du lancer court au lancer long ; ce sont les jambes qui donnaient la longueur. Trois joueurs, c'est une piste, pas une loi : la répétition fait le reste.\n👉 Enregistre et envoie-le à ton talonneur. La fiche complète, avec son schéma, est dans l'application (onglet Technique du rugby).\n\nSource : Sayers MGL. Kinematic analysis of line-out throwing in elite international Rugby Union. J Sports Sci Med. 2011;10(3):553-558 (3 joueurs internationaux, lancers à 6, 10 et 15 m ; le plus précis gardait le bassin proche de la position neutre au lâcher).\n\n#rugby #talonneur #touche #rugbyamateur #techniquerugby #preparationphysique #avants #entrainement"
+  },
+  {
+   "id": "2026-12-14-e",
+   "quand": "2026-12-19T10:00",
+   "type": "story",
+   "images": [
+    "09_story_samedi_seance.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et une question : à publier toi-même"
+  },
+  {
+   "id": "2026-12-14-f",
+   "quand": "2026-12-20T19:00",
+   "type": "post",
+   "images": [
+    "10_post_dimanche_appli.jpg"
+   ],
+   "auto": true,
+   "legende": "Les fêtes, c'est deux semaines où tout le monde décroche. Pas obligé. 🎄\nDans l'application :\n1. Le défi du Nouvel an : 3 séances entre le 27 décembre et le 7 janvier, un badge à la clé.\n2. Une journée trop pleine ? Une séance flash à la maison.\n3. Ce qu'on ne te promet pas : une transformation en deux semaines. Garder le fil, c'est déjà beaucoup.\n\nTu veux voir avant de payer ? 7 jours d'essai gratuit avec le coach IA, sans paiement. Ensuite, dès 12,90 €, pour 1, 3, 6 ou 12 mois en paiement unique : pas d'abonnement qui se renouvelle sans toi. Droit de rétractation de 14 jours.\n👉 Lien en bio.\n\n#preparationphysique #coachingenligne #applicationsport #coachsportif #fetesdefinannee #bonneannee #bordeaux"
+  }
+ ]
+}

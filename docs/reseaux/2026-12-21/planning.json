@@ -1,0 +1,69 @@
+{
+ "semaine": "2026-12-21",
+ "publications": [
+  {
+   "id": "2026-12-21-a",
+   "quand": "2026-12-21T12:30",
+   "type": "story",
+   "images": [
+    "01_story_lundi_chiffre.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un quiz : à publier toi-même"
+  },
+  {
+   "id": "2026-12-21-b",
+   "quand": "2026-12-22T18:30",
+   "type": "carrousel",
+   "images": [
+    "02_post_mardi_flash_1.jpg",
+    "03_post_mardi_flash_2.jpg",
+    "04_post_mardi_flash_3.jpg",
+    "05_post_mardi_flash_4.jpg",
+    "06_post_mardi_flash_5.jpg"
+   ],
+   "auto": true,
+   "legende": "Pas de salle, pas de matériel, pas le temps ? 10 minutes suffisent pour ne pas décrocher pendant les fêtes. 🎄\nLa séance flash de l'application, à faire dans un salon :\n1. squat ;\n2. pompes (sur les genoux si besoin) ;\n3. fente arrière ;\n4. planche ;\n5. jumping jacks.\n40 secondes d'effort, 20 secondes pour passer au suivant, 2 tours.\n\nLe secret : les dernières répétitions doivent être dures. Une revue de 21 études montre que des charges légères menées jusqu'à l'échec font gagner autant de muscle que des charges lourdes. La force maximale, elle, progresse plus avec du lourd : en janvier, on reprend la barre.\n👉 Enregistre le carrousel et fais-la 2 ou 3 fois d'ici le Nouvel an. Dans l'application, elle compte aussi pour le défi de l'Avent.\n\nSource : Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res. 2017;31(12):3508-3523 (toutes les séries menées à l'échec ; charge légère ≤ 60 % du maximum).\n\n#preparationphysique #seancemaison #sansmateriel #entrainement #noel #fetesdefinannee #rugby #sportcollectif #coachingenligne"
+  },
+  {
+   "id": "2026-12-21-c",
+   "quand": "2026-12-23T11:00",
+   "type": "story",
+   "images": [
+    "07_story_mercredi_recette.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un sondage : à publier toi-même"
+  },
+  {
+   "id": "2026-12-21-d",
+   "quand": "2026-12-24T11:00",
+   "type": "post",
+   "images": [
+    "08_post_jeudi_alcool.jpg"
+   ],
+   "auto": true,
+   "legende": "Veille de Noël : on ne va pas te dire de ne pas trinquer. On va te dire ce que montre une étude. 🥂\n8 sportifs ont fait une séance de force puis de vélo, avant de boire l'équivalent d'une douzaine de verres sur la soirée. Résultat : la construction du muscle dans les heures qui suivent a baissé de 24 % malgré la protéine prise avec, et de 37 % quand l'alcool était pris avec des glucides.\nCe n'est pas le verre de champagne qui fait ça, c'est la grosse soirée.\nLe conseil pour les fêtes :\n1. si tu t'entraînes, mange un vrai repas protéiné après ;\n2. bois de l'eau entre deux verres ;\n3. le lendemain d'une grosse soirée, une séance légère plutôt qu'une séance lourde.\n👉 Partage-le à celui qui prévoit une séance jambes le 26 au matin.\n\nSource : Parr EB, Camera DM, Areta JL, Burke LM, Phillips SM, Hawley JA, Coffey VG. Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training. PLoS One. 2014;9(2):e88384 (8 hommes actifs, essai croisé ; 1,5 g d'alcool par kg de poids, environ 12 verres standard).\n\n#preparationphysique #recuperation #nutritionsportive #musculation #noel #fetesdefinannee #rugby #coachingenligne"
+  },
+  {
+   "id": "2026-12-21-e",
+   "quand": "2026-12-26T10:00",
+   "type": "story",
+   "images": [
+    "09_story_samedi_marche.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un curseur emoji : à publier toi-même"
+  },
+  {
+   "id": "2026-12-21-f",
+   "quand": "2026-12-27T11:00",
+   "type": "post",
+   "images": [
+    "10_post_dimanche_appli.jpg"
+   ],
+   "auto": true,
+   "legende": "Le défi du Nouvel an commence aujourd'hui dans l'application : 3 séances entre le 27 décembre et le 7 janvier, et le badge « Départ lancé » au bout. 🚀\nTa séance s'adapte à ton sport, à ton niveau et au matériel que tu as. Un jour trop chargé ? Une séance flash de 10 minutes compte aussi.\nCe qu'on ne te promet pas : une transformation en deux semaines. Juste un bon départ pour 2027.\n👉 Essaie 7 jours gratuitement avec le coach IA, sans paiement. Ensuite, l'Autonomie à 12,90 € le mois, paiement unique, sans abonnement. Lien en bio.\n\nSource : défis et formules de l'application (défi « Démarrage en trombe », `app/src/26_saisons.js` ; grille du 17 novembre 2026, conditions de vente art. 2).\n\n#preparationphysique #coachingenligne #nouvelan #objectif2027 #entrainement #rugby #sportcollectif #applicationsport"
+  }
+ ]
+}

@@ -50,6 +50,9 @@ FAIL=0
 # traductions : chaque texte visible doit exister en anglais et en espagnol (voir CLAUDE.md, « Langues »)
 # les trois cibles doivent porter le code actuel : une correction non reconstruite est deja arrivee deux fois
 if python3 tools/verif_cibles.py > "$LOG/cibles.txt" 2>&1; then echo "ok    cibles construites a jour"; else FAIL=1; echo "ÉCHEC cibles en retard :"; cat "$LOG/cibles.txt"; fi
+# un commentaire a la mode JSX dans un gabarit htm s'affiche en clair a l'ecran : deja arrive,
+# et parti en ligne. Ce controle ne demande pas node : il tourne partout.
+if python3 tools/verif_gabarits.py > "$LOG/gabarits.txt" 2>&1; then echo "ok    $(cat "$LOG/gabarits.txt")"; else FAIL=1; echo "ÉCHEC commentaire JSX dans un gabarit :"; head -8 "$LOG/gabarits.txt"; fi
 if command -v node > /dev/null; then
   [ -d tools/node_modules/acorn ] || npm install --prefix tools --silent > "$LOG/npm.txt" 2>&1
   # un hook declare apres un retour anticipe fait tomber toute l'application (erreur React #300)

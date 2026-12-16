@@ -28,6 +28,44 @@ function payLinkOf(settings, offer, weeks) {
   const l = settings && settings.pay && settings.pay.links && settings.pay.links[offer + "_" + weeks];
   return l && /^https:\/\//.test(l) ? l.trim() : null;
 }
+/* ---------- controle des reglages de vente ----------
+   Les prix enregistres par Antoine (settings.tarifs) l'emportent sur la grille du code : c'est voulu,
+   il doit pouvoir changer un prix sans developpeur. Mais l'effet de bord est traitre — une grille mise
+   a jour dans le code reste invisible si un ancien prix dort dans les reglages. On montre l'ecart au
+   lieu de le laisser agir en silence. */
+function tarifEcarts(settings) {
+  const out = [];
+  OFFERS.forEach((o) => {
+    if (o.retired) return;
+    DURS.forEach((d, i) => {
+      const t = settings && settings.tarifs && settings.tarifs[o.id];
+      const enregistre = t && t[d.w] !== undefined && t[d.w] !== null && t[d.w] !== "" && Number.isFinite(Number(t[d.w])) ? Number(t[d.w]) : null;
+      const reference = o.prix && o.prix[i] !== undefined ? Number(o.prix[i]) : null;
+      if (enregistre !== null && reference !== null && Math.abs(enregistre - reference) > 0.001) {
+        out.push({ offer: o.id, n: o.n, dur: d.n, weeks: d.w, enregistre, reference });
+      }
+    });
+  });
+  return out;
+}
+/* Liens de paiement absents. On ne signale rien si AUCUN lien n'est renseigne : c'est alors un choix
+   assume (« Antoine te contacte pour le paiement »). Le piege, c'est le trou partiel. */
+function payLiensManquants(settings) {
+  const liens = (settings && settings.pay && settings.pay.links) || {};
+  const vendues = OFFERS.filter((o) => !o.retired);
+  const attendus = [];
+  vendues.forEach((o) => DURS.forEach((d, i) => attendus.push({ cle: o.id + "_" + d.w, n: o.n, dur: d.n, prix: o.prix ? o.prix[i] : null })));
+  const remplis = attendus.filter((x) => /^https:\/\//.test(String(liens[x.cle] || "").trim()));
+  if (!remplis.length) return [];
+  return attendus.filter((x) => !/^https:\/\//.test(String(liens[x.cle] || "").trim()));
+}
+/* Liens qui ne correspondent plus a aucune formule en vente : restes des grilles precedentes. */
+function payLiensOrphelins(settings) {
+  const liens = (settings && settings.pay && settings.pay.links) || {};
+  const connus = new Set();
+  OFFERS.filter((o) => !o.retired).forEach((o) => DURS.forEach((d) => connus.add(o.id + "_" + d.w)));
+  return Object.keys(liens).filter((k) => !connus.has(k) && !k.startsWith("lite_") && /^https:\/\//.test(String(liens[k] || "").trim()));
+}
 function payMode(settings) { return (settings && settings.pay && settings.pay.mode) || "manuel"; }
 function stripeUrl(link, uid, order, email) {
   const ref = [uid, order.offer, order.offer === "lite" ? order.period + "-" + order.mode + (order.nutri ? "-n" : "") : order.weeks, order.id].join("__").replace(/[^A-Za-z0-9_-]/g, "");

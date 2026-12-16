@@ -15,6 +15,18 @@ on y lit ce qui a déjà été fait et ce qui a été écarté.
 - **Répondu dans `prepa-idees`** : `IDEES.md` déplace le lot n° 3 dans « Déjà traité » ; `agence/SEMAINE.md` note la ligne du développeur comme faite.
 - **Non fait, faute de temps** : le bloc « Questions fréquentes » de la page d'accueil (point 4 du plan du développeur, marqué « s'il reste du temps ») — repris au prochain passage.
 
+## 16 décembre 2026 · les offres « pas à jour » : l'explication, et deux défauts de ma main
+
+- **Antoine** : « les offres sur le site et l'application ne se sont pas mises à jour… les liens Stripe ». Et : « donne-moi un document pour préparer la suite ».
+- **Ce qui est à jour** : la grille du code correspond au mot près à `agence/commercial/offres.md` du 17 novembre (Autonomie 12,90 à 109 €, + coach IA 19 à 159 €, Suivi 89 à 849 €, Sur mesure 199 à 1 899 €). « Flex / ultra flex » n'existe nulle part : artefact de dictée, confirmé avec lui.
+- **L'explication, et elle est structurelle** : `settings.tarifs` **l'emporte sur la grille du code** (`offerPrice`). C'est voulu — Antoine doit pouvoir changer un prix sans développeur — mais l'effet de bord est traître : **une grille mise à jour dans le code reste invisible si un ancien prix dort dans les réglages**. Même mécanique pour les **liens Stripe**, rangés par identifiant de formule : au changement de grille, `essentiel_*`, `suivi_*` et `hybride_*` sont devenus orphelins, et les nouveaux n'existent que s'ils ont été créés.
+- **Ce qui est fait** : trois contrôles dans `13_acces.js` — `tarifEcarts()` (prix enregistré ≠ grille), `payLiensManquants()` et `payLiensOrphelins()`. Ils s'affichent dans Offres & réglages (avec un bouton « Remettre la grille de référence » qui remplit le tableau sans rien enregistrer) **et** remontent dans « À traiter ». Le signalement des liens ne se déclenche **que si au moins un lien existe** : qui vend volontairement en manuel n'est pas harcelé.
+- **`VENTE.md`**, généré par `tools/doc_vente.py` **depuis le contenu** (aucun prix retapé) : la grille, les 16 liens Stripe avec le champ exact où coller chacun, les deux pièges, et la marche à suivre quand un prix change.
+- **Deux défauts de ma main, trouvés par les tests et corrigés dans le produit, pas dans les tests** :
+  - **un commentaire affiché en clair dans l'espace coach**. J'avais écrit `{/* … */}` à la mode JSX ; `htm` n'y voit pas un commentaire mais du **texte**, et c'est parti en ligne avec la PR #59. Corrigé (le commentaire vit dans le corps de la fonction) et rendu impossible : `tools/verif_gabarits.py`, branché dans la batterie, sans dépendre de node. Sa première version accusait des `catch (e) { /* … */ }` légitimes : la règle ne vise plus que la forme JSX exacte, sans espace.
+  - **le nom du client sorti de la zone cliquable** par le regroupement de la veille : plus cliquable, et plus annoncé par un lecteur d'écran. Le nom redevient un bouton, et **il mène au point le plus urgent de la personne** — pas à une fiche générique : depuis le tableau de bord, un clic doit mener là où l'on agit.
+- **Au passage** : la tâche hebdomadaire du 16 a trouvé mon travail non commité en changeant de branche et l'a **mis de côté proprement, avec un message explicite**. Rien perdu. Les longues batteries sur ce Mac restent fragiles : la veille de la machine fait tomber des suites entières en délais d'attente, sans rapport avec le code.
+
 ## 8 décembre 2026 · « À traiter » : une seule liste, et un compteur qui dit la vérité
 
 - **Antoine** : « dans l'espace coach, pour les choses à traiter, j'aimerais que ce soit beaucoup plus facile et fluide. Je trouve que c'est pas assez optimisé. »

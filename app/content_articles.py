@@ -54,19 +54,20 @@ ARTICLES = [
      "titre": "Les fêtes : ce que la balance dit vraiment",
      "texte": ("Entre le 24 décembre et le 1er janvier, la balance monte. C'est attendu, c'est mesuré, et ça ne veut "
                "pas dire ce qu'on croit.\n\n"
-               "Ce que montre la science : près de 3 000 adultes de trois pays se sont pesés tous les jours pendant un "
-               "an. Autour de Noël, le poids monte en moyenne de 0,4 à 0,6 % — soit 300 à 450 g pour quelqu'un de "
-               "75 kg, pas trois kilos. La moitié de cette hausse repart dans les jours qui suivent ; l'autre moitié "
-               "est encore là à l'été suivant. Autrement dit : la semaine de fêtes n'est pas le problème, c'est le "
-               "mois de janvier sans séance qui l'est.\n\n"
+               "Ce que montre la science : 195 adultes ont été pesés régulièrement de l'automne à la fin de "
+               "l'hiver, puis une dernière fois l'automne suivant. Sur la période des fêtes, la prise moyenne "
+               "est de 370 g — pas les 2,3 kg qu'on répète partout. Mais elle ne repart pas : ni au printemps, "
+               "ni en été. Fin février il reste 480 g de plus qu'à l'automne, et ils sont encore là l'automne "
+               "suivant. Autrement dit : la semaine de fêtes n'est pas le problème, c'est le mois de janvier "
+               "sans séance qui l'est.\n\n"
                "Trois choses à faire, et une à ne pas faire. Garde deux séances par semaine, même courtes : les "
                "séances flash de l'application sont faites pour ça. Garde tes protéines et tes légumes aux repas "
                "normaux, sans rien changer aux repas de fête. Marche, surtout les jours de grande table. Et ne "
                "compense pas : sauter le repas suivant ou doubler le cardio ne récupère rien et dérègle la suite. Deux "
                "jours après un repas de fête, la balance mesure encore surtout de l'eau et de la digestion, pas du "
                "gras."),
-     "refs": ["Helander EE, Wansink B, Chieh A. Weight gain over the holidays in three countries. N Engl J Med. "
-              "2016;375(12):1200-1202."]},
+     "refs": ["Yanovski JA, Yanovski SZ, Sovik KN, Nguyen TT, O'Neil PM, Sebring NG. A prospective "
+              "study of holiday weight gain. N Engl J Med. 2000;342(12):861-867."]},
 ]
 for _a in ARTICLES:
     assert _a.get("id") and _a.get("semaine") and _a.get("titre") and _a.get("texte") and _a.get("refs"), _a.get("id")

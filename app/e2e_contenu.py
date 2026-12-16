@@ -101,6 +101,16 @@ async def run():
             ok(all(x[1] and x[2] for x in r5["all"]), "3 articles de décembre 2026, chacun avec sa source", r5["all"])
             ok([x[1] for x in r5["sem"]] == ["foot-muscu", "rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "fetes-balance"],
                "article de la semaine : le plus récent déjà commencé, jamais de trou", r5["sem"])
+            # L'article des fêtes citait Helander/Wansink (N Engl J Med 2016) : Wansink a une faute scientifique
+            # établie et 17 articles rétractés. Celui-ci ne l'est pas, mais la source a été remplacée par
+            # Yanovski 2000 (NIH), dont les chiffres sont ceux écrits dans le texte. Test pour que ça le reste.
+            r6 = await co.evaluate("""() => { const a = ARTICLES.find((x) => x.id === "fetes-balance") || {};
+              return { refs: (a.refs || []).join(" "), texte: a.texte || "" }; }""")
+            ok("Yanovski" in r6["refs"] and "2000;342(12):861-867" in r6["refs"]
+               and "Wansink" not in r6["refs"],
+               "article des fêtes : source Yanovski 2000, et plus aucune source rétractable", r6["refs"])
+            ok("370 g" in r6["texte"] and "480 g" in r6["texte"] and "2,3 kg" in r6["texte"],
+               "article des fêtes : les chiffres du texte sont ceux de l'étude citée", r6["texte"][:120])
             ok(r["hal"] == "veloute_potiron" and r["noel"] == "dinde_chataignes" and r["paques"] == "agneau_printemps", "recette du moment : Halloween, Noël, Pâques", r)
             ok(r["cdm_debut"] is False and r["cdm_fin"] == "pates_match", "grande compétition : pâtes de veille de match seulement la dernière semaine", r)
             ok(r["noel_veg"] != "dinde_chataignes" and r["nov"] is False, "client végétarien : pas de dinde à Noël ; hors événement, recette de saison", r)

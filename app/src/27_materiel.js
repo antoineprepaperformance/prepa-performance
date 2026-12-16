@@ -70,6 +70,12 @@ function SemaineResume({ w }) {
 function natFreq(prog) { const c = (prog && prog.blocks || []).map((b) => (b.sessions || []).length).filter((n) => n > 0); return c.length ? Math.min(...c) : 0; }
 /* lieu du plan déduit du matériel : « maison » seulement pour un programme qui a une version maison */
 function matLieu(prog, p) { const mat = matOf(p); return mat ? (prog && prog.maison && !mat.includes("salle") ? "maison" : "salle") : null; }
+/* formule Nutrition seule : le suivi est « nutrition seulement », quoi qu'indique le profil (le client ne peut pas
+   ajouter de séances sans changer de formule). Rien n'est écrit dans le profil : s'il passe à Autonomie, il
+   retrouve ses choix. */
+const NUT_MODS = { muscu: false, cardio: false, nutrition: true };
+function offerNut(plan) { return !!plan && !!(OFFERS_ALL.find((x) => x.id === plan.offer) || {}).nut; }
+function profPlan(p, plan) { return offerNut(plan) ? { ...(p || {}), modules: NUT_MODS } : p; }
 function modsAll(m) { return !m || (m.muscu && m.cardio && m.nutrition); }
 function trainOn(m) { return !m || m.muscu || m.cardio; }
 /* nutrition affichée : formule qui l'inclut et module choisi */
@@ -302,15 +308,17 @@ function SemaineEditeur({ data, src, plan, lib, onDone }) {
 /* résumé sur le profil du client et dans l'espace coach */
 function PersoCard({ data, src, plan, lib, coachView }) {
   const [edit, setEdit] = useState(false);
-  const p = data.profile || {};
+  const nut = offerNut(plan);
+  const p = profPlan(data.profile || {}, plan);
   const mat = matOf(p), mods = modsOf(p), rythme = rythmeOf(p), sem = semaineOf(p);
-  return html`<${Card} title=${coachView ? "Suivi choisi par le client" : "Mon suivi sur mesure"} sub=${coachView ? null : "Ton matériel et ce que tu veux travailler : le programme s'adapte."}
-    action=${src && src.setProfile ? html`<${Btn} small kind="ghost" onClick=${() => setEdit(true)}>Modifier</${Btn}>` : null}>
+  return html`<${Card} title=${coachView ? "Suivi choisi par le client" : "Mon suivi sur mesure"} sub=${coachView ? null : nut ? "Formule Nutrition seule : tes repères, tes repas et tes recettes." : "Ton matériel et ce que tu veux travailler : le programme s'adapte."}
+    action=${src && src.setProfile && !nut ? html`<${Btn} small kind="ghost" onClick=${() => setEdit(true)}>Modifier</${Btn}>` : null}>
     <dl className="dl"><dt>Suivi</dt><dd>${modsLabel(mods)}</dd>
       ${trainOn(mods) ? html`<dt>Matériel</dt><dd>${mat ? matLabel(mat) : plan && plan.equipment === "maison" ? "Maison (version maison du programme)" : "Salle de sport"}</dd>` : null}
       ${trainOn(mods) && rythme ? html`<dt>Rythme</dt><dd>${plural(rythme, "jour")} par semaine</dd>` : null}
       ${trainOn(mods) && sem ? html`<dt>Répartition</dt><dd><${SemaineResume} w=${sem} /></dd>` : null}</dl>
-    ${!coachView && !mat ? html`<p className="muted small">Indique ton matériel : les exercices que tu ne peux pas faire seront remplacés par un équivalent.</p>` : null}
+    ${nut ? html`<p className="muted small">${coachView ? "Formule Nutrition seule : pas de séance d'entraînement." : "Pour ajouter des séances de musculation ou de cardio, passe à la formule Autonomie."}</p>` : null}
+    ${!coachView && !mat && !nut ? html`<p className="muted small">Indique ton matériel : les exercices que tu ne peux pas faire seront remplacés par un équivalent.</p>` : null}
     <${Modal} open=${edit} title=${coachView ? "Suivi du client" : "Mon suivi sur mesure"} onClose=${() => setEdit(false)}>${edit ? html`<${PersoEditor} data=${data} src=${src} plan=${plan} lib=${lib} onDone=${() => setEdit(false)} />` : null}</${Modal}>
   </${Card}>`;
 }

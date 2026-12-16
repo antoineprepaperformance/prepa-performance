@@ -37,7 +37,7 @@
      SANTE_ECART_MIN        (facultatif) minutes entre deux envois du Raccourci iPhone pour un même jour, par défaut 15. */
 
 /* grille en vigueur : prix par formule et par durée en semaines (1, 3, 6 et 12 mois) ; réglage « tarifs » de l'espace coach */
-const DEFAULT_TARIFS = { auto: { 4: 12.9, 12: 33, 26: 59, 52: 109 }, ia: { 4: 19, 12: 49, 26: 89, 52: 159 }, suivi2: { 4: 89, 12: 239, 26: 449, 52: 849 }, surmesure: { 4: 199, 12: 539, 26: 999, 52: 1899 },
+const DEFAULT_TARIFS = { nut: { 4: 5.9, 12: 15, 26: 27, 52: 49 }, auto: { 4: 12.9, 12: 33, 26: 59, 52: 109 }, ia: { 4: 19, 12: 49, 26: 89, 52: 159 }, suivi2: { 4: 89, 12: 239, 26: 449, 52: 849 }, surmesure: { 4: 199, 12: 539, 26: 999, 52: 1899 },
   /* grille d'octobre 2026 : plus en vente, gardée pour les liens encore actifs */
   essentiel: { 4: 59, 12: 159, 26: 299, 52: 569 }, suivi: { 4: 119, 12: 319, 26: 599, 52: 1139 } };
 /* ancienne grille (1, 2 et 3 mois) : seulement pour les liens de 2 mois encore actifs et l'ancienne formule Hybride */

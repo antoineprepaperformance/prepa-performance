@@ -240,15 +240,17 @@ function Landing() {
   const dprog = PB.vitesse;
   const offers = OFFERS;
   /* ligne de réassurance sous les boutons du haut : le plus petit prix à 1 mois parmi les formules en vente, jamais un chiffre écrit en dur */
-  const heroPrices = offers.map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
+  /* « Dès … » : le prix d'entrée d'un programme (la Nutrition seule n'en a pas) */
+  const heroPrices = offers.filter((o) => !o.nut).map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
   const heroPrice = heroPrices.length ? Math.min(...heroPrices.map(Number)) : null;
   const sm = (settings && settings.surmesure) || {};
   /* essai gratuit de 7 jours : un code public créé dans l'espace coach (Codes & essais), appliqué à la fin de l'inscription */
   const essai = settings && settings.essai && settings.essai.on && settings.essai.code ? settings.essai : null;
   const tryIt = () => { try { localStorage.setItem("pending_code", essai.code); } catch (e) {} setPcode(essai.code); setAuth("signup"); };
-  /* Autonomie : une carte, deux niveaux (sans ou avec coach IA) */
-  const AUTO_IDS = ["auto", "ia"];
-  const autoOffers = offers.filter((o) => AUTO_IDS.includes(o.id)), otherOffers = offers.filter((o) => !AUTO_IDS.includes(o.id));
+  /* Autonomie : une carte, trois niveaux (sans ou avec coach IA, et la nutrition seule) */
+  const AUTO_IDS = ["auto", "ia", "nut"];
+  const autoOffers = AUTO_IDS.map((id) => offers.find((o) => o.id === id)).filter(Boolean), otherOffers = offers.filter((o) => !AUTO_IDS.includes(o.id));
+  const subN = { ia: "Avec le coach IA", nut: "Nutrition seule" }, subD = (o) => (o.id === "ia" ? "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme. " + aiLimitTxt(settings, o.id) : o.id === "nut" ? "Objectif calculé, journal des repas, plats types, scan des produits et recettes, sans programme d'entraînement ni coach IA." : "Sans coach IA.");
   const prices = (o) => html`<div className="l-prices">${DURS.map((d) => { const v = offerPrice(settings, o.id, d.w); return html`<div key=${d.w}><b>${eur2(v)}</b><small>${d.n}</small>${isLongW(d.w) && v ? html`<small>${"soit " + eur(Math.round(v / monthsOfW(d.w))) + "/mois"}</small>` : null}</div>`; })}</div>`;
   const coach = (settings && settings.coach) || {};
   const steps = [["Choisis ton objectif", "8 programmes : perte de poids, muscle, force, vitesse, sports collectifs, remise en forme, course, retour après blessure."],
@@ -275,7 +277,7 @@ function Landing() {
     <section className="l-sec"><h2>Les programmes</h2><div className="pgrid wide">${PROGS.map((p) => html`<div key=${p.id} className="pcard"><b>${p.n}</b><span>${p.short}</span><small>${p.lieu} · 12 semaines</small></div>`)}</div></section>
     <section className="l-sec"><h2>Les formules</h2><div className="l-offers">${autoOffers.length ? html`<div className="card l-offer l-auto"><h3>Autonomie</h3>
       <p className="small">Tous les programmes et les profils, des séances qui s'ajustent toutes seules à tes résultats, les tests, les séances terrain, flash et récup, la santé au quotidien et la nutrition complète. Rien à attendre de personne : tu avances à ton rythme.</p>
-      ${autoOffers.map((o) => html`<div key=${o.id} className="l-sub"><b>${o.id === "ia" ? "Avec le coach IA" : "Programme + nutrition"}</b><p className="muted small">${o.id === "ia" ? "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme. " + aiLimitTxt(settings, o.id) : "Sans coach IA."}</p>${prices(o)}</div>`)}
+      ${autoOffers.map((o) => html`<div key=${o.id} className="l-sub"><b>${subN[o.id] || "Programme + nutrition"}</b><p className="muted small">${subD(o)}</p>${prices(o)}</div>`)}
       ${essai ? html`<button type="button" className="linkbtn" onClick=${tryIt}>Essai gratuit de 7 jours avec le coach IA, sans paiement</button>` : null}</div>` : null}
     ${otherOffers.map((o) => html`<div key=${o.id} className=${"card l-offer" + (o.top ? " top" : "")}>${o.top ? html`<span className="l-badge">Recommandé</span>` : null}<h3>${o.n}</h3>
       ${o.places ? html`<p className="small gold-t">${sm.on === false ? "Complet pour le moment : écris-moi pour être prévenu d'une place." : plural(Number(sm.places) || o.places, "place") + " seulement, pour garder du temps pour chacun."}</p>` : null}

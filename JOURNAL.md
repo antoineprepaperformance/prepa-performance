@@ -3,6 +3,15 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 28 décembre 2026 · une seule mise à jour pour lancer janvier, et l'accueil qui oriente mieux
+
+- **Une seule pull request au lieu de trois.** Les branches `maj/2026-12-08` (articles, handball, questions fréquentes) et `maj/2026-12-16-offres` (contrôles des offres, `VENTE.md`, deux correctifs de l'espace coach) entraient en conflit entre elles dès que l'une était fusionnée. Elles sont réunies ici, `docs/` reconstruit une fois. La n° 58 (Nutrition seule) reste à part, exprès : elle demande trois gestes à la main (règles Firestore, relais, liens Stripe), celle-ci n'en demande aucun.
+- **Code pionniers visible sur l'accueil, seulement quand il est vraiment utilisable** (décision du 14 décembre du dépôt privé). L'espace coach recopie l'état du code (actif, pourcentage, nombre maximal, date de fin) dans les réglages publics à chaque ouverture (`useLaunchSync`, `app/src/05_coach.js`) ; l'accueil affiche la ligne si le code est actif et non expiré (`pionniersLive`, `app/src/13_acces.js`). La collection `codes` reste illisible sans connexion : `firestore.rules` ne change pas. Rien n'est écrit en dur.
+- **Le bas de page redit le prix et propose l'essai** : celui qui a tout lu ne trouvait que « Créer mon compte ». Le bouton d'essai n'y est que si l'essai est en ligne.
+- **Un chemin pour les clubs dès le haut de page** : « Tu entraînes une équipe ? Voir l'offre club », et une adresse directe, `#offre-club`, à mettre dans un message. L'ancien lien `#clubs`, qui ouvre la demande de devis, marche toujours.
+- **Rien n'a été enlevé, aucun prix n'a changé**, aucun programme de client n'est touché.
+- Tests : cinq contrôles de plus dans `e2e_site.py`. Textes traduits en anglais et en espagnol (`--manque` à zéro).
+
 ## 16 décembre 2026 · les deux mises à jour débloquées, et la source des fêtes revérifiée
 
 - **Le vrai sujet du passage : rien n'était en ligne.** Le travail du 7 décembre (les 3 articles, le lot n° 4 handball, les questions fréquentes) vivait depuis neuf jours sur la branche `maj/2026-12-08` **sans pull request** — donc invisible pour les clients. La n° 58 (Nutrition seule), elle, était ouverte mais **en conflit avec `main`**, donc infusionnable d'un clic. `agence/SEMAINE.md` du 14 décembre mettait les deux en tête du plan. Les deux sont réparées ici, chacune sur sa propre branche : aucune nouvelle mise à jour n'a été empilée par-dessus.

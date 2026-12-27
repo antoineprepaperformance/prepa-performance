@@ -116,6 +116,7 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   const msgUnread = rows.filter((r) => !r.demo && msgUnreadCoach(r.profile, msgSeen[r.cid]));
   useAppBadge(msgUnread.length);
   useAutoActivate(db, rows, codes);
+  useLaunchSync(db, codes.items, settings);
   useLiteSync(db, rows);
   const fin = useAutoInvoices(db, rows, settings);
   const go = (v) => { setView(v); setSel(null); setProgSel(null); setEditDoc(null); try { window.scrollTo(0, 0); } catch (e) {} };
@@ -840,6 +841,20 @@ function useLiteSync(db, rows) {
     return () => { try { u && u(); } catch (e) {} };
   }, [db, rows]);
 }
+/* La page d'accueil annonce le code pionniers seulement s'il est utilisable. Elle ne lit que les réglages publics
+   (settings/app), jamais la collection « codes » : l'espace coach y recopie l'état du code à chaque ouverture et à chaque
+   changement (décision du 14 décembre 2026, QG). */
+function useLaunchSync(db, codes, settings) {
+  const c = (codes || {})[PIONNIERS.code] || null;
+  const want = c ? { on: c.kind === "promo" && codeState(c, null).ok, code: c.code, pct: Number(c.pct) || 0, max: Number(c.max) || 0, untilMs: c.expiresMs || null } : null;
+  const have = (settings && settings.pionniers) || null;
+  const key = want ? JSON.stringify(want) : "";
+  const same = !!(have && want) && JSON.stringify({ on: !!have.on, code: have.code, pct: Number(have.pct) || 0, max: Number(have.max) || 0, untilMs: have.untilMs || null }) === key;
+  useEffect(() => {
+    if (!db || !settings || !want || same) return;
+    dbSet(db, "settings/app", { ...settings, pionniers: want }).catch(() => {});
+  }, [db, key, same, !!settings]);
+}
 /* ---------- codes d'essai et codes offerts ---------- */
 /* lancement : l'essai gratuit de 7 jours (code public, proposé sur la page d'accueil) et le code pionniers (réduction sur une première commande) */
 const ESSAI_CODE = "ESSAI7", PIONNIERS = { code: "PIONNIERS", pct: 20, max: 20, until: "2027-01-31" };
@@ -870,7 +885,7 @@ function CodesView({ db, codes, rows, lib, settings }) {
   const essaiSet = async (code, on) => { await dbSet(db, "settings/app", { ...(settings || {}), essai: { on: !!on, code } }); };
   const isEssai = (c) => !!(settings && settings.essai && settings.essai.code === c.code);
   const toggle = async (c) => { try { await dbSet(db, "codes/" + c.code, { ...c, active: c.active === false }); if (isEssai(c)) await essaiSet(c.code, c.active === false); } catch (e) { toast("Modification impossible" + errWhy(e, true), "bad"); } };
-  const remove = async (c) => { try { await dbDel(db, "codes/" + c.code); if (isEssai(c)) await essaiSet(c.code, false); toast("Code supprimé.", "ok"); } catch (e) { toast("Suppression impossible" + errWhy(e, true), "bad"); } };
+  const remove = async (c) => { try { await dbDel(db, "codes/" + c.code); if (isEssai(c)) await essaiSet(c.code, false); if (c.code === PIONNIERS.code && settings && settings.pionniers) await dbSet(db, "settings/app", { ...settings, pionniers: { ...settings.pionniers, on: false } }); toast("Code supprimé.", "ok"); } catch (e) { toast("Suppression impossible" + errWhy(e, true), "bad"); } };
   const preset = async (kind) => {
     if (!db) { toast("Enregistrement indisponible ici.", "warn"); return; }
     const code = kind === "essai" ? ESSAI_CODE : PIONNIERS.code;

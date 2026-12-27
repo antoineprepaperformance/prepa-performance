@@ -186,6 +186,12 @@ function clubPionnier(settings) {
   const on = !(settings && settings.club && settings.club.pionnier === false) && p.on !== false;
   return on && p.texte ? p : null;
 }
+/* code pionniers sur la page d'accueil : affiché seulement s'il est actif, non expiré et avec une vraie réduction.
+   L'état vient de settings/app (recopié par l'espace coach), jamais de la collection « codes », qui reste privée. */
+function pionniersLive(settings) {
+  const p = settings && settings.pionniers;
+  return p && p.on === true && p.code && Number(p.pct) > 0 && (!p.untilMs || Date.now() <= p.untilMs) ? p : null;
+}
 function clubMinJ(settings) { const v = Number((settings && settings.club && settings.club.minJ) || CLUB.minJ || 15); return Number.isFinite(v) && v > 0 ? Math.round(v) : 15; }
 function liteLabel(x) { const l = (x && (x.lite || x)) || {}; if (l.mode === "code" || x.kind === "code") return "Lite offert" + (x.weeks ? " · " + durName(x.weeks) : ""); return "Lite " + (l.nutri ? "+ Nutrition " : "") + (l.period === "an" ? "annuel" : "mensuel") + (l.mode === "abo" ? " (abonnement)" : " (paiement d'avance)"); }
 function litePer(period) { return period === "an" ? "an" : "mois"; }

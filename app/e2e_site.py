@@ -78,6 +78,16 @@ async def run():
         hero = await home.locator(".l-hero").inner_text()
         ok("Dès " in hero and "paiement unique, sans abonnement" in hero and "rétractation de 14 jours" in hero and "9,90" not in hero,
            "accueil : ligne de réassurance sous les boutons du haut, prix calculé (grille du 17 novembre, plus de Lite à 9,90 €)", hero[:200])
+        # lancement (28 decembre 2026) : prix redit en bas de page, lien vers l'offre club, code pionniers seulement s'il est vraiment utilisable
+        cta = await home.locator(".l-cta").inner_text()
+        ok("Dès " in cta and "paiement unique, sans abonnement" in cta, "accueil : la ligne de prix est redite en bas de page", cta[:200])
+        ok(await home.locator(".l-pio").count() == 0, "accueil : pas de code pionniers annonce quand il n'est pas en ligne")
+        pio = await home.evaluate('''() => { const j = 86400000, n = Date.now(), v = (p) => !!pionniersLive({ pionniers: p });
+          return { actif: v({ on: true, code: "PIONNIERS", pct: 20, untilMs: n + j }), expire: v({ on: true, code: "PIONNIERS", pct: 20, untilMs: n - j }), coupe: v({ on: false, code: "PIONNIERS", pct: 20, untilMs: n + j }), vide: !!pionniersLive(null) }; }''')
+        ok(pio == {"actif": True, "expire": False, "coupe": False, "vide": False}, "code pionniers : annonce seulement s'il est actif et non expire", str(pio))
+        await home.locator(".l-toclub").first.click(); await home.wait_for_timeout(900)
+        ok(await home.evaluate("() => { const r = document.getElementById('clubs').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }"), "accueil : « Tu entraînes une équipe ? » mène à l'offre club")
+        await home.evaluate("scrollTo(0, 0)")
         # partenariat commercial : le lien remunere et son annonce sont indissociables (L121-1)
         pt = home.locator("#partenaire")
         ptxt = await pt.inner_text() if await pt.count() else ""

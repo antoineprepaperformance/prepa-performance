@@ -108,6 +108,11 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   }, [clients.items, plans.items, replies.items, demoOn, lib, today, settings]);
   const inbox = notes.items._inbox || {};
   const msgSeen = inbox.seen || {};
+  /* Plus de bandeau des messages non lus : il faisait doublon avec « À traiter » sur le tableau de
+     bord, et le poser sur les autres écrans n'aurait fait qu'ajouter du bruit. Le compte reste visible
+     en permanence sur l'onglet Messages du menu (.nav-n).
+     Leçon : dans un gabarit htm, un commentaire à la mode JSX s'affiche en clair à l'écran. Les
+     commentaires se mettent donc ICI, dans le corps de la fonction, jamais dans le gabarit. */
   const msgUnread = rows.filter((r) => !r.demo && msgUnreadCoach(r.profile, msgSeen[r.cid]));
   useAppBadge(msgUnread.length);
   useAutoActivate(db, rows, codes);
@@ -131,13 +136,10 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
     <main className="c-content">
       <${CoachRulesAlert} errs=${[clients.err, plans.err, replies.err, notes.err, codes.err]} onRetry=${() => setRev((x) => x + 1)} />
       ${!db ? html`<div className="alert warn"><div><b>Enregistrement indisponible ici</b><p>Ouvre l'application depuis claude.ai pour enregistrer tes clients et tes programmes. Les exemples restent consultables.</p></div></div>` : null}
-      {/* plus de bandeau des messages non lus : il faisait doublon avec « À traiter » sur le tableau de
-          bord, et le poser sur les autres écrans n'aurait fait qu'ajouter du bruit. Le compte reste
-          visible en permanence sur l'onglet Messages du menu (.nav-n). */}
       ${view === "messages" ? html`<${CoachInbox} rows=${rows} seen=${msgSeen} openClient=${openClient} />` : null}
       ${view === "dash" ? html`<${Dashboard} rows=${rows} demoOn=${demoOn} realCount=${realIds.length} setShowDemo=${setShowDemo} openClient=${openClient}
           onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} onPreview=${() => setPreview(true)} settings=${settings} db=${db} versAthlete=${versAthlete}
-          msgUnread=${msgUnread} goMessages=${() => go("messages")} />` : null}
+          msgUnread=${msgUnread} goMessages=${() => go("messages")} goReglages=${() => go("reglages")} />` : null}
       ${view === "equipe" ? html`<${EquipeScreen} db=${db} rows=${rows} openClient=${openClient} />` : null}
       ${view === "clients" ? html`<${ClientsList} rows=${rows} openClient=${openClient} onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} db=${db} settings=${settings} />` : null}
       ${view === "client" && selRow ? html`<${ClientDetail} key=${selRow.cid} row=${selRow} demoData=${selRow.demo ? demo[selRow.cid] : null} db=${db} lib=${lib} exo=${exo}
@@ -260,28 +262,51 @@ function ClubDemandes({ db, settings, onCount }) {
    carte des résiliations, une carte des demandes de club, et une liste qui ne voyait que les alertes
    clients. Le compteur, lui, ne comptait pas la même chose que la liste juste en dessous. On réunit
    tout : chaque ligne dit qui, quoi, depuis quand, et un clic mène là où l'on agit. */
-function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages }) {
+function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages, goReglages }) {
   const [nCancel, setNCancel] = useState(0);
   const [nDevis, setNDevis] = useState(0);
   const [tout, setTout] = useState(false);
   const active = rows.filter((r) => r.info.plan && r.info.plan.status === "active" && (r.info.lite ? r.info.liteOk : r.info.dated ? r.info.datedOk : r.info.ps && r.info.ps.phase !== "fini"));
   const alerts = rows.flatMap((r) => r.info.alerts.map((a) => ({ ...a, r })));
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
+  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
   const aFaire = [
-    ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client",
+    ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client", cid: a.r.cid,
       sous: a.r.info.prog ? a.r.info.prog.n : "", at: a.at || null,
       go: () => openClient(a.r.cid, ["plan", "bilans", "seances", "ia", "videos", "sante", "nutrition"].includes(a.k) ? a.k : "vue") })),
-    ...(msgUnread || []).map((r) => ({ tone: "gold", n: "Message non lu", qui: (r.profile && r.profile.name) || "Client", sous: "", at: null, go: goMessages })),
+    ...(msgUnread || []).map((r) => ({ tone: "gold", n: "Message non lu", qui: (r.profile && r.profile.name) || "Client", cid: r.cid, sous: "", at: null, go: goMessages })),
     ...(nCancel ? [{ tone: "bad", n: plural(nCancel, "résiliation à traiter", "résiliations à traiter"), qui: "Depuis le site", sous: "", at: null, go: () => saute("a-resiliations") }] : []),
     ...(nDevis ? [{ tone: "gold", n: plural(nDevis, "demande de devis club", "demandes de devis club"), qui: "Depuis le site", sous: "", at: null, go: () => saute("a-devis") }] : []),
+    /* deux pieges silencieux des reglages de vente : un ancien prix enregistre qui l'emporte sur la
+       grille, et un lien de paiement absent qui bascule le client en « Antoine te contacte ». */
+    ...(ecarts.length ? [{ tone: "warn", n: plural(ecarts.length, "prix différent de la grille", "prix différents de la grille"), qui: "Offres & réglages", sous: "", at: null, go: goReglages }] : []),
+    ...(liensKo.length ? [{ tone: "warn", n: plural(liensKo.length, "lien de paiement manquant", "liens de paiement manquants"), qui: "Offres & réglages", sous: "", at: null, go: goReglages }] : []),
   ];
   const jours = (at) => { try { return at ? diffDays(String(at).slice(0, 10), todayISO()) : null; } catch (e) { return null; } };
   /* du plus grave au moins grave, puis du plus ancien au plus récent : ce qui attend depuis longtemps
      remonte, au lieu de se faire enterrer par ce qui vient d'arriver. */
   aFaire.sort((a, b) => (order[a.tone] - order[b.tone]) || ((jours(b.at) || 0) - (jours(a.at) || 0)));
-  const nFaire = aFaire.filter((x) => x.tone !== "muted").length;
-  const vus = tout ? aFaire : aFaire.slice(0, 12);
+  /* le compteur compte TOUT ce que la liste affiche, points mineurs compris : un chiffre qui exclut
+     des lignes visibles n'est pas un chiffre auquel on peut se fier. */
+  const nFaire = aFaire.length;
+  /* regroupé par personne : un client qui a quatre points n'occupe plus quatre lignes. L'ordre des
+     groupes vient de l'ordre déjà trié (gravité, puis ancienneté) : le premier point d'un client
+     décide de sa place, donc le plus urgent et le plus ancien remontent.
+     Cliquer le NOM mène au point le plus urgent de cette personne — pas à une fiche générique :
+     depuis le tableau de bord, un clic doit mener là où l'on agit. Chaque pastille, elle, mène à
+     son point précis. */
+  const groupes = [];
+  const parQui = new Map();
+  aFaire.forEach((x) => {
+    let g = parQui.get(x.qui);
+    if (!g) { g = { qui: x.qui, cid: x.cid || null, sous: x.sous, vieux: null, items: [] }; parQui.set(x.qui, g); groupes.push(g); }
+    if (!g.sous && x.sous) g.sous = x.sous;
+    const j = jours(x.at);
+    if (j !== null && (g.vieux === null || j > g.vieux)) g.vieux = j;
+    g.items.push(x);
+  });
+  const vus = tout ? groupes : groupes.slice(0, 8);
   const wkDone = active.reduce((s, r) => s + Math.min(r.info.weekDone, r.info.weekPlanned), 0), wkPl = active.reduce((s, r) => s + r.info.weekPlanned, 0);
   const mrr = active.reduce((s, r) => s + (r.info.mrr || 0), 0);
   const now = new Date();
@@ -300,11 +325,12 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
       <${Stat} n=${wkPl ? wkDone + "/" + wkPl : "—"} label="Séances cette semaine" sub=${wkPl ? Math.round((wkDone / wkPl) * 100) + " % réalisées" : null} />
       <${Stat} n=${eur(mrr)} label="Revenu mensuel estimé" sub="formules actives" />
     </div>
-    <${Card} title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") : "Rien d'urgent"}>
-      ${aFaire.length ? html`<ul className="alerts">${vus.map((a, i) => { const j = jours(a.at); return html`<li key=${i}><button type="button" onClick=${a.go}>
-        <${Pill} tone=${a.tone}>${a.n}</${Pill}><b>${a.qui}</b><span className="muted small">${a.sous}</span>
-        ${j !== null && j > 0 ? html`<span className="af-j">${"depuis " + j + " j"}</span>` : null}</button></li>`; })}</ul>
-        ${aFaire.length > vus.length ? html`<div className="center"><button type="button" className="linkbtn" onClick=${() => setTout(true)}>${"Voir les " + (aFaire.length - vus.length) + " autres"}</button></div>` : null}`
+    <${Card} title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") + " · " + plural(groupes.length, "personne") : "Rien d'urgent"}>
+      ${aFaire.length ? html`<ul className="alerts">${vus.map((g) => html`<li key=${g.qui}>
+        <div className="af-qui">${g.items[0] && g.items[0].go ? html`<button type="button" className="af-n" onClick=${g.items[0].go}><b>${g.qui}</b></button>` : html`<b>${g.qui}</b>`}${g.sous ? html`<span className="muted small">${g.sous}</span>` : null}
+          ${g.vieux !== null && g.vieux > 0 ? html`<span className="af-j">${"depuis " + g.vieux + " j"}</span>` : null}</div>
+        <div className="af-l">${g.items.map((a, k) => html`<button key=${k} type="button" className="af-p" onClick=${a.go}><${Pill} tone=${a.tone}>${a.n}</${Pill}></button>`)}</div></li>`)}</ul>
+        ${groupes.length > vus.length ? html`<div className="center"><button type="button" className="linkbtn" onClick=${() => setTout(true)}>${"Voir les " + (groupes.length - vus.length) + " autres"}</button></div>` : null}`
         : html`<p className="muted small">Tous les bilans ont une réponse et aucun client n'a d'alerte.</p>`}
     </${Card}>
     <${Card} title="Clients" action=${html`<span className="muted small">${plural(rows.length, "client")}</span>`}><${ClientTable} rows=${rows} openClient=${openClient} /></${Card}>

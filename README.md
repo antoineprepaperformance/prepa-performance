@@ -51,6 +51,7 @@ app/
     28_pdf.js         séances en PDF : dépôt par le coach, ouverture par le client (morceaux dans Firestore, gratuit)
     38_equipe.js      offre club : lecture du classeur .xlsx dans le navigateur, modèles et clubs privés, découpage en cycles, recalage de la saison ou du cycle acheté sur les jours de chaque club, codes, carte du joueur et de l'entraîneur
     39_seance_pptx.js offre club : les séances en PowerPoint, à la feuille d'Antoine, aux couleurs et avec le logo du club (fichier fabriqué dans le navigateur)
+    40_atraiter.js    « À traiter » du tableau de bord : cases Vu, À gérer, Géré ; un point rangé revient seulement s'il y a du nouveau
   src/00_i18n.js      langues : choix FR / EN / ES, traduction de l'affichage au fil de l'eau
   src/site/           spécifique au site : Firebase, coach IA par le relais (01_ia.js), page d'accueil, connexion
   i18n/               _textes.json (textes extraits du code), en.json et es.json (traductions), _extra.json (textes composés), work/ (lots de traduction)

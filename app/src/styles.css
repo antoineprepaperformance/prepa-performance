@@ -316,7 +316,18 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 /* le nom ouvre la fiche du client : il doit rester cliquable, et annonce de qui il s'agit */
 .af-n { background: transparent; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
 .af-n:hover b { text-decoration: underline; }
-.af-l { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.af-l { display: flex; flex-direction: column; gap: 6px; margin-top: 5px; }
+/* un point par ligne : la pastille à gauche, les trois cases à droite (dessous sur un téléphone étroit) */
+.af-pt { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.af-pt .pill { white-space: normal; }
+.af-pt.vu .af-p { opacity: 0.55; }
+.af-c { display: flex; gap: 4px; margin-left: auto; }
+.af-b { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; border-radius: 8px; padding: 6px 7px; min-height: 36px; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.af-b:hover { color: var(--fg); background: var(--surface-2); }
+.af-b.on { color: var(--fg); font-weight: 600; }
+.af-x { width: 17px; height: 17px; border: 1.5px solid var(--muted); border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.af-b.on .af-x { background: var(--btn-bg); border-color: var(--btn-bg); }
+.af-b.on .af-x::after { content: ""; width: 4px; height: 8px; border: solid var(--btn-fg); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .af-p { background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .af-p:hover .pill { filter: brightness(1.25); }
 /* depuis combien de temps ce point attend : pousse a droite, pour trier d'un coup d'oeil */

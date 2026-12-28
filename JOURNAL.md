@@ -3,6 +3,13 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 28 décembre 2026 (soir) · la n° 58 (Nutrition seule) remise à jour par-dessus la n° 62
+
+- Après la fusion de la n° 62 sur `main`, la branche `maj/2026-12-07` (Nutrition seule) a été remise à jour par-dessus : `main` fusionné, conflits uniquement sur des fichiers construits (`docs/index.html`, `docs/sw.js`, `docs/i18n_en.json`, `docs/i18n_es.json`) et sur `app/i18n/_textes.json` (métadonnées de position, sans conséquence).
+- **Bug trouvé en vérifiant les traductions après la fusion** : la fusion automatique de `git` sur `app/i18n/en.json` et `es.json` ne signalait aucun conflit, mais avait silencieusement perdu des entrées — 8303 au lieu de 8471 (branche Nutrition) et 8486 (`main`). Deux fichiers JSON régénérés en entier à chaque lot de traduction peuvent se fusionner « proprement » au sens de `git` tout en perdant du contenu des deux côtés, sans avertissement. Corrigé en reconstituant les deux dictionnaires par union des deux branches (8502 entrées), puis en vérifiant qu'il ne manque plus rien (`node tools/i18n_extract.mjs --manque`).
+- `docs/` et la version Claude reconstruits. Batterie complète verte (`bash app/tests.sh`) : suites locales, du site et du relais, y compris `e2e_nut.py` (la formule Nutrition seule elle-même, intacte après fusion).
+- **À surveiller à l'avenir** : après toute fusion de `main` dans une branche encore ouverte, ne pas se fier à un merge « propre » sur `app/i18n/en.json` ou `es.json` — toujours vérifier `node tools/i18n_extract.mjs --manque` avant de pousser.
+
 ## 28 décembre 2026 (suite) · les séances d'un club en PowerPoint, à ses couleurs
 
 - **Demande d'Antoine**, avec sa feuille de séance comme modèle : que l'entraîneur d'un club télécharge lui-même ses séances en PowerPoint, aux couleurs et avec le logo de son club. Une page à afficher par séance (bandeau durée, contact, ressources, thème ; tableau heure, durée, combat, contenus, dispositif, pauses boisson ; deux équipes), puis le détail des exercices.

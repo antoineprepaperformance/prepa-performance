@@ -127,7 +127,12 @@ async def run():
             todo = c.locator("section.todo")
             ok(await todo.count() == 1 and "À faire aujourd'hui" in await todo.inner_text(), "page du jour : « À faire aujourd'hui »", await todo.inner_text() if await todo.count() else "")
             art = c.locator("section.card", has_text="Article de la semaine")
-            ok(await art.count() == 1 and "Footballeur" in await art.inner_text() and "Source" in await art.inner_text(), "page du jour : article de la semaine avec sa source", await art.inner_text() if await art.count() else "")
+            # L'article affiché est le plus récent déjà commencé : il change à chaque nouvel article ajouté.
+            # Le test demande donc son titre à l'application plutôt que de figer celui du moment (e2e_contenu.py
+            # vérifie, lui, que c'est bien le bon article qui est choisi à une date donnée).
+            titre = await c.evaluate("() => (articleOfWeek() || {}).titre || ''")
+            atxt = await art.inner_text() if await art.count() else ""
+            ok(await art.count() == 1 and bool(titre) and titre in atxt and "Source" in atxt, "page du jour : article de la semaine avec sa source", [titre, atxt[:200]])
             ban = c.locator("section.saison")
             bt = await ban.inner_text() if await ban.count() else ""
             ok("Séance spéciale citrouille samedi !" in bt and "Défi des citrouilles" in bt, "Halloween : message du coach et défi des citrouilles", bt)

@@ -180,7 +180,10 @@ async def run():
             # ---------- recettes ----------
             await c.locator("nav.tabbar button", has_text="Nutrition").click(); await c.wait_for_timeout(400)
             await c.get_by_role("radio", name="Recettes").click(); await c.wait_for_timeout(400)
-            ok(await has(c, "Recette de la semaine") and await c.locator(".rgrid .rcard, .rgrid button").count() >= 20, "livre de recettes et recette de la semaine")
+            # Pendant une fête (Noël du 1er au 26 décembre, Halloween, Nouvel an, Pâques), la carte s'intitule
+            # « La recette du moment · <fête> » : les deux libellés sont justes, le test ne doit pas dépendre de la date.
+            titre = await has(c, "Recette de la semaine") or await has(c, "La recette du moment")
+            ok(titre and await c.locator(".rgrid .rcard, .rgrid button").count() >= 20, "livre de recettes et recette de la semaine (ou du moment pendant une fête)")
             await btn(c, "Mes goûts")
             await c.get_by_role("group", name="J'évite").get_by_role("button", name="Poisson").click()
             await btn(c, "Enregistrer mes goûts"); await c.wait_for_timeout(500)

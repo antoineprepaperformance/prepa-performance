@@ -756,6 +756,13 @@
   "n": 1
  },
  {
+  "h": "b1e431ce36",
+  "k": "Chaque séance en PowerPoint, aux couleurs et avec le logo de ton club, à télécharger et à modifier.",
+  "kind": "content",
+  "where": "content:CLUB",
+  "n": 1
+ },
+ {
   "h": "06becc361c",
   "k": "La bibliothèque : exercices animés, fiches terrain par sport et par poste, tests de référence.",
   "kind": "content",
@@ -32178,7 +32185,7 @@
   "kind": "attr",
   "ctx": "<div className=\"modal-bg\" onClick={}> <div className={} role=\"dialog\" aria-modal=\"true\" aria-label={}> <header className=\"modal-h\"><h3>{}</h3><button type=\"button\" className=\"x\" onClick={} aria-label=\"Fermer\">×</button></header> <div className=\"modal-b\">{}</div> </div> </div>",
   "where": "src/03_ui.js:55",
-  "n": 5
+  "n": 6
  },
  {
   "h": "5189f9e4d6",
@@ -32758,7 +32765,7 @@
   "k": "séance",
   "kind": "string",
   "where": "src/04_client.js:257",
-  "n": 17
+  "n": 18
  },
  {
   "h": "685e22a770",
@@ -39939,7 +39946,7 @@
   "k": "Préparation…",
   "kind": "string",
   "where": "src/10_card.js:74",
-  "n": 1
+  "n": 2
  },
  {
   "h": "effa9e13e8",
@@ -42149,8 +42156,8 @@
   "n": 1
  },
  {
-  "h": "39ad1807c0",
-  "k": "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de",
+  "h": "09772d958a",
+  "k": "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, les séances à télécharger au format PowerPoint, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de",
   "kind": "string",
   "where": "src/13_acces.js:175",
   "n": 1
@@ -42163,8 +42170,8 @@
   "n": 1
  },
  {
-  "h": "48d9868a6c",
-  "k": "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de {} semaines, posée sur les jours d'entraînement, l'horaire et le jour de match du club à partir de la date de début convenue. L'accès joueurs, s'il est pris, ouvre à chaque joueur désigné par le club un compte qui affiche la séance d'équipe du jour et son programme individuel.",
+  "h": "f3a8a2d6bc",
+  "k": "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, les séances à télécharger au format PowerPoint, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de {} semaines, posée sur les jours d'entraînement, l'horaire et le jour de match du club à partir de la date de début convenue. L'accès joueurs, s'il est pris, ouvre à chaque joueur désigné par le club un compte qui affiche la séance d'équipe du jour et son programme individuel.",
   "kind": "pattern",
   "where": "src/13_acces.js:175",
   "n": 1
@@ -44797,7 +44804,7 @@
   "kind": "text",
   "ctx": "<div className=\"legal small\"> <p>Version du {}. Responsable du traitement : {} ({}), {}, {}.</p> <h3>Données traitées et pourquoi</h3><ul> <li><b>Compte et contact</b> (nom, e-mail, téléphone, année de naissance, sport et poste) : créer ton compte, te suivre et adapter tes séances à ton sport. Base : exécution du contrat.</li> <li><b>Données de santé et d'entraînement</b> (questionnaire santé et p",
   "where": "src/13_acces.js:830",
-  "n": 1
+  "n": 2
  },
  {
   "h": "a2c5ffb0b7",
@@ -57575,7 +57582,7 @@
   "k": "form dim",
   "kind": "string",
   "where": "src/33_objectifs.js:181",
-  "n": 2
+  "n": 3
  },
  {
   "h": "3552260a3f",
@@ -58820,14 +58827,14 @@
   "k": "Cycle",
   "kind": "string",
   "where": "src/38_equipe.js:100",
-  "n": 1
+  "n": 2
  },
  {
   "h": "6ee8bf63bd",
   "k": "Cycle {}",
   "kind": "pattern",
   "where": "src/38_equipe.js:100",
-  "n": 1
+  "n": 2
  },
  {
   "h": "0ade5ff440",
@@ -59022,38 +59029,46 @@
   "h": "a4f4d321d6",
   "k": "{} · {} en {}",
   "kind": "pattern",
-  "where": "src/38_equipe.js:614",
+  "where": "src/38_equipe.js:616",
   "n": 1
  },
  {
   "h": "5f170bb78e",
   "k": "Ta saison d'équipe",
   "kind": "attr",
-  "ctx": "<{} title=\"Ta saison d'équipe\" sub={} action={}> {} <p className=\"muted small\">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p></{}>",
-  "where": "src/38_equipe.js:614",
+  "ctx": "<{} title=\"Ta saison d'équipe\" sub={} action={}> {} <p className=\"muted small\">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p> <div className=\"btnrow\"><{} small kind=\"ghost\" onClick={}>Séances en PowerPoint</{}></div></{}>",
+  "where": "src/38_equipe.js:616",
   "n": 1
  },
  {
   "h": "f858dc3d06",
   "k": "Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.",
   "kind": "text",
-  "ctx": "<{} title=\"Ta saison d'équipe\" sub={} action={}> {} <p className=\"muted small\">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p></{}>",
-  "where": "src/38_equipe.js:614",
+  "ctx": "<{} title=\"Ta saison d'équipe\" sub={} action={}> {} <p className=\"muted small\">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p> <div className=\"btnrow\"><{} small kind=\"ghost\" onClick={}>Séances en PowerPoint</{}></div></{}>",
+  "where": "src/38_equipe.js:616",
   "n": 1
+ },
+ {
+  "h": "5ad4ad8534",
+  "k": "Séances en PowerPoint",
+  "kind": "text",
+  "ctx": "<{} title=\"Ta saison d'équipe\" sub={} action={}> {} <p className=\"muted small\">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p> <div className=\"btnrow\"><{} small kind=\"ghost\" onClick={}>Séances en PowerPoint</{}></div></{}>",
+  "where": "src/38_equipe.js:616",
+  "n": 2
  },
  {
   "h": "c3fa49ac75",
   "k": "Ouvrir la saison",
   "kind": "text",
   "ctx": "<{} small onClick={}>Ouvrir la saison</{}>",
-  "where": "src/38_equipe.js:615",
+  "where": "src/38_equipe.js:617",
   "n": 1
  },
  {
   "h": "0de6f32710",
   "k": "Ce soir",
   "kind": "string",
-  "where": "src/38_equipe.js:616",
+  "where": "src/38_equipe.js:618",
   "n": 1
  },
  {
@@ -59061,21 +59076,21 @@
   "k": "Séance de l'équipe",
   "kind": "attr",
   "ctx": "<{} title=\"Séance de l'équipe\"><{} s={} onStart={} onClose={} /></{}>",
-  "where": "src/38_equipe.js:624",
+  "where": "src/38_equipe.js:627",
   "n": 1
  },
  {
   "h": "2c33840c0c",
   "k": "La saison de",
   "kind": "string",
-  "where": "src/38_equipe.js:626",
+  "where": "src/38_equipe.js:629",
   "n": 2
  },
  {
   "h": "ae5a495a11",
   "k": "La saison de {}",
   "kind": "pattern",
-  "where": "src/38_equipe.js:626",
+  "where": "src/38_equipe.js:629",
   "n": 2
  },
  {
@@ -59083,7 +59098,7 @@
   "k": "Ta séance d'équipe",
   "kind": "attr",
   "ctx": "<{} title=\"Ta séance d'équipe\"><{} s={} onStart={} onClose={} /></{}>",
-  "where": "src/38_equipe.js:630",
+  "where": "src/38_equipe.js:633",
   "n": 1
  },
  {
@@ -59091,7 +59106,7 @@
   "k": "La saison du club",
   "kind": "text",
   "ctx": "<{} small kind=\"ghost\" onClick={}>La saison du club</{}>",
-  "where": "src/38_equipe.js:631",
+  "where": "src/38_equipe.js:634",
   "n": 1
  },
  {
@@ -59099,21 +59114,21 @@
   "k": "Aucune séance d'équipe prévue aujourd'hui. La programmation de ton club reste consultable, cycle par cycle.",
   "kind": "text",
   "ctx": "<{} title={} sub={} action={}> <p className=\"muted small\">Aucune séance d'équipe prévue aujourd'hui. La programmation de ton club reste consultable, cycle par cycle.</p> </{}>",
-  "where": "src/38_equipe.js:633",
+  "where": "src/38_equipe.js:636",
   "n": 1
  },
  {
   "h": "b7025ff920",
   "k": "Ta séance d'équipe, ce soir",
   "kind": "string",
-  "where": "src/38_equipe.js:636",
+  "where": "src/38_equipe.js:639",
   "n": 1
  },
  {
   "h": "084a9b790b",
   "k": "Ta prochaine séance d'équipe",
   "kind": "string",
-  "where": "src/38_equipe.js:636",
+  "where": "src/38_equipe.js:639",
   "n": 1
  },
  {
@@ -59121,7 +59136,7 @@
   "k": "Cette séance est celle de ton club : elle n'est pas comptée dans ta charge de la semaine tant que tu ne l'enregistres pas toi-même, en séance en plus.",
   "kind": "text",
   "ctx": "<{} title={} sub={} action={}> <p className=\"small\">{}</p> {} <p className=\"muted small\">Cette séance est celle de ton club : elle n'est pas comptée dans ta charge de la semaine tant que tu ne l'enregistres pas toi-même, en séance en plus.</p> <div className=\"btnrow\">{}</div> </{}>",
-  "where": "src/38_equipe.js:636",
+  "where": "src/38_equipe.js:639",
   "n": 1
  },
  {
@@ -59129,7 +59144,201 @@
   "k": "Voir le détail",
   "kind": "text",
   "ctx": "<{} small kind=\"ghost\" onClick={}>Voir le détail</{}>",
-  "where": "src/38_equipe.js:638",
+  "where": "src/38_equipe.js:641",
+  "n": 1
+ },
+ {
+  "h": "383daf6696",
+  "k": "Réglage gardé pour cette fois seulement : le stockage de ton appareil est plein ou bloqué.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:269",
+  "n": 1
+ },
+ {
+  "h": "a28ddd3009",
+  "k": "Logo illisible : choisis une image (PNG ou JPG).",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:273",
+  "n": 1
+ },
+ {
+  "h": "b561f5e6ba",
+  "k": "{} - {}.pptx",
+  "kind": "pattern",
+  "where": "src/39_seance_pptx.js:280",
+  "n": 1
+ },
+ {
+  "h": "a8b954b9a4",
+  "k": "PowerPoint prêt.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:281",
+  "n": 1
+ },
+ {
+  "h": "d42ca6e9f7",
+  "k": "Téléchargement impossible sur cet appareil.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:281",
+  "n": 1
+ },
+ {
+  "h": "fd69577061",
+  "k": "PowerPoint impossible à fabriquer ici. Réessaie depuis un ordinateur.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:282",
+  "n": 1
+ },
+ {
+  "h": "43c0b3f79f",
+  "k": "Logo et couleurs enregistrés pour le club.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:286",
+  "n": 1
+ },
+ {
+  "h": "1e5e10752f",
+  "k": "Enregistrement impossible",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:287",
+  "n": 1
+ },
+ {
+  "h": "ec20a60b7b",
+  "k": "Enregistrement impossible{}",
+  "kind": "pattern",
+  "where": "src/39_seance_pptx.js:287",
+  "n": 1
+ },
+ {
+  "h": "d90fdc28cb",
+  "k": "Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "91d45565ed",
+  "k": "PNG ou JPG. Les couleurs sont lues dans le logo.",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "fa84fbf0d1",
+  "k": "Couleur principale",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "b467d97a8a",
+  "k": "Deuxième couleur",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "b4aee132a4",
+  "k": "Nom de la première équipe",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "01857c58eb",
+  "k": "Équipe 1",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "cfdb36a959",
+  "k": "Nom de la deuxième équipe",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "d7f1c71576",
+  "k": "Équipe 2",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "94180fb2a2",
+  "k": "Séances à télécharger",
+  "kind": "attr",
+  "ctx": "<{} title=\"Séances en PowerPoint\" sub=\"Aux couleurs et avec le logo du club : une feuille à afficher par séance, puis le détail des exercices\" action={}><div className={}> <div className=\"row2\"><{} label=\"Logo du club\" id=\"px-logo\" hint=\"PNG ou JPG. Les couleurs sont lues dans le logo.\"><input id=\"px-logo\" type=\"file\" accept=\"image/*\" onChange={} disabled={} /></{}> {}</div> <div className=\"row2\">",
+  "where": "src/39_seance_pptx.js:289",
+  "n": 1
+ },
+ {
+  "h": "c5cc4e46b4",
+  "k": "Logo du club",
+  "kind": "attr",
+  "ctx": "<div className=\"px-logo\"><img src={} alt=\"Logo du club\" /></div>",
+  "where": "src/39_seance_pptx.js:292",
+  "n": 2
+ },
+ {
+  "h": "ebcbf62588",
+  "k": "Prochaine séance ·",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:298",
+  "n": 1
+ },
+ {
+  "h": "c012436d47",
+  "k": "Prochaine séance · {}",
+  "kind": "pattern",
+  "where": "src/39_seance_pptx.js:298",
+  "n": 1
+ },
+ {
+  "h": "79323024f0",
+  "k": "Télécharger en PowerPoint",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:300",
+  "n": 1
+ },
+ {
+  "h": "5e95819067",
+  "k": "Enregistrer pour le club",
+  "kind": "text",
+  "ctx": "<{} kind=\"ghost\" onClick={} disabled={}>Enregistrer pour le club</{}>",
+  "where": "src/39_seance_pptx.js:301",
+  "n": 1
+ },
+ {
+  "h": "efe5ab545d",
+  "k": "Revenir au réglage du club",
+  "kind": "text",
+  "ctx": "<{} kind=\"quiet\" onClick={} disabled={}>Revenir au réglage du club</{}>",
+  "where": "src/39_seance_pptx.js:302",
+  "n": 1
+ },
+ {
+  "h": "5061bf1115",
+  "k": "Une fois enregistrés, le logo et les couleurs sont repris pour tous les entraîneurs de ce club.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:303",
+  "n": 1
+ },
+ {
+  "h": "4b9b5c91d9",
+  "k": "Tout se modifie ensuite dans PowerPoint, y compris les noms de tes joueurs. Le logo et les couleurs que tu choisis restent sur cet appareil.",
+  "kind": "string",
+  "where": "src/39_seance_pptx.js:303",
   "n": 1
  },
  {

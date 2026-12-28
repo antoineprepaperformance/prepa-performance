@@ -105,10 +105,11 @@ Sans Stripe, tes clients passent commande et tu confirmes toi-même chaque paiem
    - **Après le paiement** › **Ne pas afficher de page de confirmation, rediriger les clients vers votre site** :
      `https://ton-pseudo.github.io/prepa-performance/?paiement=ok&session_id={CHECKOUT_SESSION_ID}`
 5. Copie chaque lien (`https://buy.stripe.com/…`) dans ton espace coach : **Offres & réglages › Paiement en ligne**, case de la formule et de la durée › **Enregistrer**.
-   - Grille du 17 novembre 2026, 16 liens (1, 3, 6 et 12 mois, paiement unique) :
+   - Grille du 17 novembre 2026, complétée le 7 décembre 2026 par la Nutrition seule, 20 liens (1, 3, 6 et 12 mois, paiement unique) :
 
      | Formule | 1 mois | 3 mois | 6 mois | 12 mois |
      |---|---|---|---|---|
+     | Nutrition seule (sans séance ni coach IA) | 5,90 € | 15 € | 27 € | 49 € |
      | Autonomie (programme + nutrition, sans coach IA) | 12,90 € | 33 € | 59 € | 109 € |
      | Autonomie + coach IA | 19 € | 49 € | 89 € | 159 € |
      | Suivi | 89 € | 239 € | 449 € | 849 € |

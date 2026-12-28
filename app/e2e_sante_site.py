@@ -78,7 +78,7 @@ async def run():
         link = [c for c in emu("/emulator/v1/projects/demo-prepa/oobCodes")["oobCodes"] if c["email"] == "coach@test.fr"][-1]["oobLink"]
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse"); await co.wait_for_timeout(800)
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         await co.fill("#st-p", "06 12 34 56 78"); await co.fill("#st-e", "antoine@test.fr"); await co.fill("#pay-relay", RELAY)
         await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(900)
         ok(await has(co, "Envoi automatique prêt : ton relais a son stockage."), "coach : relais avec stockage reconnu (carte Montres et téléphones)")

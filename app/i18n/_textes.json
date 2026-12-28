@@ -32199,7 +32199,7 @@
   "kind": "attr",
   "ctx": "<div className=\"modal-bg\" onClick={}> <div className={} role=\"dialog\" aria-modal=\"true\" aria-label={}> <header className=\"modal-h\"><h3>{}</h3><button type=\"button\" className=\"x\" onClick={} aria-label=\"Fermer\">×</button></header> <div className=\"modal-b\">{}</div> </div> </div>",
   "where": "src/03_ui.js:55",
-  "n": 6
+  "n": 7
  },
  {
   "h": "5189f9e4d6",
@@ -32482,19 +32482,11 @@
   "n": 1
  },
  {
-  "h": "895d416be8",
-  "k": "Réessayer",
-  "kind": "text",
-  "ctx": "<div>{}<div className=\"splash\"><{} size={} /><p>{}</p><div className=\"btnrow\"><{} onClick={}>Réessayer</{}><{} /></div></div></div>",
-  "where": "src/04_client.js:90",
-  "n": 2
- },
- {
   "h": "fe3788c135",
   "k": "Ton espace athlète",
   "kind": "text",
   "ctx": "<div className=\"demo-bar\"><span>Ton espace athlète</span><span className=\"btnrow\"><button type=\"button\" className=\"linkbtn\" onClick={}>Revenir à mon espace coach</button></span></div>",
-  "where": "src/04_client.js:93",
+  "where": "src/04_client.js:94",
   "n": 2
  },
  {
@@ -32502,7 +32494,15 @@
   "k": "Revenir à mon espace coach",
   "kind": "text",
   "ctx": "<div className=\"demo-bar\"><span>Ton espace athlète</span><span className=\"btnrow\"><button type=\"button\" className=\"linkbtn\" onClick={}>Revenir à mon espace coach</button></span></div>",
-  "where": "src/04_client.js:93",
+  "where": "src/04_client.js:94",
+  "n": 2
+ },
+ {
+  "h": "895d416be8",
+  "k": "Réessayer",
+  "kind": "text",
+  "ctx": "<div>{}<div className=\"splash\"><{} size={} /><p>{}</p><div className=\"btnrow\"><{} onClick={}>Réessayer</{}><{} /></div></div></div>",
+  "where": "src/04_client.js:95",
   "n": 2
  },
  {
@@ -32510,7 +32510,7 @@
   "k": "Synchronisation…",
   "kind": "attr",
   "ctx": "<{} text=\"Synchronisation…\" />",
-  "where": "src/04_client.js:146",
+  "where": "src/04_client.js:149",
   "n": 1
  },
  {
@@ -32518,7 +32518,7 @@
   "k": "Autre exemple",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Autre exemple</button>",
-  "where": "src/04_client.js:149",
+  "where": "src/04_client.js:152",
   "n": 1
  },
  {
@@ -32526,7 +32526,7 @@
   "k": "Revenir à l'espace coach",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Revenir à l'espace coach</button>",
-  "where": "src/04_client.js:149",
+  "where": "src/04_client.js:152",
   "n": 1
  },
  {
@@ -32534,21 +32534,21 @@
   "k": "Aperçu de l'espace client avec un exemple",
   "kind": "text",
   "ctx": "<div className=\"demo-bar\"><span>Aperçu de l'espace client avec un exemple</span><span className=\"btnrow\">{}{}</span></div>",
-  "where": "src/04_client.js:149",
+  "where": "src/04_client.js:152",
   "n": 1
  },
  {
   "h": "39bb729a73",
   "k": "Suivi en pause",
   "kind": "string",
-  "where": "src/04_client.js:161",
+  "where": "src/04_client.js:164",
   "n": 1
  },
  {
   "h": "652b44f9c8",
   "k": "Prolonger ou changer de programme",
   "kind": "string",
-  "where": "src/04_client.js:161",
+  "where": "src/04_client.js:164",
   "n": 1
  },
  {
@@ -32556,7 +32556,7 @@
   "k": "Ton suivi est en pause : contacte",
   "kind": "text",
   "ctx": "<p className=\"small\">Ton suivi est en pause : contacte {} pour le reprendre.</p>",
-  "where": "src/04_client.js:162",
+  "where": "src/04_client.js:165",
   "n": 1
  },
  {
@@ -32564,7 +32564,7 @@
   "k": "pour le reprendre.",
   "kind": "text",
   "ctx": "<p className=\"small\">Ton suivi est en pause : contacte {} pour le reprendre.</p>",
-  "where": "src/04_client.js:162",
+  "where": "src/04_client.js:165",
   "n": 1
  },
  {
@@ -32572,7 +32572,7 @@
   "k": "Mon profil",
   "kind": "attr",
   "ctx": "<div className={}> {}{} {} <header className=\"c-top\"><{} sub={} /><div className=\"btnrow\">{} {} <button type=\"button\" className={} aria-label=\"Mon profil\" onClick={}><{} profile={} photo={} size={} /></button></div></header> <main className=\"c-main\"> {} {} {} {} {} {} </main> {} <nav className={} style={} aria-label=\"Navigation\"> {} </nav> <{} open={} title=\"Mes tests\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:175",
+  "where": "src/04_client.js:178",
   "n": 2
  },
  {
@@ -32580,7 +32580,7 @@
   "k": "Navigation",
   "kind": "attr",
   "ctx": "<div className={}> {}{} {} <header className=\"c-top\"><{} sub={} /><div className=\"btnrow\">{} {} <button type=\"button\" className={} aria-label=\"Mon profil\" onClick={}><{} profile={} photo={} size={} /></button></div></header> <main className=\"c-main\"> {} {} {} {} {} {} </main> {} <nav className={} style={} aria-label=\"Navigation\"> {} </nav> <{} open={} title=\"Mes tests\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:175",
+  "where": "src/04_client.js:178",
   "n": 1
  },
  {
@@ -32588,7 +32588,7 @@
   "k": "Mes tests",
   "kind": "attr",
   "ctx": "<div className={}> {}{} {} <header className=\"c-top\"><{} sub={} /><div className=\"btnrow\">{} {} <button type=\"button\" className={} aria-label=\"Mon profil\" onClick={}><{} profile={} photo={} size={} /></button></div></header> <main className=\"c-main\"> {} {} {} {} {} {} </main> {} <nav className={} style={} aria-label=\"Navigation\"> {} </nav> <{} open={} title=\"Mes tests\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:175",
+  "where": "src/04_client.js:178",
   "n": 2
  },
  {
@@ -32596,7 +32596,7 @@
   "k": "Non sauvegardé",
   "kind": "text",
   "ctx": "<{} tone=\"bad\">Non sauvegardé</{}>",
-  "where": "src/04_client.js:178",
+  "where": "src/04_client.js:181",
   "n": 1
  },
  {
@@ -32604,21 +32604,21 @@
   "k": "Coach IA",
   "kind": "text",
   "ctx": "<button key=\"ia\" type=\"button\" className=\"tab-ia\" onClick={}><span className=\"tab-ia-i\">✦</span><span>Coach IA</span></button>",
-  "where": "src/04_client.js:193",
+  "where": "src/04_client.js:196",
   "n": 5
  },
  {
   "h": "cba2000fac",
   "k": "Lire l'analyse de ma semaine",
   "kind": "string",
-  "where": "src/04_client.js:212",
+  "where": "src/04_client.js:215",
   "n": 1
  },
  {
   "h": "b7b94454f8",
   "k": "Poser une question",
   "kind": "string",
-  "where": "src/04_client.js:212",
+  "where": "src/04_client.js:215",
   "n": 1
  },
  {
@@ -32626,7 +32626,7 @@
   "k": "Avis médical en attente",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Avis médical en attente</b><p>Ton questionnaire santé demande l'avis de ton médecin : tes séances restent en mode Reprise jusqu'à ce que {} enregistre cet avis.</p></div></div>",
-  "where": "src/04_client.js:236",
+  "where": "src/04_client.js:239",
   "n": 1
  },
  {
@@ -32634,7 +32634,7 @@
   "k": "Ton questionnaire santé demande l'avis de ton médecin : tes séances restent en mode Reprise jusqu'à ce que",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Avis médical en attente</b><p>Ton questionnaire santé demande l'avis de ton médecin : tes séances restent en mode Reprise jusqu'à ce que {} enregistre cet avis.</p></div></div>",
-  "where": "src/04_client.js:236",
+  "where": "src/04_client.js:239",
   "n": 1
  },
  {
@@ -32642,7 +32642,7 @@
   "k": "enregistre cet avis.",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Avis médical en attente</b><p>Ton questionnaire santé demande l'avis de ton médecin : tes séances restent en mode Reprise jusqu'à ce que {} enregistre cet avis.</p></div></div>",
-  "where": "src/04_client.js:236",
+  "where": "src/04_client.js:239",
   "n": 1
  },
  {
@@ -32650,7 +32650,7 @@
   "k": "Départ le",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Départ le {} {}</div> <h1>{}</h1> <p className=\"muted\">{} · {} · formule {}{}</p></div> {} {} {} {} {} {} <{} /> </div>",
-  "where": "src/04_client.js:241",
+  "where": "src/04_client.js:244",
   "n": 1
  },
  {
@@ -32658,56 +32658,56 @@
   "k": "· formule",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Départ le {} {}</div> <h1>{}</h1> <p className=\"muted\">{} · {} · formule {}{}</p></div> {} {} {} {} {} {} <{} /> </div>",
-  "where": "src/04_client.js:241",
+  "where": "src/04_client.js:244",
   "n": 4
  },
  {
   "h": "f30ecbf5b1",
   "k": "Bonjour",
   "kind": "string",
-  "where": "src/04_client.js:243",
+  "where": "src/04_client.js:246",
   "n": 5
  },
  {
   "h": "ab1d57be0a",
   "k": ", ton programme commence dans",
   "kind": "string",
-  "where": "src/04_client.js:243",
+  "where": "src/04_client.js:246",
   "n": 1
  },
  {
   "h": "3fb9f2d345",
   "k": "Bonjour {}, ton programme commence dans {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:243",
+  "where": "src/04_client.js:246",
   "n": 1
  },
  {
   "h": "57c8affd9e",
   "k": ", ton suivi nutrition commence dans",
   "kind": "string",
-  "where": "src/04_client.js:243",
+  "where": "src/04_client.js:246",
   "n": 1
  },
  {
   "h": "2217f027f3",
   "k": "Bonjour {}, ton suivi nutrition commence dans {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:243",
+  "where": "src/04_client.js:246",
   "n": 1
  },
  {
   "h": "2b6318b910",
   "k": "· accès jusqu'au",
   "kind": "string",
-  "where": "src/04_client.js:244",
+  "where": "src/04_client.js:247",
   "n": 4
  },
  {
   "h": "9505ee48eb",
   "k": "· accès jusqu'au {}",
   "kind": "pattern",
-  "where": "src/04_client.js:244",
+  "where": "src/04_client.js:247",
   "n": 1
  },
  {
@@ -32715,7 +32715,7 @@
   "k": "Fais tes tests de départ",
   "kind": "attr",
   "ctx": "<{} title=\"Fais tes tests de départ\" sub=\"Ils serviront de point de comparaison toutes les 4 semaines.\"><{} onClick={}>Saisir mes tests</{}></{}>",
-  "where": "src/04_client.js:247",
+  "where": "src/04_client.js:250",
   "n": 1
  },
  {
@@ -32723,7 +32723,7 @@
   "k": "Ils serviront de point de comparaison toutes les 4 semaines.",
   "kind": "attr",
   "ctx": "<{} title=\"Fais tes tests de départ\" sub=\"Ils serviront de point de comparaison toutes les 4 semaines.\"><{} onClick={}>Saisir mes tests</{}></{}>",
-  "where": "src/04_client.js:247",
+  "where": "src/04_client.js:250",
   "n": 1
  },
  {
@@ -32731,7 +32731,7 @@
   "k": "Saisir mes tests",
   "kind": "text",
   "ctx": "<{} title=\"Fais tes tests de départ\" sub=\"Ils serviront de point de comparaison toutes les 4 semaines.\"><{} onClick={}>Saisir mes tests</{}></{}>",
-  "where": "src/04_client.js:247",
+  "where": "src/04_client.js:250",
   "n": 3
  },
  {
@@ -32739,7 +32739,7 @@
   "k": "Ta première semaine",
   "kind": "attr",
   "ctx": "<{} title=\"Ta première semaine\">{}</{}>",
-  "where": "src/04_client.js:249",
+  "where": "src/04_client.js:252",
   "n": 1
  },
  {
@@ -32747,7 +32747,7 @@
   "k": "Programme terminé le",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées. On enchaîne ?</h1></div> {} {} <div className=\"btnrow\"><{} kind=\"ghost\" onClick={}>Voir mes progrès</{}>{}</div> {} <{} /> </div>",
-  "where": "src/04_client.js:255",
+  "where": "src/04_client.js:258",
   "n": 2
  },
  {
@@ -32755,7 +32755,7 @@
   "k": "Bravo",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées. On enchaîne ?</h1></div> {} {} <div className=\"btnrow\"><{} kind=\"ghost\" onClick={}>Voir mes progrès</{}>{}</div> {} <{} /> </div>",
-  "where": "src/04_client.js:255",
+  "where": "src/04_client.js:258",
   "n": 2
  },
  {
@@ -32763,7 +32763,7 @@
   "k": "réalisées. On enchaîne ?",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées. On enchaîne ?</h1></div> {} {} <div className=\"btnrow\"><{} kind=\"ghost\" onClick={}>Voir mes progrès</{}>{}</div> {} <{} /> </div>",
-  "where": "src/04_client.js:255",
+  "where": "src/04_client.js:258",
   "n": 1
  },
  {
@@ -32771,14 +32771,14 @@
   "k": "Voir mes progrès",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées. On enchaîne ?</h1></div> {} {} <div className=\"btnrow\"><{} kind=\"ghost\" onClick={}>Voir mes progrès</{}>{}</div> {} <{} /> </div>",
-  "where": "src/04_client.js:255",
+  "where": "src/04_client.js:258",
   "n": 2
  },
  {
   "h": "08edd54b77",
   "k": "séance",
   "kind": "string",
-  "where": "src/04_client.js:257",
+  "where": "src/04_client.js:260",
   "n": 18
  },
  {
@@ -32786,7 +32786,7 @@
   "k": "Ton prochain programme",
   "kind": "attr",
   "ctx": "<{} title=\"Ton prochain programme\"><p className=\"small\">{} écrit ton prochain bloc sur mesure : il s'affiche ici dès qu'il est prêt. Écris-lui ton calendrier et tes objectifs dans la messagerie si quelque chose a changé.</p></{}>",
-  "where": "src/04_client.js:259",
+  "where": "src/04_client.js:262",
   "n": 1
  },
  {
@@ -32794,7 +32794,7 @@
   "k": "écrit ton prochain bloc sur mesure : il s'affiche ici dès qu'il est prêt. Écris-lui ton calendrier et tes objectifs dans la messagerie si quelque chose a changé.",
   "kind": "text",
   "ctx": "<{} title=\"Ton prochain programme\"><p className=\"small\">{} écrit ton prochain bloc sur mesure : il s'affiche ici dès qu'il est prêt. Écris-lui ton calendrier et tes objectifs dans la messagerie si quelque chose a changé.</p></{}>",
-  "where": "src/04_client.js:259",
+  "where": "src/04_client.js:262",
   "n": 1
  },
  {
@@ -32802,7 +32802,7 @@
   "k": "Choisir mon prochain programme",
   "kind": "attr",
   "ctx": "<{} title=\"Choisir mon prochain programme\"><{} data={} src={} db={} uid={} plan={} /></{}>",
-  "where": "src/04_client.js:260",
+  "where": "src/04_client.js:263",
   "n": 1
  },
  {
@@ -32810,7 +32810,7 @@
   "k": "Saisir mes tests finaux",
   "kind": "text",
   "ctx": "<{} kind=\"ghost\" onClick={}>Saisir mes tests finaux</{}>",
-  "where": "src/04_client.js:261",
+  "where": "src/04_client.js:264",
   "n": 2
  },
  {
@@ -32818,7 +32818,7 @@
   "k": "réalisées.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées.</h1> <p className=\"muted\">Regarde tes progrès, puis contacte {} pour la suite de ton accompagnement.</p></div> <div className=\"btnrow\">{}<{} kind=\"ghost\" onClick={}>Voir mes progrès</{}></div> <p className=\"muted small\">Les séances de cette période ne sont plus accessib",
-  "where": "src/04_client.js:267",
+  "where": "src/04_client.js:270",
   "n": 1
  },
  {
@@ -32826,7 +32826,7 @@
   "k": "Regarde tes progrès, puis contacte",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées.</h1> <p className=\"muted\">Regarde tes progrès, puis contacte {} pour la suite de ton accompagnement.</p></div> <div className=\"btnrow\">{}<{} kind=\"ghost\" onClick={}>Voir mes progrès</{}></div> <p className=\"muted small\">Les séances de cette période ne sont plus accessib",
-  "where": "src/04_client.js:267",
+  "where": "src/04_client.js:270",
   "n": 1
  },
  {
@@ -32834,7 +32834,7 @@
   "k": "pour la suite de ton accompagnement.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées.</h1> <p className=\"muted\">Regarde tes progrès, puis contacte {} pour la suite de ton accompagnement.</p></div> <div className=\"btnrow\">{}<{} kind=\"ghost\" onClick={}>Voir mes progrès</{}></div> <p className=\"muted small\">Les séances de cette période ne sont plus accessib",
-  "where": "src/04_client.js:267",
+  "where": "src/04_client.js:270",
   "n": 1
  },
  {
@@ -32842,7 +32842,7 @@
   "k": "Les séances de cette période ne sont plus accessibles ; ton historique, tes bilans, tes tests et ta carte restent consultables.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Programme terminé le {}</div> <h1>Bravo {} : {} réalisées.</h1> <p className=\"muted\">Regarde tes progrès, puis contacte {} pour la suite de ton accompagnement.</p></div> <div className=\"btnrow\">{}<{} kind=\"ghost\" onClick={}>Voir mes progrès</{}></div> <p className=\"muted small\">Les séances de cette période ne sont plus accessib",
-  "where": "src/04_client.js:267",
+  "where": "src/04_client.js:270",
   "n": 1
  },
  {
@@ -32850,7 +32850,7 @@
   "k": "Prolonger ou choisir la suite",
   "kind": "text",
   "ctx": "<{} onClick={}>Prolonger ou choisir la suite</{}>",
-  "where": "src/04_client.js:271",
+  "where": "src/04_client.js:274",
   "n": 1
  },
  {
@@ -32858,63 +32858,63 @@
   "k": "Tests de fin de programme",
   "kind": "attr",
   "ctx": "<{} title=\"Tests de fin de programme\"><{} kind=\"ghost\" onClick={}>Saisir mes tests finaux</{}></{}>",
-  "where": "src/04_client.js:273",
+  "where": "src/04_client.js:276",
   "n": 1
  },
  {
   "h": "696595f14b",
   "k": "repos aujourd'hui",
   "kind": "string",
-  "where": "src/04_client.js:295",
+  "where": "src/04_client.js:298",
   "n": 1
  },
  {
   "h": "3885ff937a",
   "k": "aujourd'hui :",
   "kind": "string",
-  "where": "src/04_client.js:296",
+  "where": "src/04_client.js:299",
   "n": 1
  },
  {
   "h": "a95214bb67",
   "k": "aujourd'hui : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:296",
+  "where": "src/04_client.js:299",
   "n": 1
  },
  {
   "h": "dd0318604d",
   "k": "à rattraper :",
   "kind": "string",
-  "where": "src/04_client.js:297",
+  "where": "src/04_client.js:300",
   "n": 1
  },
  {
   "h": "14232e32ce",
   "k": "à rattraper : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:297",
+  "where": "src/04_client.js:300",
   "n": 1
  },
  {
   "h": "e61b446b2d",
   "k": "séance à rattraper",
   "kind": "string",
-  "where": "src/04_client.js:302",
+  "where": "src/04_client.js:305",
   "n": 1
  },
  {
   "h": "80342815ea",
   "k": "séances à rattraper",
   "kind": "string",
-  "where": "src/04_client.js:302",
+  "where": "src/04_client.js:305",
   "n": 1
  },
  {
   "h": "2aee7a9f6f",
   "k": "Rien n'est perdu : tu les retrouves dans ta semaine.",
   "kind": "string",
-  "where": "src/04_client.js:302",
+  "where": "src/04_client.js:305",
   "n": 1
  },
  {
@@ -32922,7 +32922,7 @@
   "k": "Prochaine séance :",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Prochaine séance : {}.</p>",
-  "where": "src/04_client.js:303",
+  "where": "src/04_client.js:306",
   "n": 1
  },
  {
@@ -32930,7 +32930,7 @@
   "k": "Semaine",
   "kind": "text",
   "ctx": "<div className=\"hero\"> <div className=\"eyebrow\">Semaine {} sur {} · Suivi nutrition</div> <h1>{}{}</h1> <{} value={} /> <p className=\"muted small\">{}</p> {} </div>",
-  "where": "src/04_client.js:315",
+  "where": "src/04_client.js:318",
   "n": 7
  },
  {
@@ -32938,35 +32938,35 @@
   "k": "· Suivi nutrition",
   "kind": "text",
   "ctx": "<div className=\"hero\"> <div className=\"eyebrow\">Semaine {} sur {} · Suivi nutrition</div> <h1>{}{}</h1> <{} value={} /> <p className=\"muted small\">{}</p> {} </div>",
-  "where": "src/04_client.js:315",
+  "where": "src/04_client.js:318",
   "n": 1
  },
  {
   "h": "7ac610e8cd",
   "k": "ton suivi nutrition de la semaine",
   "kind": "string",
-  "where": "src/04_client.js:317",
+  "where": "src/04_client.js:320",
   "n": 1
  },
  {
   "h": "4f8efeefe4",
   "k": "Ton suivi nutrition de la semaine",
   "kind": "string",
-  "where": "src/04_client.js:317",
+  "where": "src/04_client.js:320",
   "n": 1
  },
  {
   "h": "52a8f0334f",
   "k": "Formule Nutrition seule : tes repères, tes repas et tes bilans sont ici. Pour ajouter des séances de musculation ou de cardio, passe à la formule Autonomie.",
   "kind": "string",
-  "where": "src/04_client.js:319",
+  "where": "src/04_client.js:322",
   "n": 1
  },
  {
   "h": "ca217da867",
   "k": "Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil.",
   "kind": "string",
-  "where": "src/04_client.js:319",
+  "where": "src/04_client.js:322",
   "n": 1
  },
  {
@@ -32974,7 +32974,7 @@
   "k": "Formule",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule {} · accès jusqu'au {}</p>",
-  "where": "src/04_client.js:320",
+  "where": "src/04_client.js:323",
   "n": 4
  },
  {
@@ -32982,42 +32982,42 @@
   "k": "· Bloc",
   "kind": "text",
   "ctx": "<div className=\"hero\"> <div className=\"eyebrow\">Semaine {} sur {} · Bloc {} — {}</div> <h1>{}{}</h1> <{} value={} /> <p className=\"muted small\">{}</p> {} {} </div>",
-  "where": "src/04_client.js:321",
+  "where": "src/04_client.js:324",
   "n": 1
  },
  {
   "h": "2b27e8e098",
   "k": "prochaine séance :",
   "kind": "string",
-  "where": "src/04_client.js:324",
+  "where": "src/04_client.js:327",
   "n": 1
  },
  {
   "h": "b4e405bf47",
   "k": "prochaine séance : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:324",
+  "where": "src/04_client.js:327",
   "n": 1
  },
  {
   "h": "e5381edbfa",
   "k": "Toutes les séances de la semaine sont faites.",
   "kind": "string",
-  "where": "src/04_client.js:324",
+  "where": "src/04_client.js:327",
   "n": 1
  },
  {
   "h": "ee7b10bc79",
   "k": "Pas de séance prévue cette semaine avec ton suivi.",
   "kind": "string",
-  "where": "src/04_client.js:324",
+  "where": "src/04_client.js:327",
   "n": 1
  },
  {
   "h": "a6d6ec7f57",
   "k": "Semaine d'allègement : charges plus légères, puis tests.",
   "kind": "string",
-  "where": "src/04_client.js:326",
+  "where": "src/04_client.js:329",
   "n": 1
  },
  {
@@ -33025,7 +33025,7 @@
   "k": "Formule Lite · accès jusqu'au",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule Lite · accès jusqu'au {}</p>",
-  "where": "src/04_client.js:328",
+  "where": "src/04_client.js:331",
   "n": 1
  },
  {
@@ -33033,7 +33033,7 @@
   "k": "séances",
   "kind": "attr",
   "ctx": "<div className=\"today-grid\"> <{} value={} label={} sub=\"séances\" size={} /> <div className=\"stack-s\"> <{} n={} label=\"Régularité\" sub=\"séances faites / prévues\" /> <{} n={} label=\"Séances au total\" /> </div> </div>",
-  "where": "src/04_client.js:330",
+  "where": "src/04_client.js:333",
   "n": 4
  },
  {
@@ -33041,7 +33041,7 @@
   "k": "Régularité",
   "kind": "attr",
   "ctx": "<div className=\"today-grid\"> <{} value={} label={} sub=\"séances\" size={} /> <div className=\"stack-s\"> <{} n={} label=\"Régularité\" sub=\"séances faites / prévues\" /> <{} n={} label=\"Séances au total\" /> </div> </div>",
-  "where": "src/04_client.js:330",
+  "where": "src/04_client.js:333",
   "n": 2
  },
  {
@@ -33049,7 +33049,7 @@
   "k": "séances faites / prévues",
   "kind": "attr",
   "ctx": "<div className=\"today-grid\"> <{} value={} label={} sub=\"séances\" size={} /> <div className=\"stack-s\"> <{} n={} label=\"Régularité\" sub=\"séances faites / prévues\" /> <{} n={} label=\"Séances au total\" /> </div> </div>",
-  "where": "src/04_client.js:330",
+  "where": "src/04_client.js:333",
   "n": 1
  },
  {
@@ -33057,45 +33057,51 @@
   "k": "Séances au total",
   "kind": "attr",
   "ctx": "<div className=\"today-grid\"> <{} value={} label={} sub=\"séances\" size={} /> <div className=\"stack-s\"> <{} n={} label=\"Régularité\" sub=\"séances faites / prévues\" /> <{} n={} label=\"Séances au total\" /> </div> </div>",
-  "where": "src/04_client.js:330",
+  "where": "src/04_client.js:333",
   "n": 1
  },
  {
   "h": "3bb8fdd3a9",
   "k": "Séance",
   "kind": "text",
-  "ctx": "<button type=\"button\" className=\"next\" onClick={}> <div><div className=\"eyebrow\">Séance {}{}{}</div> <div className=\"next-t\">{}</div><div className=\"muted small\">{} · {}</div></div> <span className=\"next-go\">Commencer</span></button>",
-  "where": "src/04_client.js:337",
-  "n": 3
- },
- {
-  "h": "d9cb4f357b",
-  "k": "Commencer",
-  "kind": "text",
-  "ctx": "<button type=\"button\" className=\"next\" onClick={}> <div><div className=\"eyebrow\">Séance {}{}{}</div> <div className=\"next-t\">{}</div><div className=\"muted small\">{} · {}</div></div> <span className=\"next-go\">Commencer</span></button>",
-  "where": "src/04_client.js:337",
+  "ctx": "<button type=\"button\" className=\"next\" onClick={}> <div><div className=\"eyebrow\">Séance {}{}{}</div> <div className=\"next-t\">{}</div><div className=\"muted small\">{} · {}</div></div> <span className=\"next-go\">{}</span></button>",
+  "where": "src/04_client.js:342",
   "n": 3
  },
  {
   "h": "12d7d51800",
   "k": "supplémentaire",
   "kind": "string",
-  "where": "src/04_client.js:338",
+  "where": "src/04_client.js:343",
   "n": 2
  },
  {
   "h": "44f5d48523",
   "k": "· optionnelle",
   "kind": "string",
-  "where": "src/04_client.js:338",
+  "where": "src/04_client.js:343",
   "n": 1
+ },
+ {
+  "h": "1c56710b73",
+  "k": "Reprendre",
+  "kind": "string",
+  "where": "src/04_client.js:345",
+  "n": 4
+ },
+ {
+  "h": "d9cb4f357b",
+  "k": "Commencer",
+  "kind": "string",
+  "where": "src/04_client.js:345",
+  "n": 3
  },
  {
   "h": "a3427bea77",
   "k": "Ton accès se termine le",
   "kind": "text",
   "ctx": "<div className=\"alert gold\"><div><b>Ton accès se termine le {}</b><p>Prolonge maintenant pour enchaîner sans coupure.</p></div><{} small onClick={}>Prolonger</{}></div>",
-  "where": "src/04_client.js:347",
+  "where": "src/04_client.js:352",
   "n": 1
  },
  {
@@ -33103,7 +33109,7 @@
   "k": "Prolonge maintenant pour enchaîner sans coupure.",
   "kind": "text",
   "ctx": "<div className=\"alert gold\"><div><b>Ton accès se termine le {}</b><p>Prolonge maintenant pour enchaîner sans coupure.</p></div><{} small onClick={}>Prolonger</{}></div>",
-  "where": "src/04_client.js:347",
+  "where": "src/04_client.js:352",
   "n": 1
  },
  {
@@ -33111,14 +33117,14 @@
   "k": "Prolonger",
   "kind": "text",
   "ctx": "<div className=\"alert gold\"><div><b>Ton accès se termine le {}</b><p>Prolonge maintenant pour enchaîner sans coupure.</p></div><{} small onClick={}>Prolonger</{}></div>",
-  "where": "src/04_client.js:347",
+  "where": "src/04_client.js:352",
   "n": 3
  },
  {
   "h": "1e27558c51",
   "k": "Ensuite, tu choisis toi-même le suivant : ton accès Lite court jusqu'au {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
@@ -33126,14 +33132,14 @@
   "k": "Ensuite, tu choisis toi-même le suivant : ton accès Lite court jusqu'au",
   "kind": "text",
   "ctx": "Ensuite, tu choisis toi-même le suivant : ton accès Lite court jusqu'au {}.",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
   "h": "698dc5346d",
   "k": "Ensuite, {} t'écrit le bloc suivant : ton accompagnement court jusqu'au {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
@@ -33141,7 +33147,7 @@
   "k": "Ensuite,",
   "kind": "text",
   "ctx": "Ensuite, {} t'écrit le bloc suivant : ton accompagnement court jusqu'au {}.",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
@@ -33149,14 +33155,14 @@
   "k": "t'écrit le bloc suivant : ton accompagnement court jusqu'au",
   "kind": "text",
   "ctx": "Ensuite, {} t'écrit le bloc suivant : ton accompagnement court jusqu'au {}.",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
   "h": "00d5317f90",
   "k": "Ensuite, tu choisis toi-même le suivant : ton accompagnement court jusqu'au {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
@@ -33164,7 +33170,7 @@
   "k": "Ensuite, tu choisis toi-même le suivant : ton accompagnement court jusqu'au",
   "kind": "text",
   "ctx": "Ensuite, tu choisis toi-même le suivant : ton accompagnement court jusqu'au {}.",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
@@ -33172,147 +33178,147 @@
   "k": "Ton programme se termine le",
   "kind": "text",
   "ctx": "<div className=\"alert gold\"><div><b>Ton programme se termine le {}</b><p>{}</p></div></div>",
-  "where": "src/04_client.js:348",
+  "where": "src/04_client.js:353",
   "n": 1
  },
  {
   "h": "4e59d80ddd",
   "k": "Séance du jour faite",
   "kind": "string",
-  "where": "src/04_client.js:356",
+  "where": "src/04_client.js:361",
   "n": 1
  },
  {
   "h": "89214699e4",
   "k": "Séances de la semaine faites",
   "kind": "string",
-  "where": "src/04_client.js:356",
+  "where": "src/04_client.js:361",
   "n": 1
  },
  {
   "h": "fb287111d7",
   "k": "Ton bilan de la semaine",
   "kind": "string",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 2
  },
  {
   "h": "9375ad2378",
   "k": "Ton bilan de la semaine {}",
   "kind": "pattern",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 2
  },
  {
   "h": "3e9fe8d29f",
   "k": "Deux minutes pour faire le point sur ta semaine.",
   "kind": "string",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 2
  },
  {
   "h": "7ff558daea",
   "k": "Deux minutes pour faire le point avec ton coach IA.",
   "kind": "string",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 2
  },
  {
   "h": "c8151058ef",
   "k": "Deux minutes pour dire à ton coach comment ça s'est passé.",
   "kind": "string",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 1
  },
  {
   "h": "b569c4c5a1",
   "k": "Remplir",
   "kind": "string",
-  "where": "src/04_client.js:357",
+  "where": "src/04_client.js:362",
   "n": 2
  },
  {
   "h": "43cefe80c4",
   "k": "À remplir en fin de semaine.",
   "kind": "string",
-  "where": "src/04_client.js:358",
+  "where": "src/04_client.js:363",
   "n": 1
  },
  {
   "h": "a24a3a9129",
   "k": "Bilan de la semaine envoyé",
   "kind": "string",
-  "where": "src/04_client.js:359",
+  "where": "src/04_client.js:364",
   "n": 1
  },
  {
   "h": "b0eafb4282",
   "k": "Tes tests de fin de bloc",
   "kind": "string",
-  "where": "src/04_client.js:360",
+  "where": "src/04_client.js:365",
   "n": 1
  },
  {
   "h": "ec8e09a000",
   "k": "Fais-les en fin de semaine et note tes résultats.",
   "kind": "string",
-  "where": "src/04_client.js:360",
+  "where": "src/04_client.js:365",
   "n": 1
  },
  {
   "h": "c58bfa3229",
   "k": "Saisir",
   "kind": "string",
-  "where": "src/04_client.js:360",
+  "where": "src/04_client.js:365",
   "n": 5
  },
  {
   "h": "4136e361e2",
   "k": "repas noté",
   "kind": "string",
-  "where": "src/04_client.js:361",
+  "where": "src/04_client.js:366",
   "n": 1
  },
  {
   "h": "58a6d722d7",
   "k": "repas notés",
   "kind": "string",
-  "where": "src/04_client.js:361",
+  "where": "src/04_client.js:366",
   "n": 1
  },
  {
   "h": "4630c8e2d6",
   "k": "Note tes repas",
   "kind": "string",
-  "where": "src/04_client.js:361",
+  "where": "src/04_client.js:366",
   "n": 1
  },
  {
   "h": "e526942f06",
   "k": "Une photo ou quelques mots suffisent.",
   "kind": "string",
-  "where": "src/04_client.js:361",
+  "where": "src/04_client.js:366",
   "n": 1
  },
  {
   "h": "42c0774775",
   "k": "Ouvrir",
   "kind": "string",
-  "where": "src/04_client.js:361",
+  "where": "src/04_client.js:366",
   "n": 6
  },
  {
   "h": "d610144034",
   "k": "Mes habitudes :",
   "kind": "string",
-  "where": "src/04_client.js:362",
+  "where": "src/04_client.js:367",
   "n": 1
  },
  {
   "h": "edd80c5b31",
   "k": "Mes habitudes : {} / {}",
   "kind": "pattern",
-  "where": "src/04_client.js:362",
+  "where": "src/04_client.js:367",
   "n": 1
  },
  {
@@ -33320,49 +33326,49 @@
   "k": "a corrigé ta vidéo",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"alert gold btnlike\" onClick={}><div><b>{} a corrigé ta vidéo</b><p>{} : {}{}</p></div></button>",
-  "where": "src/04_client.js:366",
+  "where": "src/04_client.js:371",
   "n": 1
  },
  {
   "h": "27d57ea998",
   "k": "Réponse à ton bilan de la semaine",
   "kind": "string",
-  "where": "src/04_client.js:373",
+  "where": "src/04_client.js:378",
   "n": 1
  },
  {
   "h": "4619a403f6",
   "k": "Réponse à ton bilan de la semaine {}",
   "kind": "pattern",
-  "where": "src/04_client.js:373",
+  "where": "src/04_client.js:378",
   "n": 1
  },
  {
   "h": "38418cbd4f",
   "k": "Semaine {}",
   "kind": "pattern",
-  "where": "src/04_client.js:378",
+  "where": "src/04_client.js:383",
   "n": 2
  },
  {
   "h": "18a83c6c06",
   "k": "Choisis tes jours : tu places chaque séance sur le jour qui t'arrange.",
   "kind": "string",
-  "where": "src/04_client.js:378",
+  "where": "src/04_client.js:383",
   "n": 1
  },
  {
   "h": "8c7466215a",
   "k": "Mes jours",
   "kind": "string",
-  "where": "src/04_client.js:379",
+  "where": "src/04_client.js:384",
   "n": 2
  },
  {
   "h": "f088ddbfc1",
   "k": "Choisir mes jours",
   "kind": "string",
-  "where": "src/04_client.js:379",
+  "where": "src/04_client.js:384",
   "n": 1
  },
  {
@@ -33370,21 +33376,21 @@
   "k": "Mes jours d'entraînement",
   "kind": "attr",
   "ctx": "<{} open={} title=\"Mes jours d'entraînement\" onClose={}> {}</{}>",
-  "where": "src/04_client.js:383",
+  "where": "src/04_client.js:388",
   "n": 1
  },
  {
   "h": "3b30d83c38",
   "k": "Afficher tout ce que l'application sait faire",
   "kind": "string",
-  "where": "src/04_client.js:397",
+  "where": "src/04_client.js:402",
   "n": 1
  },
  {
   "h": "b845bda6bc",
   "k": "Revenir à l'affichage simple",
   "kind": "string",
-  "where": "src/04_client.js:397",
+  "where": "src/04_client.js:402",
   "n": 1
  },
  {
@@ -33392,7 +33398,7 @@
   "k": "Affichage simplifié : l'essentiel d'abord. Tout le reste est là, en un bouton.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Affichage simplifié : l'essentiel d'abord. Tout le reste est là, en un bouton.</p>",
-  "where": "src/04_client.js:398",
+  "where": "src/04_client.js:403",
   "n": 1
  },
  {
@@ -33400,7 +33406,7 @@
   "k": "Avant de commencer",
   "kind": "attr",
   "ctx": "<{} title=\"Avant de commencer\" sub=\"Les critères à remplir avant la reprise de la course.\"> <ul className=\"checks\">{}</ul> <p className=\"muted small\">Règle de la douleur : au plus 3/10 pendant l'effort, et retour à la normale le lendemain. Sinon, reviens à l'étape précédente et préviens ton coach.</p> </{}>",
-  "where": "src/04_client.js:406",
+  "where": "src/04_client.js:411",
   "n": 1
  },
  {
@@ -33408,7 +33414,7 @@
   "k": "Les critères à remplir avant la reprise de la course.",
   "kind": "attr",
   "ctx": "<{} title=\"Avant de commencer\" sub=\"Les critères à remplir avant la reprise de la course.\"> <ul className=\"checks\">{}</ul> <p className=\"muted small\">Règle de la douleur : au plus 3/10 pendant l'effort, et retour à la normale le lendemain. Sinon, reviens à l'étape précédente et préviens ton coach.</p> </{}>",
-  "where": "src/04_client.js:406",
+  "where": "src/04_client.js:411",
   "n": 1
  },
  {
@@ -33416,7 +33422,7 @@
   "k": "Règle de la douleur : au plus 3/10 pendant l'effort, et retour à la normale le lendemain. Sinon, reviens à l'étape précédente et préviens ton coach.",
   "kind": "text",
   "ctx": "<{} title=\"Avant de commencer\" sub=\"Les critères à remplir avant la reprise de la course.\"> <ul className=\"checks\">{}</ul> <p className=\"muted small\">Règle de la douleur : au plus 3/10 pendant l'effort, et retour à la normale le lendemain. Sinon, reviens à l'étape précédente et préviens ton coach.</p> </{}>",
-  "where": "src/04_client.js:406",
+  "where": "src/04_client.js:411",
   "n": 1
  },
  {
@@ -33424,35 +33430,35 @@
   "k": "à rattraper",
   "kind": "text",
   "ctx": "· <span>à rattraper</span>",
-  "where": "src/04_client.js:414",
+  "where": "src/04_client.js:419",
   "n": 1
  },
  {
   "h": "ecb2dfe9e1",
   "k": "Faite le",
   "kind": "string",
-  "where": "src/04_client.js:414",
+  "where": "src/04_client.js:419",
   "n": 1
  },
  {
   "h": "cee71252ba",
   "k": "· effort",
   "kind": "string",
-  "where": "src/04_client.js:414",
+  "where": "src/04_client.js:419",
   "n": 2
  },
  {
   "h": "32e6d32a76",
   "k": "· effort {}/10",
   "kind": "pattern",
-  "where": "src/04_client.js:414",
+  "where": "src/04_client.js:419",
   "n": 2
  },
  {
   "h": "160f6063eb",
   "k": "Faite le {}",
   "kind": "pattern",
-  "where": "src/04_client.js:414",
+  "where": "src/04_client.js:419",
   "n": 1
  },
  {
@@ -33460,7 +33466,7 @@
   "k": "Mes habitudes du jour",
   "kind": "attr",
   "ctx": "<{} title=\"Mes habitudes du jour\" sub={}> <div className=\"habits\">{}</div> <div className=\"week-dots\">{}</div> </{}>",
-  "where": "src/04_client.js:435",
+  "where": "src/04_client.js:440",
   "n": 1
  },
  {
@@ -33468,7 +33474,7 @@
   "k": "Semaines",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33476,7 +33482,7 @@
   "k": "La méthode",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 2
  },
  {
@@ -33484,7 +33490,7 @@
   "k": "Pourquoi ce programme fonctionne",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33492,7 +33498,7 @@
   "k": "Références scientifiques",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 3
  },
  {
@@ -33500,7 +33506,7 @@
   "k": "Comprendre les consignes",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 3
  },
  {
@@ -33508,7 +33514,7 @@
   "k": ": 4 séries de 5 répétitions.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33516,7 +33522,7 @@
   "k": "RIR 2",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 11
  },
  {
@@ -33524,7 +33530,7 @@
   "k": ": arrête la série quand il te reste environ 2 répétitions en réserve. RIR 4 = très facile, RIR 0 = échec.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33532,7 +33538,7 @@
   "k": "Récup",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 4
  },
  {
@@ -33540,7 +33546,7 @@
   "k": ": temps de repos entre deux séries.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33548,7 +33554,7 @@
   "k": "Tempo 3-0-X-0",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 2
  },
  {
@@ -33556,7 +33562,7 @@
   "k": ": descente en 3 s, pas de pause, montée explosive (X), pas de pause en haut.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33564,7 +33570,7 @@
   "k": "% du maximum",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 2
  },
  {
@@ -33572,7 +33578,7 @@
   "k": ": charge rapportée à ton maximum estimé à partir de tes séances (formule d'Epley) ou de tes tests.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33580,7 +33586,7 @@
   "k": "Effort ressenti",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 2
  },
  {
@@ -33588,7 +33594,7 @@
   "k": ": note de 0 (repos) à 10 (maximal) donnée 15 à 30 min après la séance.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33596,7 +33602,7 @@
   "k": "Semaine 4, 8 et 12",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
@@ -33604,21 +33610,21 @@
   "k": ": allègement pour récupérer, puis tests.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">{}</div><h1>{} · {} → {}</h1> <p className=\"muted small\">{}</p></div> {} <div className=\"weeks\" role=\"tablist\" aria-label=\"Semaines\">{}</div> {} <{} title={} sub={}> {} {} </{}> {} {} <{} title={} sub={}> <ul className=\"small\">{}</ul> {}</{}> <{} title=\"La méthode\" sub=\"Pourquoi ce programme fonctionne\"><p className=\"small\">{}<",
-  "where": "src/04_client.js:449",
+  "where": "src/04_client.js:454",
   "n": 1
  },
  {
   "h": "eb309d5a30",
   "k": "Bloc",
   "kind": "string",
-  "where": "src/04_client.js:459",
+  "where": "src/04_client.js:464",
   "n": 3
  },
  {
   "h": "ea390e10e3",
   "k": "Bloc {} — {}",
   "kind": "pattern",
-  "where": "src/04_client.js:459",
+  "where": "src/04_client.js:464",
   "n": 1
  },
  {
@@ -33626,35 +33632,35 @@
   "k": ": allègement (moins de séries, charges plus légères) puis tests de fin de bloc.",
   "kind": "text",
   "ctx": "<p className=\"note\">Semaine {} : allègement (moins de séries, charges plus légères) puis tests de fin de bloc.</p>",
-  "where": "src/04_client.js:460",
+  "where": "src/04_client.js:465",
   "n": 1
  },
  {
   "h": "7a8e2e0453",
   "k": "Adapté à ton sport :",
   "kind": "string",
-  "where": "src/04_client.js:464",
+  "where": "src/04_client.js:469",
   "n": 1
  },
  {
   "h": "023ca59f83",
   "k": "Adapté à ton sport : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:464",
+  "where": "src/04_client.js:469",
   "n": 1
  },
  {
   "h": "9492981c36",
   "k": "Mon profil :",
   "kind": "string",
-  "where": "src/04_client.js:465",
+  "where": "src/04_client.js:470",
   "n": 1
  },
  {
   "h": "56b86089b5",
   "k": "Mon profil : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:465",
+  "where": "src/04_client.js:470",
   "n": 1
  },
  {
@@ -33662,136 +33668,151 @@
   "k": "La science des profils Performance et Haut niveau",
   "kind": "text",
   "ctx": "<details><summary>La science des profils Performance et Haut niveau</summary><p className=\"small\">{}</p><ol className=\"refs\">{}</ol></details>",
-  "where": "src/04_client.js:467",
+  "where": "src/04_client.js:472",
+  "n": 1
+ },
+ {
+  "h": "e01783289a",
+  "k": "Ta saisie est gardée sur cet appareil : reprends ta séance quand tu veux.",
+  "kind": "string",
+  "where": "src/04_client.js:574",
   "n": 1
  },
  {
   "h": "9983a3f5e6",
   "k": "Indique ton effort ressenti (0 à 10) avant d'enregistrer.",
   "kind": "string",
-  "where": "src/04_client.js:544",
+  "where": "src/04_client.js:576",
   "n": 1
  },
  {
   "h": "aac1b01e09",
   "k": "Séance enregistrée.",
   "kind": "string",
-  "where": "src/04_client.js:549",
+  "where": "src/04_client.js:581",
   "n": 2
  },
  {
   "h": "1e44859d5c",
   "k": "Enregistrement impossible. Réessaie dans un instant.",
   "kind": "string",
-  "where": "src/04_client.js:550",
+  "where": "src/04_client.js:582",
   "n": 2
  },
  {
   "h": "681927705b",
   "k": "Séance supprimée.",
   "kind": "string",
-  "where": "src/04_client.js:553",
+  "where": "src/04_client.js:585",
   "n": 1
  },
  {
   "h": "e5befb1f96",
   "k": "Retour",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 11
  },
  {
   "h": "12ec6a5d10",
   "k": "· séance",
   "kind": "text",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 2
  },
  {
   "h": "62cc357a17",
   "k": "· profil",
   "kind": "text",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 2
  },
  {
   "h": "93bfc101c5",
   "k": "Fin de séance",
   "kind": "text",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 1
  },
  {
   "h": "873eabd405",
   "k": "Effort ressenti (0 à 10)",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 3
  },
  {
   "h": "f4f5220723",
   "k": "Durée (minutes)",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 2
  },
  {
   "h": "eb9a4bc1c0",
   "k": "Date",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 2
  },
  {
   "h": "8001a64589",
   "k": "Douleur pendant ou après (0 à 10)",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 1
  },
  {
   "h": "dd3e322272",
   "k": "Au-dessus de 3 : allège et préviens ton coach.",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 1
  },
  {
   "h": "902c305c67",
   "k": "Commentaire (facultatif)",
   "kind": "attr",
-  "ctx": "<div className=\"player\"> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hi",
-  "where": "src/04_client.js:557",
+  "ctx": "<div className={}> <header className=\"p-top\"><button type=\"button\" className=\"back\" onClick={} aria-label=\"Retour\">‹</button> <div><div className=\"eyebrow\">Semaine {} · séance {}{}{} · profil {}</div><h2>{}</h2> {}</div></header> {} {} {} {} {} <{} a={} rep={} /> {} {} <ol className=\"exlist\">{}</ol> <section className=\"card finish\"> <h3>Fin de séance</h3> <{} label=\"Effort ressenti (0 à 10)\" hint=",
+  "where": "src/04_client.js:589",
   "n": 2
  },
  {
   "h": "1e9baa7e17",
   "k": "(optionnelle)",
   "kind": "string",
-  "where": "src/04_client.js:559",
+  "where": "src/04_client.js:591",
+  "n": 1
+ },
+ {
+  "h": "fb88fedcc9",
+  "k": "Séance reprise là où tu l'avais laissée.",
+  "kind": "text",
+  "ctx": "<p className=\"note\">Séance reprise là où tu l'avais laissée.</p>",
+  "where": "src/04_client.js:593",
   "n": 1
  },
  {
   "h": "870c9dff19",
   "k": "Version musculation : la partie cardio est retirée, comme tu l'as choisi dans ton suivi.",
   "kind": "string",
-  "where": "src/04_client.js:562",
+  "where": "src/04_client.js:595",
   "n": 1
  },
  {
   "h": "9b0b597beb",
   "k": "Version cardio : la partie musculation est retirée, comme tu l'as choisi dans ton suivi.",
   "kind": "string",
-  "where": "src/04_client.js:562",
+  "where": "src/04_client.js:595",
   "n": 1
  },
  {
@@ -33799,7 +33820,7 @@
   "k": "Mode Reprise",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Mode Reprise</b><p>En attendant l'avis de ton médecin, les charges et les intensités sont réduites.</p></div></div>",
-  "where": "src/04_client.js:563",
+  "where": "src/04_client.js:596",
   "n": 1
  },
  {
@@ -33807,7 +33828,7 @@
   "k": "En attendant l'avis de ton médecin, les charges et les intensités sont réduites.",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Mode Reprise</b><p>En attendant l'avis de ton médecin, les charges et les intensités sont réduites.</p></div></div>",
-  "where": "src/04_client.js:563",
+  "where": "src/04_client.js:596",
   "n": 1
  },
  {
@@ -33815,21 +33836,21 @@
   "k": "Affûtage",
   "kind": "text",
   "ctx": "<div className=\"alert gold\"><div><b>Affûtage</b><p>{}</p></div></div>",
-  "where": "src/04_client.js:564",
+  "where": "src/04_client.js:597",
   "n": 1
  },
  {
   "h": "ee7ec45f71",
   "k": "Échauffement RAMP",
   "kind": "string",
-  "where": "src/04_client.js:567",
+  "where": "src/04_client.js:600",
   "n": 1
  },
  {
   "h": "e496ddbfff",
   "k": "Échauffement",
   "kind": "string",
-  "where": "src/04_client.js:567",
+  "where": "src/04_client.js:600",
   "n": 1
  },
  {
@@ -33837,7 +33858,7 @@
   "k": "Consignes",
   "kind": "text",
   "ctx": "<li key={} className={}> {} {} <div className=\"exc-h\">{}<div className=\"exc-t\"><b>{}</b>{}{} {} {}{} {} {} {} {}{}</div></div> <details className=\"cues\"><summary>Consignes{}</summary> <ul>{}</ul> {} <div className=\"btnrow\"><button type=\"button\" className=\"linkbtn\" onClick={}>Voir le mouvement</button>{} <button type=\"button\" className=\"linkbtn\" onClick={}>Me filmer et vérifier</button></div> </det",
-  "where": "src/04_client.js:572",
+  "where": "src/04_client.js:605",
   "n": 3
  },
  {
@@ -33845,7 +33866,7 @@
   "k": "Voir le mouvement",
   "kind": "text",
   "ctx": "<li key={} className={}> {} {} <div className=\"exc-h\">{}<div className=\"exc-t\"><b>{}</b>{}{} {} {}{} {} {} {} {}{}</div></div> <details className=\"cues\"><summary>Consignes{}</summary> <ul>{}</ul> {} <div className=\"btnrow\"><button type=\"button\" className=\"linkbtn\" onClick={}>Voir le mouvement</button>{} <button type=\"button\" className=\"linkbtn\" onClick={}>Me filmer et vérifier</button></div> </det",
-  "where": "src/04_client.js:572",
+  "where": "src/04_client.js:605",
   "n": 1
  },
  {
@@ -33853,7 +33874,7 @@
   "k": "Me filmer et vérifier",
   "kind": "text",
   "ctx": "<li key={} className={}> {} {} <div className=\"exc-h\">{}<div className=\"exc-t\"><b>{}</b>{}{} {} {}{} {} {} {} {}{}</div></div> <details className=\"cues\"><summary>Consignes{}</summary> <ul>{}</ul> {} <div className=\"btnrow\"><button type=\"button\" className=\"linkbtn\" onClick={}>Voir le mouvement</button>{} <button type=\"button\" className=\"linkbtn\" onClick={}>Me filmer et vérifier</button></div> </det",
-  "where": "src/04_client.js:572",
+  "where": "src/04_client.js:605",
   "n": 2
  },
  {
@@ -33861,7 +33882,7 @@
   "k": "Spécifique",
   "kind": "text",
   "ctx": "<div className=\"eyebrow prev-h\">Spécifique {} · {}</div>",
-  "where": "src/04_client.js:573",
+  "where": "src/04_client.js:606",
   "n": 2
  },
  {
@@ -33869,7 +33890,7 @@
   "k": "Prévention ·",
   "kind": "text",
   "ctx": "<div className=\"eyebrow prev-h\">Prévention · {} adapté{} à ton sport</div>",
-  "where": "src/04_client.js:574",
+  "where": "src/04_client.js:607",
   "n": 1
  },
  {
@@ -33877,7 +33898,7 @@
   "k": "adapté",
   "kind": "text",
   "ctx": "<div className=\"eyebrow prev-h\">Prévention · {} adapté{} à ton sport</div>",
-  "where": "src/04_client.js:574",
+  "where": "src/04_client.js:607",
   "n": 1
  },
  {
@@ -33885,35 +33906,35 @@
   "k": "à ton sport",
   "kind": "text",
   "ctx": "<div className=\"eyebrow prev-h\">Prévention · {} adapté{} à ton sport</div>",
-  "where": "src/04_client.js:574",
+  "where": "src/04_client.js:607",
   "n": 1
  },
  {
   "h": "6b6bdeaeed",
   "k": "Voir le schéma :",
   "kind": "string",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
   "h": "d4653dc113",
   "k": "Voir le schéma : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
   "h": "ad378a839c",
   "k": "Voir le mouvement :",
   "kind": "string",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
   "h": "188c9eea26",
   "k": "Voir le mouvement : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
@@ -33921,7 +33942,7 @@
   "k": "version maison",
   "kind": "text",
   "ctx": "<{} tone=\"gold\">version maison</{}>",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
@@ -33929,7 +33950,7 @@
   "k": "adapté à ton matériel",
   "kind": "text",
   "ctx": "<{} tone=\"gold\">adapté à ton matériel</{}>",
-  "where": "src/04_client.js:575",
+  "where": "src/04_client.js:608",
   "n": 1
  },
  {
@@ -33937,7 +33958,7 @@
   "k": "Détails",
   "kind": "text",
   "ctx": "<details className=\"dose-x\"><summary>Détails</summary><ul className=\"dose-l\">{}</ul></details>",
-  "where": "src/04_client.js:577",
+  "where": "src/04_client.js:610",
   "n": 1
  },
  {
@@ -33945,7 +33966,7 @@
   "k": "Version",
   "kind": "text",
   "ctx": "<div className=\"sport-note\">Version {} : remplace « {} »</div>",
-  "where": "src/04_client.js:580",
+  "where": "src/04_client.js:613",
   "n": 1
  },
  {
@@ -33953,7 +33974,7 @@
   "k": ": remplace «",
   "kind": "text",
   "ctx": "<div className=\"sport-note\">Version {} : remplace « {} »</div>",
-  "where": "src/04_client.js:580",
+  "where": "src/04_client.js:613",
   "n": 1
  },
  {
@@ -33961,7 +33982,7 @@
   "k": "Ton matériel : remplace «",
   "kind": "text",
   "ctx": "<div className=\"sport-note\">Ton matériel : remplace « {} »{}</div>",
-  "where": "src/04_client.js:581",
+  "where": "src/04_client.js:614",
   "n": 1
  },
  {
@@ -33969,7 +33990,7 @@
   "k": "Voir le schéma et le minuteur",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Voir le schéma et le minuteur</button>",
-  "where": "src/04_client.js:582",
+  "where": "src/04_client.js:615",
   "n": 1
  },
  {
@@ -33977,42 +33998,42 @@
   "k": "✦ Consigne du coach IA :",
   "kind": "text",
   "ctx": "<div className=\"ai-note\">✦ Consigne du coach IA : {}</div>",
-  "where": "src/04_client.js:583",
+  "where": "src/04_client.js:616",
   "n": 1
  },
  {
   "h": "c875e440ed",
   "k": "et vidéo",
   "kind": "string",
-  "where": "src/04_client.js:584",
+  "where": "src/04_client.js:617",
   "n": 1
  },
  {
   "h": "39de65c728",
   "k": "Plus facile :",
   "kind": "string",
-  "where": "src/04_client.js:586",
+  "where": "src/04_client.js:619",
   "n": 2
  },
  {
   "h": "00de70753c",
   "k": "Plus facile : {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:586",
+  "where": "src/04_client.js:619",
   "n": 2
  },
  {
   "h": "fe1b498e8e",
   "k": "Plus difficile :",
   "kind": "string",
-  "where": "src/04_client.js:586",
+  "where": "src/04_client.js:619",
   "n": 2
  },
  {
   "h": "011b647a8f",
   "k": "Plus difficile : {}.",
   "kind": "pattern",
-  "where": "src/04_client.js:586",
+  "where": "src/04_client.js:619",
   "n": 2
  },
  {
@@ -34020,81 +34041,95 @@
   "k": "Voir la vidéo d'Antoine",
   "kind": "text",
   "ctx": "<a href={} target=\"_blank\" rel=\"noopener\">Voir la vidéo d'Antoine</a>",
-  "where": "src/04_client.js:587",
-  "n": 2
- },
- {
-  "h": "74f1928507",
-  "k": "Série",
-  "kind": "text",
-  "ctx": "<div className=\"sets\"> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
-  "where": "src/04_client.js:590",
+  "where": "src/04_client.js:620",
   "n": 2
  },
  {
   "h": "bbc0822c3d",
   "k": "Charge (kg)",
   "kind": "text",
-  "ctx": "<div className=\"sets\"> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
-  "where": "src/04_client.js:590",
+  "ctx": "<div className={}> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span>{}</div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
+  "where": "src/04_client.js:623",
   "n": 2
  },
  {
   "h": "68f07886e5",
   "k": "Rép.",
   "kind": "text",
-  "ctx": "<div className=\"sets\"> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
-  "where": "src/04_client.js:590",
+  "ctx": "<div className={}> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span>{}</div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
+  "where": "src/04_client.js:623",
   "n": 1
  },
  {
   "h": "2aef6c1d96",
   "k": "+ série",
   "kind": "text",
-  "ctx": "<div className=\"sets\"> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
-  "where": "src/04_client.js:590",
+  "ctx": "<div className={}> <div className=\"sets-h\"><span>Série</span><span>Charge (kg)</span><span>Rép.</span>{}</div> {} <div className=\"sets-f\">{} <button type=\"button\" className=\"linkbtn\" onClick={}>+ série</button></div> </div>",
+  "where": "src/04_client.js:623",
+  "n": 1
+ },
+ {
+  "h": "639524e2a0",
+  "k": "Fait",
+  "kind": "text",
+  "ctx": "<span>Fait</span>",
+  "where": "src/04_client.js:624",
   "n": 1
  },
  {
   "h": "30f476e3bd",
   "k": "Charge série",
   "kind": "string",
-  "where": "src/04_client.js:593",
+  "where": "src/04_client.js:626",
   "n": 1
  },
  {
   "h": "6071302424",
   "k": "Charge série {}",
   "kind": "pattern",
-  "where": "src/04_client.js:593",
+  "where": "src/04_client.js:626",
   "n": 1
  },
  {
   "h": "b6c72760d0",
   "k": "Répétitions série",
   "kind": "string",
-  "where": "src/04_client.js:594",
+  "where": "src/04_client.js:627",
   "n": 1
  },
  {
   "h": "285a02c66d",
   "k": "Répétitions série {}",
   "kind": "pattern",
-  "where": "src/04_client.js:594",
+  "where": "src/04_client.js:627",
+  "n": 1
+ },
+ {
+  "h": "74f1928507",
+  "k": "Série",
+  "kind": "string",
+  "where": "src/04_client.js:628",
+  "n": 3
+ },
+ {
+  "h": "d09b1fcfd5",
+  "k": "Série {} faite",
+  "kind": "pattern",
+  "where": "src/04_client.js:628",
   "n": 1
  },
  {
   "h": "2b50c0cc44",
   "k": "kg ×",
   "kind": "string",
-  "where": "src/04_client.js:595",
+  "where": "src/04_client.js:629",
   "n": 1
  },
  {
   "h": "c3d5c75f59",
   "k": "{} kg × {}",
   "kind": "pattern",
-  "where": "src/04_client.js:595",
+  "where": "src/04_client.js:629",
   "n": 1
  },
  {
@@ -34102,7 +34137,7 @@
   "k": "Dernière fois (",
   "kind": "text",
   "ctx": "<span className=\"muted small\">Dernière fois ({}) : {}</span>",
-  "where": "src/04_client.js:595",
+  "where": "src/04_client.js:629",
   "n": 1
  },
  {
@@ -34110,28 +34145,36 @@
   "k": "Note la charge utilisée à chaque série.",
   "kind": "text",
   "ctx": "<span className=\"muted small\">Note la charge utilisée à chaque série.</span>",
-  "where": "src/04_client.js:595",
+  "where": "src/04_client.js:629",
   "n": 1
  },
  {
   "h": "3bee79688c",
   "k": "✓ Fait",
   "kind": "string",
-  "where": "src/04_client.js:597",
+  "where": "src/04_client.js:631",
   "n": 1
  },
  {
   "h": "32a148e167",
   "k": "Marquer comme fait",
   "kind": "string",
-  "where": "src/04_client.js:597",
+  "where": "src/04_client.js:631",
+  "n": 1
+ },
+ {
+  "h": "417228afb0",
+  "k": "Lancer la récupération",
+  "kind": "text",
+  "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Lancer la récupération</button>",
+  "where": "src/04_client.js:632",
   "n": 1
  },
  {
   "h": "ce984c6ba2",
   "k": "0 = repos, 10 = maximal",
   "kind": "string",
-  "where": "src/04_client.js:602",
+  "where": "src/04_client.js:637",
   "n": 2
  },
  {
@@ -34139,7 +34182,7 @@
   "k": "Charge de la séance (effort × durée, Foster 2001) :",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Charge de la séance (effort × durée, Foster 2001) : {}.</p>",
-  "where": "src/04_client.js:607",
+  "where": "src/04_client.js:642",
   "n": 1
  },
  {
@@ -34147,7 +34190,7 @@
   "k": "Où ?",
   "kind": "attr",
   "ctx": "<{} label=\"Où ?\" id=\"zone\"><input id=\"zone\" value={} onChange={} placeholder=\"Ex. genou gauche\" /></{}>",
-  "where": "src/04_client.js:609",
+  "where": "src/04_client.js:644",
   "n": 1
  },
  {
@@ -34155,21 +34198,21 @@
   "k": "Ex. genou gauche",
   "kind": "attr",
   "ctx": "<{} label=\"Où ?\" id=\"zone\"><input id=\"zone\" value={} onChange={} placeholder=\"Ex. genou gauche\" /></{}>",
-  "where": "src/04_client.js:609",
+  "where": "src/04_client.js:644",
   "n": 1
  },
  {
   "h": "3fe6c8cd48",
   "k": "Mettre à jour la séance",
   "kind": "string",
-  "where": "src/04_client.js:611",
+  "where": "src/04_client.js:646",
   "n": 1
  },
  {
   "h": "4ae2c5510f",
   "k": "Enregistrer la séance",
   "kind": "string",
-  "where": "src/04_client.js:611",
+  "where": "src/04_client.js:646",
   "n": 1
  },
  {
@@ -34177,7 +34220,7 @@
   "k": "Supprimer cette séance ?",
   "kind": "text",
   "ctx": "<span className=\"small\">Supprimer cette séance ?</span><{} kind=\"danger\" small onClick={} disabled={}>Oui, supprimer</{}><{} kind=\"quiet\" small onClick={}>Annuler</{}>",
-  "where": "src/04_client.js:612",
+  "where": "src/04_client.js:647",
   "n": 1
  },
  {
@@ -34185,7 +34228,7 @@
   "k": "Oui, supprimer",
   "kind": "text",
   "ctx": "<span className=\"small\">Supprimer cette séance ?</span><{} kind=\"danger\" small onClick={} disabled={}>Oui, supprimer</{}><{} kind=\"quiet\" small onClick={}>Annuler</{}>",
-  "where": "src/04_client.js:612",
+  "where": "src/04_client.js:647",
   "n": 1
  },
  {
@@ -34193,7 +34236,7 @@
   "k": "Annuler",
   "kind": "text",
   "ctx": "<span className=\"small\">Supprimer cette séance ?</span><{} kind=\"danger\" small onClick={} disabled={}>Oui, supprimer</{}><{} kind=\"quiet\" small onClick={}>Annuler</{}>",
-  "where": "src/04_client.js:612",
+  "where": "src/04_client.js:647",
   "n": 13
  },
  {
@@ -34201,21 +34244,21 @@
   "k": "Supprimer cette séance",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Supprimer cette séance</button>",
-  "where": "src/04_client.js:613",
+  "where": "src/04_client.js:648",
   "n": 1
  },
  {
   "h": "d710b22321",
   "k": "Correction vidéo ·",
   "kind": "string",
-  "where": "src/04_client.js:618",
+  "where": "src/04_client.js:653",
   "n": 1
  },
  {
   "h": "1d8cd1efa5",
   "k": "Correction vidéo · {}",
   "kind": "pattern",
-  "where": "src/04_client.js:618",
+  "where": "src/04_client.js:653",
   "n": 1
  },
  {
@@ -34223,7 +34266,7 @@
   "k": "Pas encore de bilan",
   "kind": "attr",
   "ctx": "<div className=\"stack\"><{} title=\"Pas encore de bilan\" text=\"Ton premier bilan sera à remplir à la fin de ta première semaine.\" /></div>",
-  "where": "src/04_client.js:643",
+  "where": "src/04_client.js:679",
   "n": 1
  },
  {
@@ -34231,22 +34274,22 @@
   "k": "Ton premier bilan sera à remplir à la fin de ta première semaine.",
   "kind": "attr",
   "ctx": "<div className=\"stack\"><{} title=\"Pas encore de bilan\" text=\"Ton premier bilan sera à remplir à la fin de ta première semaine.\" /></div>",
-  "where": "src/04_client.js:643",
+  "where": "src/04_client.js:679",
   "n": 1
  },
  {
   "h": "e345455647",
   "k": "Bilan hebdomadaire",
   "kind": "text",
-  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Bilan hebdomadaire</div><h1>{}</h1> {} {} {}</div> <div className=\"weeks\">{}</div> <{} key={} w={} prog={} existing={} reply={} src={} onSaved={} /> {} {} {} </div>",
-  "where": "src/04_client.js:644",
+  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Bilan hebdomadaire</div><h1>{}</h1> {} {} {}</div> <div className=\"weeks\">{}</div> <{} key={} w={} prog={} existing={} reply={} src={} plan={} onSaved={} /> {} {} {} </div>",
+  "where": "src/04_client.js:680",
   "n": 1
  },
  {
   "h": "aef738a55d",
   "k": "Deux minutes pour faire le point avec ton coach.",
   "kind": "string",
-  "where": "src/04_client.js:645",
+  "where": "src/04_client.js:681",
   "n": 1
  },
  {
@@ -34254,7 +34297,7 @@
   "k": "Formule Lite : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule Lite : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.</p>",
-  "where": "src/04_client.js:646",
+  "where": "src/04_client.js:682",
   "n": 1
  },
  {
@@ -34262,7 +34305,7 @@
   "k": "Formule Autonomie : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule Autonomie : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.</p>",
-  "where": "src/04_client.js:647",
+  "where": "src/04_client.js:683",
   "n": 1
  },
  {
@@ -34270,7 +34313,7 @@
   "k": "Formule Autonomie + coach IA : ton bilan est analysé par le coach IA (une intelligence artificielle), qui ajuste ton programme dans des limites de sécurité.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule Autonomie + coach IA : ton bilan est analysé par le coach IA (une intelligence artificielle), qui ajuste ton programme dans des limites de sécurité. {} ne répond pas personnellement aux bilans ; il est prévenu en cas de douleur ou d'alerte.</p>",
-  "where": "src/04_client.js:648",
+  "where": "src/04_client.js:684",
   "n": 1
  },
  {
@@ -34278,14 +34321,14 @@
   "k": "ne répond pas personnellement aux bilans ; il est prévenu en cas de douleur ou d'alerte.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Formule Autonomie + coach IA : ton bilan est analysé par le coach IA (une intelligence artificielle), qui ajuste ton programme dans des limites de sécurité. {} ne répond pas personnellement aux bilans ; il est prévenu en cas de douleur ou d'alerte.</p>",
-  "where": "src/04_client.js:648",
+  "where": "src/04_client.js:684",
   "n": 1
  },
  {
   "h": "5159af3e87",
   "k": "à faire",
   "kind": "string",
-  "where": "src/04_client.js:649",
+  "where": "src/04_client.js:685",
   "n": 1
  },
  {
@@ -34293,7 +34336,7 @@
   "k": "Ta carte athlète cette semaine",
   "kind": "attr",
   "ctx": "<{} title=\"Ta carte athlète cette semaine\" sub=\"Mise à jour avec ton bilan\"><{} data={} plan={} prog={} lib={} /></{}>",
-  "where": "src/04_client.js:651",
+  "where": "src/04_client.js:687",
   "n": 1
  },
  {
@@ -34301,7 +34344,7 @@
   "k": "Mise à jour avec ton bilan",
   "kind": "attr",
   "ctx": "<{} title=\"Ta carte athlète cette semaine\" sub=\"Mise à jour avec ton bilan\"><{} data={} plan={} prog={} lib={} /></{}>",
-  "where": "src/04_client.js:651",
+  "where": "src/04_client.js:687",
   "n": 1
  },
  {
@@ -34309,7 +34352,7 @@
   "k": "Analyse de ta semaine par le coach IA",
   "kind": "text",
   "ctx": "<div className=\"coachmsg ai\"><span className=\"ai-dot\">✦</span><div className=\"stack-s\"><div className=\"eyebrow\">Analyse de ta semaine par le coach IA</div> {} {} {} <div className=\"btnrow\">{}</div></div></div>",
-  "where": "src/04_client.js:652",
+  "where": "src/04_client.js:688",
   "n": 1
  },
  {
@@ -34317,7 +34360,7 @@
   "k": "Le coach IA relit ta semaine (séances, charges, bilan, repas)…",
   "kind": "text",
   "ctx": "<p className=\"muted\">Le coach IA relit ta semaine (séances, charges, bilan, repas)…</p>",
-  "where": "src/04_client.js:653",
+  "where": "src/04_client.js:689",
   "n": 1
  },
  {
@@ -34325,7 +34368,7 @@
   "k": "Stop",
   "kind": "text",
   "ctx": "<{} small kind=\"quiet\" onClick={}>Stop</{}>",
-  "where": "src/04_client.js:656",
+  "where": "src/04_client.js:692",
   "n": 5
  },
  {
@@ -34333,7 +34376,7 @@
   "k": "Répondre au coach IA",
   "kind": "text",
   "ctx": "<{} small kind=\"ghost\" onClick={}>Répondre au coach IA</{}>",
-  "where": "src/04_client.js:656",
+  "where": "src/04_client.js:692",
   "n": 1
  },
  {
@@ -34341,7 +34384,7 @@
   "k": "Analyse du coach IA · semaine",
   "kind": "text",
   "ctx": "<div className=\"coachmsg ai\"><span className=\"ai-dot\">✦</span><div className=\"stack-s\"><div className=\"eyebrow\">Analyse du coach IA · semaine {}</div> {} {}</div></div>",
-  "where": "src/04_client.js:657",
+  "where": "src/04_client.js:693",
   "n": 1
  },
  {
@@ -34349,7 +34392,7 @@
   "k": "Faire analyser ma semaine par le coach IA",
   "kind": "text",
   "ctx": "<div className=\"right\"><{} small kind=\"ghost\" onClick={}>Faire analyser ma semaine par le coach IA</{}></div>",
-  "where": "src/04_client.js:660",
+  "where": "src/04_client.js:696",
   "n": 1
  },
  {
@@ -34357,7 +34400,7 @@
   "k": "Historique",
   "kind": "attr",
   "ctx": "<{} title=\"Historique\">{}</{}>",
-  "where": "src/04_client.js:661",
+  "where": "src/04_client.js:697",
   "n": 1
  },
  {
@@ -34365,7 +34408,7 @@
   "k": "Sommeil",
   "kind": "text",
   "ctx": "<{}>Sommeil {}/5</{}>",
-  "where": "src/04_client.js:662",
+  "where": "src/04_client.js:698",
   "n": 4
  },
  {
@@ -34373,7 +34416,7 @@
   "k": "Énergie",
   "kind": "text",
   "ctx": "<{}>Énergie {}/5</{}>",
-  "where": "src/04_client.js:662",
+  "where": "src/04_client.js:698",
   "n": 5
  },
  {
@@ -34381,7 +34424,7 @@
   "k": "Douleur",
   "kind": "text",
   "ctx": "<{} tone={}>Douleur {}/10</{}>",
-  "where": "src/04_client.js:662",
+  "where": "src/04_client.js:698",
   "n": 2
  },
  {
@@ -34389,49 +34432,49 @@
   "k": "Réponse :",
   "kind": "text",
   "ctx": "<div className=\"reply\"><b>Réponse :</b> <span data-notr=\"1\">{}</span></div>",
-  "where": "src/04_client.js:663",
+  "where": "src/04_client.js:699",
   "n": 1
  },
  {
   "h": "26865d6a70",
   "k": "Bilan envoyé.",
   "kind": "string",
-  "where": "src/04_client.js:678",
+  "where": "src/04_client.js:716",
   "n": 1
  },
  {
   "h": "c1232b6dc1",
   "k": "Envoi impossible. Réessaie dans un instant.",
   "kind": "string",
-  "where": "src/04_client.js:678",
+  "where": "src/04_client.js:716",
   "n": 1
  },
  {
   "h": "d6c89729fb",
   "k": "Envoyé le",
   "kind": "string",
-  "where": "src/04_client.js:681",
+  "where": "src/04_client.js:719",
   "n": 1
  },
  {
   "h": "215e8ed7e9",
   "k": "· tu peux le modifier",
   "kind": "string",
-  "where": "src/04_client.js:681",
+  "where": "src/04_client.js:719",
   "n": 1
  },
  {
   "h": "b2ab996f7e",
   "k": "Envoyé le {} · tu peux le modifier",
   "kind": "pattern",
-  "where": "src/04_client.js:681",
+  "where": "src/04_client.js:719",
   "n": 1
  },
  {
   "h": "832800c2f4",
   "k": "Réponds à ce qui te concerne",
   "kind": "string",
-  "where": "src/04_client.js:681",
+  "where": "src/04_client.js:719",
   "n": 1
  },
  {
@@ -34439,35 +34482,35 @@
   "k": "Réponse de ton coach :",
   "kind": "text",
   "ctx": "<div className=\"reply\"><b>Réponse de ton coach :</b> <span data-notr=\"1\">{}</span></div>",
-  "where": "src/04_client.js:682",
+  "where": "src/04_client.js:720",
   "n": 1
  },
  {
   "h": "865c8e130d",
   "k": "Mettre à jour mon bilan",
   "kind": "string",
-  "where": "src/04_client.js:689",
+  "where": "src/04_client.js:727",
   "n": 1
  },
  {
   "h": "dfd723d50a",
   "k": "Envoyer mon bilan",
   "kind": "string",
-  "where": "src/04_client.js:689",
+  "where": "src/04_client.js:727",
   "n": 1
  },
  {
   "h": "75231ef9dd",
   "k": "Tests enregistrés.",
   "kind": "string",
-  "where": "src/04_client.js:716",
+  "where": "src/04_client.js:754",
   "n": 1
  },
  {
   "h": "206044e262",
   "k": "Enregistrement impossible.",
   "kind": "string",
-  "where": "src/04_client.js:716",
+  "where": "src/04_client.js:754",
   "n": 24
  },
  {
@@ -34475,14 +34518,14 @@
   "k": "Enregistrer les tests",
   "kind": "text",
   "ctx": "<div className=\"form\"> <{} options={} value={} onChange={} /> {} {} <div className=\"actions\"><{} block onClick={}>Enregistrer les tests</{}></div> </div>",
-  "where": "src/04_client.js:718",
+  "where": "src/04_client.js:756",
   "n": 1
  },
  {
   "h": "2fb998a9c5",
   "k": "Départ",
   "kind": "string",
-  "where": "src/04_client.js:719",
+  "where": "src/04_client.js:757",
   "n": 32
  },
  {
@@ -34490,7 +34533,7 @@
   "k": "Tes records notés à l'inscription sont repris ci-dessous : vérifie-les ou refais les tests, puis enregistre.",
   "kind": "text",
   "ctx": "<p className=\"small note\">Tes records notés à l'inscription sont repris ci-dessous : vérifie-les ou refais les tests, puis enregistre.</p>",
-  "where": "src/04_client.js:720",
+  "where": "src/04_client.js:758",
   "n": 1
  },
  {
@@ -34498,7 +34541,7 @@
   "k": "Gauche",
   "kind": "attr",
   "ctx": "<{} key={} label={} hint={}><div className=\"row2\"> <input id={} inputMode=\"decimal\" placeholder=\"Gauche\" aria-label=\"Gauche\" value={} onChange={} /> <input id={} inputMode=\"decimal\" placeholder=\"Droite\" aria-label=\"Droite\" value={} onChange={} /></div> {}</{}>",
-  "where": "src/04_client.js:724",
+  "where": "src/04_client.js:762",
   "n": 5
  },
  {
@@ -34506,7 +34549,7 @@
   "k": "Droite",
   "kind": "attr",
   "ctx": "<{} key={} label={} hint={}><div className=\"row2\"> <input id={} inputMode=\"decimal\" placeholder=\"Gauche\" aria-label=\"Gauche\" value={} onChange={} /> <input id={} inputMode=\"decimal\" placeholder=\"Droite\" aria-label=\"Droite\" value={} onChange={} /></div> {}</{}>",
-  "where": "src/04_client.js:724",
+  "where": "src/04_client.js:762",
   "n": 5
  },
  {
@@ -34514,7 +34557,7 @@
   "k": "Indice de symétrie :",
   "kind": "text",
   "ctx": "<span className=\"small\">Indice de symétrie : <b>{} %</b> (objectif ≥ 90 %)</span>",
-  "where": "src/04_client.js:727",
+  "where": "src/04_client.js:765",
   "n": 1
  },
  {
@@ -34522,7 +34565,7 @@
   "k": "(objectif ≥ 90 %)",
   "kind": "text",
   "ctx": "<span className=\"small\">Indice de symétrie : <b>{} %</b> (objectif ≥ 90 %)</span>",
-  "where": "src/04_client.js:727",
+  "where": "src/04_client.js:765",
   "n": 1
  },
  {
@@ -34530,7 +34573,7 @@
   "k": "Charge",
   "kind": "attr",
   "ctx": "<{} key={} label={} hint={}><div className=\"row2\"> <input id={} inputMode=\"decimal\" placeholder=\"Charge (kg)\" aria-label=\"Charge\" value={} onChange={} /> <input id={} inputMode=\"numeric\" placeholder=\"Répétitions\" aria-label=\"Répétitions\" value={} onChange={} /></div> {}</{}>",
-  "where": "src/04_client.js:728",
+  "where": "src/04_client.js:766",
   "n": 1
  },
  {
@@ -34538,7 +34581,7 @@
   "k": "Répétitions",
   "kind": "attr",
   "ctx": "<{} key={} label={} hint={}><div className=\"row2\"> <input id={} inputMode=\"decimal\" placeholder=\"Charge (kg)\" aria-label=\"Charge\" value={} onChange={} /> <input id={} inputMode=\"numeric\" placeholder=\"Répétitions\" aria-label=\"Répétitions\" value={} onChange={} /></div> {}</{}>",
-  "where": "src/04_client.js:728",
+  "where": "src/04_client.js:766",
   "n": 2
  },
  {
@@ -34546,7 +34589,7 @@
   "k": "Maximum estimé :",
   "kind": "text",
   "ctx": "<span className=\"small\">Maximum estimé : <b>{} kg</b></span>",
-  "where": "src/04_client.js:731",
+  "where": "src/04_client.js:769",
   "n": 1
  },
  {
@@ -34554,7 +34597,7 @@
   "k": "Meilleur chrono terrain :",
   "kind": "text",
   "ctx": "<span className=\"small\">Meilleur chrono terrain : <b>{}</b> ({}) <button type=\"button\" className=\"linkbtn\" onClick={}>Utiliser</button></span>",
-  "where": "src/04_client.js:734",
+  "where": "src/04_client.js:772",
   "n": 1
  },
  {
@@ -34562,7 +34605,7 @@
   "k": "Utiliser",
   "kind": "text",
   "ctx": "<span className=\"small\">Meilleur chrono terrain : <b>{}</b> ({}) <button type=\"button\" className=\"linkbtn\" onClick={}>Utiliser</button></span>",
-  "where": "src/04_client.js:734",
+  "where": "src/04_client.js:772",
   "n": 1
  },
  {
@@ -34570,7 +34613,7 @@
   "k": "VMA estimée :",
   "kind": "text",
   "ctx": "<span className=\"small\">VMA estimée : <b>{} km/h</b></span>",
-  "where": "src/04_client.js:735",
+  "where": "src/04_client.js:773",
   "n": 1
  },
  {
@@ -34578,7 +34621,7 @@
   "k": "Aucun test enregistré pour l'instant.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Aucun test enregistré pour l'instant.</p>",
-  "where": "src/04_client.js:743",
+  "where": "src/04_client.js:781",
   "n": 1
  },
  {
@@ -34586,7 +34629,7 @@
   "k": "Test",
   "kind": "text",
   "ctx": "<div className=\"tscroll\"><table className=\"ttable\"> <thead><tr><th>Test</th>{}<th>Évolution</th></tr></thead> <tbody>{}</tbody></table></div>",
-  "where": "src/04_client.js:744",
+  "where": "src/04_client.js:782",
   "n": 2
  },
  {
@@ -34594,21 +34637,21 @@
   "k": "Évolution",
   "kind": "text",
   "ctx": "<div className=\"tscroll\"><table className=\"ttable\"> <thead><tr><th>Test</th>{}<th>Évolution</th></tr></thead> <tbody>{}</tbody></table></div>",
-  "where": "src/04_client.js:744",
+  "where": "src/04_client.js:782",
   "n": 1
  },
  {
   "h": "37c9337b62",
   "k": "prévu",
   "kind": "string",
-  "where": "src/04_client.js:766",
+  "where": "src/04_client.js:804",
   "n": 1
  },
  {
   "h": "c41444fa7c",
   "k": "prévu {}",
   "kind": "pattern",
-  "where": "src/04_client.js:766",
+  "where": "src/04_client.js:804",
   "n": 1
  },
  {
@@ -34616,7 +34659,7 @@
   "k": "Mes progrès",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34624,7 +34667,7 @@
   "k": "séances ·",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34632,7 +34675,7 @@
   "k": "Départ puis toutes les 4 semaines",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34640,7 +34683,7 @@
   "k": "Séances par semaine",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34648,7 +34691,7 @@
   "k": "La semaine en cours est en clair",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34656,7 +34699,7 @@
   "k": "Charge d'entraînement",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
@@ -34664,28 +34707,28 @@
   "k": "Effort ressenti × durée, par semaine (séances, séances en plus et activités)",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Mes progrès</div><h1>{} séances · {}</h1></div> {} {} <{} title=\"Mes tests\" sub=\"Départ puis toutes les 4 semaines\" action={}> <{} prog={} plan={} data={} /></{}> {} {} <{} title=\"Séances par semaine\" sub=\"La semaine en cours est en clair\"><{} data={} unit=\"séances\" /></{}> <{} title=\"Charge d'entraînement\" sub=\"Effort ressenti",
-  "where": "src/04_client.js:770",
+  "where": "src/04_client.js:808",
   "n": 1
  },
  {
   "h": "be8e5399e7",
   "k": "régularité calculée dès la semaine 2",
   "kind": "string",
-  "where": "src/04_client.js:771",
+  "where": "src/04_client.js:809",
   "n": 1
  },
  {
   "h": "5134989118",
   "k": "% de régularité",
   "kind": "string",
-  "where": "src/04_client.js:771",
+  "where": "src/04_client.js:809",
   "n": 1
  },
  {
   "h": "b69c3321ad",
   "k": "{} % de régularité",
   "kind": "pattern",
-  "where": "src/04_client.js:771",
+  "where": "src/04_client.js:809",
   "n": 1
  },
  {
@@ -34693,7 +34736,7 @@
   "k": "Poids",
   "kind": "attr",
   "ctx": "<{} title=\"Poids\"><{} points={} unit=\"kg\" /></{}>",
-  "where": "src/04_client.js:776",
+  "where": "src/04_client.js:814",
   "n": 7
  },
  {
@@ -34701,28 +34744,28 @@
   "k": "Tour de taille",
   "kind": "attr",
   "ctx": "<{} title=\"Tour de taille\"><{} points={} unit=\"cm\" /></{}>",
-  "where": "src/04_client.js:777",
+  "where": "src/04_client.js:815",
   "n": 4
  },
  {
   "h": "29a282eb3a",
   "k": "— maximum estimé",
   "kind": "string",
-  "where": "src/04_client.js:780",
+  "where": "src/04_client.js:818",
   "n": 1
  },
  {
   "h": "c964913d78",
   "k": "{} — maximum estimé",
   "kind": "pattern",
-  "where": "src/04_client.js:780",
+  "where": "src/04_client.js:818",
   "n": 1
  },
  {
   "h": "55fa14d051",
   "k": "Programme mis à jour.",
   "kind": "string",
-  "where": "src/04_client.js:794",
+  "where": "src/04_client.js:832",
   "n": 1
  },
  {
@@ -34730,7 +34773,15 @@
   "k": "Changer ma photo ou mon avatar",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
+  "n": 2
+ },
+ {
+  "h": "8b89c17530",
+  "k": "Mes réglages",
+  "kind": "text",
+  "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
+  "where": "src/04_client.js:834",
   "n": 2
  },
  {
@@ -34738,7 +34789,7 @@
   "k": "Ma carte athlète",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 3
  },
  {
@@ -34746,15 +34797,7 @@
   "k": "Elle évolue avec tes séances, tes bilans et tes tests",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
-  "n": 1
- },
- {
-  "h": "8b89c17530",
-  "k": "Mes réglages",
-  "kind": "attr",
-  "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 1
  },
  {
@@ -34762,7 +34805,7 @@
   "k": "Tout ce que tu peux changer, au même endroit. Touche une ligne pour y aller.",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 1
  },
  {
@@ -34770,7 +34813,7 @@
   "k": "Ma photo et mon avatar",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 1
  },
  {
@@ -34778,7 +34821,7 @@
   "k": "Début",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 4
  },
  {
@@ -34786,7 +34829,7 @@
   "k": "Fin",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 3
  },
  {
@@ -34794,7 +34837,7 @@
   "k": "Profil",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 5
  },
  {
@@ -34802,7 +34845,7 @@
   "k": "Ce que je travaille",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 1
  },
  {
@@ -34810,7 +34853,7 @@
   "k": "Informations légales",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 2
  },
  {
@@ -34818,7 +34861,7 @@
   "k": "Conditions de vente",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 3
  },
  {
@@ -34826,140 +34869,140 @@
   "k": "Confidentialité",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"prof-h\"><button type=\"button\" className=\"avbtn big\" aria-label=\"Changer ma photo ou mon avatar\" onClick={}><{} profile={} photo={} size={} ring={} /><span className=\"av-edit\">✎</span></button> <div><div className=\"eyebrow\">Mon profil</div><h1>{}</h1> <p className=\"muted\">{} · formule {} · {}</p> <button type=\"button\" className=\"linkbtn\" onClick={}>Changer ma",
-  "where": "src/04_client.js:795",
+  "where": "src/04_client.js:834",
   "n": 4
  },
  {
   "h": "618116d45b",
   "k": "Mon espace",
   "kind": "string",
-  "where": "src/04_client.js:797",
+  "where": "src/04_client.js:836",
   "n": 1
  },
  {
   "h": "77f4c5a21f",
   "k": "accès jusqu'au",
   "kind": "string",
-  "where": "src/04_client.js:798",
+  "where": "src/04_client.js:837",
   "n": 1
  },
  {
   "h": "7c92352585",
   "k": "accès jusqu'au {}",
   "kind": "pattern",
-  "where": "src/04_client.js:798",
+  "where": "src/04_client.js:837",
   "n": 1
  },
  {
   "h": "7da2b2f9c8",
   "k": "Mon programme",
   "kind": "string",
-  "where": "src/04_client.js:804",
+  "where": "src/04_client.js:844",
   "n": 3
  },
  {
   "h": "75e470ff9f",
   "k": "Mes jours d'entraînement, ce que je travaille, mon matériel",
   "kind": "string",
-  "where": "src/04_client.js:804",
+  "where": "src/04_client.js:844",
   "n": 1
  },
  {
   "h": "13d2abf852",
   "k": "Mes objectifs",
   "kind": "string",
-  "where": "src/04_client.js:805",
+  "where": "src/04_client.js:845",
   "n": 2
  },
  {
   "h": "6c7af801f6",
   "k": "Ce que je cherche à obtenir",
   "kind": "string",
-  "where": "src/04_client.js:805",
+  "where": "src/04_client.js:845",
   "n": 1
  },
  {
   "h": "10c0fd0655",
   "k": "Mon sport et mon poste",
   "kind": "string",
-  "where": "src/04_client.js:806",
+  "where": "src/04_client.js:846",
   "n": 1
  },
  {
   "h": "0230d22e0a",
   "k": "Pour adapter les séances terrain et les repères",
   "kind": "string",
-  "where": "src/04_client.js:806",
+  "where": "src/04_client.js:846",
   "n": 1
  },
  {
   "h": "ea2c891cb1",
   "k": "Mes mesures",
   "kind": "string",
-  "where": "src/04_client.js:807",
+  "where": "src/04_client.js:847",
   "n": 1
  },
  {
   "h": "dde3b30225",
   "k": "Taille, poids, tours : pour calculer mes charges et ma progression",
   "kind": "string",
-  "where": "src/04_client.js:807",
+  "where": "src/04_client.js:847",
   "n": 1
  },
  {
   "h": "d09195d233",
   "k": "La langue",
   "kind": "string",
-  "where": "src/04_client.js:808",
+  "where": "src/04_client.js:848",
   "n": 1
  },
  {
   "h": "dd8610e5e6",
   "k": "Français, anglais, espagnol",
   "kind": "string",
-  "where": "src/04_client.js:808",
+  "where": "src/04_client.js:848",
   "n": 1
  },
  {
   "h": "c82e28ad12",
   "k": "L'affichage",
   "kind": "string",
-  "where": "src/04_client.js:809",
+  "where": "src/04_client.js:849",
   "n": 1
  },
  {
   "h": "37d5cc3efc",
   "k": "L'essentiel ou tout, le thème, la taille du texte",
   "kind": "string",
-  "where": "src/04_client.js:809",
+  "where": "src/04_client.js:849",
   "n": 1
  },
  {
   "h": "3455deb1a3",
   "k": "Mes commandes",
   "kind": "string",
-  "where": "src/04_client.js:810",
+  "where": "src/04_client.js:850",
   "n": 3
  },
  {
   "h": "8c9452b5dc",
   "k": "Ma formule, mes factures, la résiliation",
   "kind": "string",
-  "where": "src/04_client.js:810",
+  "where": "src/04_client.js:850",
   "n": 1
  },
  {
   "h": "2d4cf7899a",
   "k": "Formule Nutrition seule : pour ajouter des séances, passe à la formule Autonomie.",
   "kind": "string",
-  "where": "src/04_client.js:816",
+  "where": "src/04_client.js:856",
   "n": 1
  },
  {
   "h": "a572f72a0a",
   "k": "Ce que tu travailles, ton matériel et tes jours d'entraînement : tout se change ici.",
   "kind": "string",
-  "where": "src/04_client.js:816",
+  "where": "src/04_client.js:856",
   "n": 1
  },
  {
@@ -34967,7 +35010,7 @@
   "k": "Modifier",
   "kind": "text",
   "ctx": "<{} small onClick={}>Modifier</{}>",
-  "where": "src/04_client.js:817",
+  "where": "src/04_client.js:857",
   "n": 8
  },
  {
@@ -34975,21 +35018,21 @@
   "k": "Accès",
   "kind": "text",
   "ctx": "<dt>Accès</dt><dd>{}</dd>",
-  "where": "src/04_client.js:819",
+  "where": "src/04_client.js:859",
   "n": 2
  },
  {
   "h": "96a056bef6",
   "k": ", prochain prélèvement le",
   "kind": "string",
-  "where": "src/04_client.js:820",
+  "where": "src/04_client.js:860",
   "n": 1
  },
  {
   "h": "d31e2da3d4",
   "k": "abonnement {}, prochain prélèvement le {}",
   "kind": "pattern",
-  "where": "src/04_client.js:820",
+  "where": "src/04_client.js:860",
   "n": 1
  },
  {
@@ -34997,21 +35040,21 @@
   "k": "Accès Lite",
   "kind": "text",
   "ctx": "<dt>Accès Lite</dt><dd>{}</dd>",
-  "where": "src/04_client.js:820",
+  "where": "src/04_client.js:860",
   "n": 1
  },
  {
   "h": "7eae8f42b4",
   "k": "À la maison",
   "kind": "string",
-  "where": "src/04_client.js:821",
+  "where": "src/04_client.js:861",
   "n": 3
  },
  {
   "h": "6927f72822",
   "k": "En salle / sur terrain",
   "kind": "string",
-  "where": "src/04_client.js:821",
+  "where": "src/04_client.js:861",
   "n": 1
  },
  {
@@ -35019,14 +35062,14 @@
   "k": "Lieu",
   "kind": "text",
   "ctx": "<dt>Lieu</dt><dd>{}</dd>",
-  "where": "src/04_client.js:821",
+  "where": "src/04_client.js:861",
   "n": 3
  },
  {
   "h": "5755f63787",
   "k": "(Reprise en attendant l'avis médical)",
   "kind": "string",
-  "where": "src/04_client.js:822",
+  "where": "src/04_client.js:862",
   "n": 1
  },
  {
@@ -35034,21 +35077,21 @@
   "k": "Compétition",
   "kind": "text",
   "ctx": "<dt>Compétition</dt><dd>{}</dd>",
-  "where": "src/04_client.js:823",
+  "where": "src/04_client.js:863",
   "n": 1
  },
  {
   "h": "a21317bcae",
   "k": "Maison",
   "kind": "string",
-  "where": "src/04_client.js:825",
+  "where": "src/04_client.js:865",
   "n": 5
  },
  {
   "h": "cb73c7a808",
   "k": "Salle de sport",
   "kind": "string",
-  "where": "src/04_client.js:825",
+  "where": "src/04_client.js:865",
   "n": 3
  },
  {
@@ -35056,21 +35099,21 @@
   "k": "Matériel",
   "kind": "text",
   "ctx": "<dt>Matériel</dt><dd>{}</dd>",
-  "where": "src/04_client.js:825",
+  "where": "src/04_client.js:865",
   "n": 3
  },
  {
   "h": "138e3ccd2b",
   "k": "par semaine, à placer sur les jours que tu veux",
   "kind": "string",
-  "where": "src/04_client.js:826",
+  "where": "src/04_client.js:866",
   "n": 1
  },
  {
   "h": "094b24104a",
   "k": "{} par semaine, à placer sur les jours que tu veux",
   "kind": "pattern",
-  "where": "src/04_client.js:826",
+  "where": "src/04_client.js:866",
   "n": 1
  },
  {
@@ -35078,21 +35121,21 @@
   "k": "« Modifier » ouvre les trois : musculation, cardio et nutrition (tu peux n'en garder qu'une), ton matériel, et le jour de chaque séance.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">« Modifier » ouvre les trois : musculation, cardio et nutrition (tu peux n'en garder qu'une), ton matériel, et le jour de chaque séance.</p>",
-  "where": "src/04_client.js:828",
+  "where": "src/04_client.js:868",
   "n": 1
  },
  {
   "h": "bc354c8bda",
   "k": "Contacter",
   "kind": "string",
-  "where": "src/04_client.js:837",
+  "where": "src/04_client.js:877",
   "n": 2
  },
  {
   "h": "974f13931f",
   "k": "Contacter {}",
   "kind": "pattern",
-  "where": "src/04_client.js:837",
+  "where": "src/04_client.js:877",
   "n": 2
  },
  {
@@ -35100,7 +35143,7 @@
   "k": "Écris-moi dans la messagerie de l'application : je te réponds dès que possible.",
   "kind": "text",
   "ctx": "<{} title={}><p className=\"small muted\">Écris-moi dans la messagerie de l'application : je te réponds dès que possible.</p> <div className=\"btnrow\"><{} small onClick={}>Écrire à {}</{}></div></{}>",
-  "where": "src/04_client.js:837",
+  "where": "src/04_client.js:877",
   "n": 1
  },
  {
@@ -35108,7 +35151,7 @@
   "k": "Écrire à",
   "kind": "text",
   "ctx": "<{} title={}><p className=\"small muted\">Écris-moi dans la messagerie de l'application : je te réponds dès que possible.</p> <div className=\"btnrow\"><{} small onClick={}>Écrire à {}</{}></div></{}>",
-  "where": "src/04_client.js:837",
+  "where": "src/04_client.js:877",
   "n": 1
  },
  {
@@ -35116,7 +35159,7 @@
   "k": "Mon compte",
   "kind": "attr",
   "ctx": "<{} title=\"Mon compte\"><{} /></{}>",
-  "where": "src/04_client.js:839",
+  "where": "src/04_client.js:879",
   "n": 1
  },
  {
@@ -35124,7 +35167,7 @@
   "k": "Mes données sont sur cet appareil",
   "kind": "attr",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35132,7 +35175,7 @@
   "k": "Envoie-les régulièrement à ton coach, par exemple après chaque bilan.",
   "kind": "attr",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35140,7 +35183,7 @@
   "k": "Copier mes données pour mon coach",
   "kind": "attr",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35148,7 +35191,7 @@
   "k": "Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.",
   "kind": "text",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35156,7 +35199,7 @@
   "k": "Nouveau code d'accès reçu de ton coach",
   "kind": "attr",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35164,7 +35207,7 @@
   "k": "Appliquer le code",
   "kind": "text",
   "ctx": "<{} title=\"Mes données sont sur cet appareil\" sub=\"Envoie-les régulièrement à ton coach, par exemple après chaque bilan.\"> <{} id=\"pkg\" text={} label=\"Copier mes données pour mon coach\" /> <p className=\"muted small\">Colle le texte copié dans un message (SMS, WhatsApp, e-mail) à ton coach. Il sert aussi de sauvegarde si tu changes de téléphone.</p> <{} label=\"Nouveau code d'accès reçu de ton coach\"",
-  "where": "src/04_client.js:840",
+  "where": "src/04_client.js:880",
   "n": 1
  },
  {
@@ -35172,7 +35215,7 @@
   "k": "Effacer toutes tes données de cet appareil ?",
   "kind": "text",
   "ctx": "<span className=\"small\">Effacer toutes tes données de cet appareil ?</span><{} kind=\"danger\" small onClick={}>Effacer</{}><{} kind=\"quiet\" small onClick={}>Annuler</{}>",
-  "where": "src/04_client.js:845",
+  "where": "src/04_client.js:885",
   "n": 1
  },
  {
@@ -35180,7 +35223,7 @@
   "k": "Effacer",
   "kind": "text",
   "ctx": "<span className=\"small\">Effacer toutes tes données de cet appareil ?</span><{} kind=\"danger\" small onClick={}>Effacer</{}><{} kind=\"quiet\" small onClick={}>Annuler</{}>",
-  "where": "src/04_client.js:845",
+  "where": "src/04_client.js:885",
   "n": 3
  },
  {
@@ -35188,7 +35231,7 @@
   "k": "Effacer mes données de cet appareil",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Effacer mes données de cet appareil</button>",
-  "where": "src/04_client.js:846",
+  "where": "src/04_client.js:886",
   "n": 1
  },
  {
@@ -35196,7 +35239,7 @@
   "k": "Synchronisé",
   "kind": "attr",
   "ctx": "<{} title=\"Synchronisé\"><p className=\"small\">Tes séances, bilans et tests sont enregistrés en ligne et visibles par ton coach.</p></{}>",
-  "where": "src/04_client.js:847",
+  "where": "src/04_client.js:887",
   "n": 1
  },
  {
@@ -35204,63 +35247,63 @@
   "k": "Tes séances, bilans et tests sont enregistrés en ligne et visibles par ton coach.",
   "kind": "text",
   "ctx": "<{} title=\"Synchronisé\"><p className=\"small\">Tes séances, bilans et tests sont enregistrés en ligne et visibles par ton coach.</p></{}>",
-  "where": "src/04_client.js:847",
+  "where": "src/04_client.js:887",
   "n": 1
  },
  {
   "h": "9522b92dad",
   "k": "Conditions générales de vente",
   "kind": "string",
-  "where": "src/04_client.js:852",
+  "where": "src/04_client.js:892",
   "n": 2
  },
  {
   "h": "42b0e51e46",
   "k": "Politique de confidentialité",
   "kind": "string",
-  "where": "src/04_client.js:852",
+  "where": "src/04_client.js:892",
   "n": 2
  },
  {
   "h": "414291e05e",
   "k": "Mentions légales",
   "kind": "string",
-  "where": "src/04_client.js:852",
+  "where": "src/04_client.js:892",
   "n": 4
  },
  {
   "h": "fe29131efe",
   "k": "Tes données (y compris de santé) servent uniquement au suivi de ton entraînement par ton coach. Elles sont hébergées par Google Firebase (serveurs en Europe) et visibles uniquement par toi et par Antoine. Tu peux demander la suppression de tes données à tout moment. Les conseils de l'application ne remplacent pas un avis médical : en cas de douleur inhabituelle, arrête et consulte.",
   "kind": "string",
-  "where": "src/04_client.js:853",
+  "where": "src/04_client.js:893",
   "n": 1
  },
  {
   "h": "e79de27d73",
   "k": "Tes données (y compris de santé) servent uniquement au suivi de ton entraînement par ton coach. Quand tu utilises le coach IA, ton dossier et tes photos de repas sont envoyés à Claude (Anthropic) pour l'analyse : les photos ne sont pas conservées par l'application, tes échanges avec le coach IA sont visibles par Antoine. Tu peux demander la suppression de tes données à tout moment. Les conseils de l'application ne remplacent pas un avis médical : en cas de douleur inhabituelle, arrête et consulte.",
   "kind": "string",
-  "where": "src/04_client.js:853",
+  "where": "src/04_client.js:893",
   "n": 2
  },
  {
   "h": "0883815322",
   "k": "Copié.",
   "kind": "string",
-  "where": "src/04_client.js:858",
+  "where": "src/04_client.js:898",
   "n": 1
  },
  {
   "h": "9b74dca2b7",
   "k": "Sélectionne le texte pour le copier.",
   "kind": "string",
-  "where": "src/04_client.js:858",
+  "where": "src/04_client.js:898",
   "n": 2
  },
  {
   "h": "40b848247b",
   "k": "Programme activé.",
   "kind": "string",
-  "where": "src/04_client.js:871",
+  "where": "src/04_client.js:911",
   "n": 1
  },
  {
@@ -35268,7 +35311,7 @@
   "k": "Mon suivi",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <header className=\"c-top\"><{} sub=\"Mon suivi\" /></header> <div className=\"hero\"><div className=\"eyebrow\">{}</div> <h1>{}</h1> <p className=\"muted\">{} · formule {} · {} · départ souhaité le {}</p></div> {} {} {} {} {} <{} open={} title=\"Mes tests de départ\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:873",
+  "where": "src/04_client.js:913",
   "n": 1
  },
  {
@@ -35276,7 +35319,7 @@
   "k": "· départ souhaité le",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <header className=\"c-top\"><{} sub=\"Mon suivi\" /></header> <div className=\"hero\"><div className=\"eyebrow\">{}</div> <h1>{}</h1> <p className=\"muted\">{} · formule {} · {} · départ souhaité le {}</p></div> {} {} {} {} {} <{} open={} title=\"Mes tests de départ\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:873",
+  "where": "src/04_client.js:913",
   "n": 1
  },
  {
@@ -35284,42 +35327,42 @@
   "k": "Mes tests de départ",
   "kind": "attr",
   "ctx": "<div className=\"stack\"> <header className=\"c-top\"><{} sub=\"Mon suivi\" /></header> <div className=\"hero\"><div className=\"eyebrow\">{}</div> <h1>{}</h1> <p className=\"muted\">{} · formule {} · {} · départ souhaité le {}</p></div> {} {} {} {} {} <{} open={} title=\"Mes tests de départ\" onClose={}> {} </{}> </div>",
-  "where": "src/04_client.js:873",
+  "where": "src/04_client.js:913",
   "n": 2
  },
  {
   "h": "5ede138224",
   "k": "Suivi terminé",
   "kind": "string",
-  "where": "src/04_client.js:875",
+  "where": "src/04_client.js:915",
   "n": 1
  },
  {
   "h": "7a8c31295f",
   "k": "Demande envoyée",
   "kind": "string",
-  "where": "src/04_client.js:875",
+  "where": "src/04_client.js:915",
   "n": 1
  },
  {
   "h": "71f607e34f",
   "k": "Ton suivi est clôturé.",
   "kind": "string",
-  "where": "src/04_client.js:876",
+  "where": "src/04_client.js:916",
   "n": 1
  },
  {
   "h": "4e421017e3",
   "k": "prépare ton programme.",
   "kind": "string",
-  "where": "src/04_client.js:876",
+  "where": "src/04_client.js:916",
   "n": 1
  },
  {
   "h": "1191d553b4",
   "k": "Bonjour {}, {} prépare ton programme.",
   "kind": "pattern",
-  "where": "src/04_client.js:876",
+  "where": "src/04_client.js:916",
   "n": 1
  },
  {
@@ -35327,7 +35370,7 @@
   "k": "1. Envoie ta demande à ton coach",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35335,7 +35378,7 @@
   "k": "Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35343,7 +35386,7 @@
   "k": "Copier ma demande",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35351,7 +35394,7 @@
   "k": "2. Colle ton code d'accès",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35359,7 +35402,7 @@
   "k": "Ton coach te répond avec un code qui active ton programme.",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35367,7 +35410,7 @@
   "k": "Code d'accès",
   "kind": "attr",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 2
  },
  {
@@ -35375,7 +35418,7 @@
   "k": "Activer mon programme",
   "kind": "text",
   "ctx": "<{} title=\"1. Envoie ta demande à ton coach\" sub=\"Copie le texte et colle-le dans un message (SMS, WhatsApp ou e-mail).\"> <{} id=\"req\" text={} label=\"Copier ma demande\" /></{}> <{} title=\"2. Colle ton code d'accès\" sub=\"Ton coach te répond avec un code qui active ton programme.\"> <{} label=\"Code d'accès\" id=\"code\"><textarea id=\"code\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea",
-  "where": "src/04_client.js:878",
+  "where": "src/04_client.js:918",
   "n": 1
  },
  {
@@ -35383,7 +35426,7 @@
   "k": "Et maintenant ?",
   "kind": "attr",
   "ctx": "<{} title=\"Et maintenant ?\"><p className=\"small\">Ton coach valide ta demande, généralement sous 24 h. Ton programme apparaîtra ici automatiquement.</p></{}>",
-  "where": "src/04_client.js:883",
+  "where": "src/04_client.js:923",
   "n": 2
  },
  {
@@ -35391,7 +35434,7 @@
   "k": "Ton coach valide ta demande, généralement sous 24 h. Ton programme apparaîtra ici automatiquement.",
   "kind": "text",
   "ctx": "<{} title=\"Et maintenant ?\"><p className=\"small\">Ton coach valide ta demande, généralement sous 24 h. Ton programme apparaîtra ici automatiquement.</p></{}>",
-  "where": "src/04_client.js:883",
+  "where": "src/04_client.js:923",
   "n": 1
  },
  {
@@ -35399,7 +35442,7 @@
   "k": "Pendant ce temps : tes tests de départ",
   "kind": "attr",
   "ctx": "<{} title=\"Pendant ce temps : tes tests de départ\" sub=\"Ils servent de point de comparaison.\"> <{} kind=\"ghost\" onClick={}>{}</{}></{}>",
-  "where": "src/04_client.js:884",
+  "where": "src/04_client.js:924",
   "n": 1
  },
  {
@@ -35407,14 +35450,14 @@
   "k": "Ils servent de point de comparaison.",
   "kind": "attr",
   "ctx": "<{} title=\"Pendant ce temps : tes tests de départ\" sub=\"Ils servent de point de comparaison.\"> <{} kind=\"ghost\" onClick={}>{}</{}></{}>",
-  "where": "src/04_client.js:884",
+  "where": "src/04_client.js:924",
   "n": 2
  },
  {
   "h": "981e1b0e3b",
   "k": "Modifier mes tests",
   "kind": "string",
-  "where": "src/04_client.js:885",
+  "where": "src/04_client.js:925",
   "n": 2
  },
  {
@@ -35422,77 +35465,77 @@
   "k": "Ton programme",
   "kind": "attr",
   "ctx": "<{} title=\"Ton programme\" sub={}><p className=\"small\">{}</p> <ul className=\"blocks\">{}</ul></{}>",
-  "where": "src/04_client.js:887",
+  "where": "src/04_client.js:927",
   "n": 1
  },
  {
   "h": "2da427c2c6",
   "k": "Bienvenue",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 1
  },
  {
   "h": "07945cd557",
   "k": "Toi",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 18
  },
  {
   "h": "058818ff08",
   "k": "Niveau",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 3
  },
  {
   "h": "47d1c260dc",
   "k": "Objectif",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 1
  },
  {
   "h": "363690dc69",
   "k": "Santé",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 3
  },
  {
   "h": "dd74d182c6",
   "k": "Validation",
   "kind": "string",
-  "where": "src/04_client.js:922",
+  "where": "src/04_client.js:962",
   "n": 2
  },
  {
   "h": "a9bee29e2c",
   "k": "Accord pour l'enregistrement des données d'entraînement et de santé à des fins de suivi, et pour leur analyse par le coach IA (Claude, Anthropic) lors de son utilisation.",
   "kind": "string",
-  "where": "src/04_client.js:934",
+  "where": "src/04_client.js:974",
   "n": 1
  },
  {
   "h": "4d890dc20a",
   "k": "Inscription impossible :",
   "kind": "string",
-  "where": "src/04_client.js:943",
+  "where": "src/04_client.js:983",
   "n": 1
  },
  {
   "h": "a909ad4cc3",
   "k": "réessaie.",
   "kind": "string",
-  "where": "src/04_client.js:943",
+  "where": "src/04_client.js:983",
   "n": 1
  },
  {
   "h": "474d8cec13",
   "k": "Inscription impossible : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:943",
+  "where": "src/04_client.js:983",
   "n": 1
  },
  {
@@ -35500,7 +35543,7 @@
   "k": "Suivi en ligne",
   "kind": "attr",
   "ctx": "<div className=\"client onboard\"> <header className=\"c-top\"><{} sub=\"Suivi en ligne\" /></header> {} {} {} {} {} {} {} {} </div>",
-  "where": "src/04_client.js:946",
+  "where": "src/04_client.js:986",
   "n": 1
  },
  {
@@ -35508,7 +35551,7 @@
   "k": "Préparation physique en ligne",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero big\"><div className=\"eyebrow\">Préparation physique en ligne</div> <h1>Ton programme, tes séances et tes progrès au même endroit.</h1> <p className=\"muted\">8 programmes construits par Antoine Limousi, préparateur physique (UBB Sevens, Girondins de Bordeaux, CREPS de Bordeaux), adaptés à ton niveau : de la reprise au haut niveau.</p></div> {} <{} block on",
-  "where": "src/04_client.js:949",
+  "where": "src/04_client.js:989",
   "n": 2
  },
  {
@@ -35516,7 +35559,7 @@
   "k": "Ton programme, tes séances et tes progrès au même endroit.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero big\"><div className=\"eyebrow\">Préparation physique en ligne</div> <h1>Ton programme, tes séances et tes progrès au même endroit.</h1> <p className=\"muted\">8 programmes construits par Antoine Limousi, préparateur physique (UBB Sevens, Girondins de Bordeaux, CREPS de Bordeaux), adaptés à ton niveau : de la reprise au haut niveau.</p></div> {} <{} block on",
-  "where": "src/04_client.js:949",
+  "where": "src/04_client.js:989",
   "n": 2
  },
  {
@@ -35524,7 +35567,7 @@
   "k": "8 programmes construits par Antoine Limousi, préparateur physique (UBB Sevens, Girondins de Bordeaux, CREPS de Bordeaux), adaptés à ton niveau : de la reprise au haut niveau.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero big\"><div className=\"eyebrow\">Préparation physique en ligne</div> <h1>Ton programme, tes séances et tes progrès au même endroit.</h1> <p className=\"muted\">8 programmes construits par Antoine Limousi, préparateur physique (UBB Sevens, Girondins de Bordeaux, CREPS de Bordeaux), adaptés à ton niveau : de la reprise au haut niveau.</p></div> {} <{} block on",
-  "where": "src/04_client.js:949",
+  "where": "src/04_client.js:989",
   "n": 1
  },
  {
@@ -35532,7 +35575,7 @@
   "k": "Commencer mon inscription",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <div className=\"hero big\"><div className=\"eyebrow\">Préparation physique en ligne</div> <h1>Ton programme, tes séances et tes progrès au même endroit.</h1> <p className=\"muted\">8 programmes construits par Antoine Limousi, préparateur physique (UBB Sevens, Girondins de Bordeaux, CREPS de Bordeaux), adaptés à ton niveau : de la reprise au haut niveau.</p></div> {} <{} block on",
-  "where": "src/04_client.js:949",
+  "where": "src/04_client.js:989",
   "n": 1
  },
  {
@@ -35540,7 +35583,7 @@
   "k": "Code",
   "kind": "text",
   "ctx": "<div className=\"alert okb\"><div><b>Code {} enregistré</b><p>Il sera appliqué à la dernière étape.</p></div></div>",
-  "where": "src/04_client.js:953",
+  "where": "src/04_client.js:993",
   "n": 7
  },
  {
@@ -35548,7 +35591,7 @@
   "k": "enregistré",
   "kind": "text",
   "ctx": "<div className=\"alert okb\"><div><b>Code {} enregistré</b><p>Il sera appliqué à la dernière étape.</p></div></div>",
-  "where": "src/04_client.js:953",
+  "where": "src/04_client.js:993",
   "n": 2
  },
  {
@@ -35556,7 +35599,7 @@
   "k": "Il sera appliqué à la dernière étape.",
   "kind": "text",
   "ctx": "<div className=\"alert okb\"><div><b>Code {} enregistré</b><p>Il sera appliqué à la dernière étape.</p></div></div>",
-  "where": "src/04_client.js:953",
+  "where": "src/04_client.js:993",
   "n": 1
  },
  {
@@ -35564,7 +35607,7 @@
   "k": "Tu as reçu un code d'accès ?",
   "kind": "attr",
   "ctx": "<{} title=\"Tu as reçu un code d'accès ?\" sub=\"Colle-le ici pour ouvrir directement ton programme.\"> <{} label=\"Code d'accès\" id=\"code0\"><textarea id=\"code0\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea></{}> <{} kind=\"ghost\" disabled={} onClick={}>Ouvrir mon programme</{}></{}>",
-  "where": "src/04_client.js:955",
+  "where": "src/04_client.js:995",
   "n": 1
  },
  {
@@ -35572,7 +35615,7 @@
   "k": "Colle-le ici pour ouvrir directement ton programme.",
   "kind": "attr",
   "ctx": "<{} title=\"Tu as reçu un code d'accès ?\" sub=\"Colle-le ici pour ouvrir directement ton programme.\"> <{} label=\"Code d'accès\" id=\"code0\"><textarea id=\"code0\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea></{}> <{} kind=\"ghost\" disabled={} onClick={}>Ouvrir mon programme</{}></{}>",
-  "where": "src/04_client.js:955",
+  "where": "src/04_client.js:995",
   "n": 1
  },
  {
@@ -35580,7 +35623,7 @@
   "k": "Ouvrir mon programme",
   "kind": "text",
   "ctx": "<{} title=\"Tu as reçu un code d'accès ?\" sub=\"Colle-le ici pour ouvrir directement ton programme.\"> <{} label=\"Code d'accès\" id=\"code0\"><textarea id=\"code0\" rows=\"3\" value={} onChange={} placeholder=\"APPCODE1…\"></textarea></{}> <{} kind=\"ghost\" disabled={} onClick={}>Ouvrir mon programme</{}></{}>",
-  "where": "src/04_client.js:955",
+  "where": "src/04_client.js:995",
   "n": 1
  },
  {
@@ -35588,7 +35631,7 @@
   "k": "Faisons connaissance",
   "kind": "text",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35596,7 +35639,7 @@
   "k": "Prénom et nom",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35604,7 +35647,7 @@
   "k": "E-mail",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 4
  },
  {
@@ -35612,7 +35655,7 @@
   "k": "Téléphone",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35620,7 +35663,7 @@
   "k": "Année de naissance",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 2
  },
  {
@@ -35628,7 +35671,7 @@
   "k": "Taille (cm)",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 3
  },
  {
@@ -35636,7 +35679,7 @@
   "k": "Poids (kg)",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 3
  },
  {
@@ -35644,7 +35687,7 @@
   "k": "Sport pratiqué",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35652,7 +35695,7 @@
   "k": "Rugby, course, aucun…",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35660,7 +35703,7 @@
   "k": "Ou choisis ton sport",
   "kind": "text",
   "ctx": "<div className=\"stack form\"> <div className=\"row-between\"><h2>Faisons connaissance</h2><{} compact /></div> <{} label=\"Prénom et nom\" id=\"ob-name\"><input id=\"ob-name\" value={} onChange={} autoComplete=\"name\" /></{}> <div className=\"row2\"><{} label=\"E-mail\" id=\"ob-email\"><input id=\"ob-email\" type=\"email\" value={} onChange={} autoComplete=\"email\" /></{}> <{} label=\"Téléphone\" id=\"ob-phone\"><input id",
-  "where": "src/04_client.js:959",
+  "where": "src/04_client.js:999",
   "n": 1
  },
  {
@@ -35668,35 +35711,35 @@
   "k": "Taille en centimètres (ex. 178) et poids en kilos (ex. 75).",
   "kind": "text",
   "ctx": "<p className=\"small warn-t\">Taille en centimètres (ex. 178) et poids en kilos (ex. 75).</p>",
-  "where": "src/04_client.js:967",
+  "where": "src/04_client.js:1007",
   "n": 1
  },
  {
   "h": "918248aa2f",
   "k": "Reconnu :",
   "kind": "string",
-  "where": "src/04_client.js:968",
+  "where": "src/04_client.js:1008",
   "n": 3
  },
  {
   "h": "e625678023",
   "k": "· exercices spécifiques et séances terrain",
   "kind": "string",
-  "where": "src/04_client.js:968",
+  "where": "src/04_client.js:1008",
   "n": 1
  },
  {
   "h": "644cb5826b",
   "k": "Reconnu : {} · exercices spécifiques et séances terrain",
   "kind": "pattern",
-  "where": "src/04_client.js:968",
+  "where": "src/04_client.js:1008",
   "n": 1
  },
  {
   "h": "aebc277848",
   "k": "Reconnu : {}",
   "kind": "pattern",
-  "where": "src/04_client.js:968",
+  "where": "src/04_client.js:1008",
   "n": 2
  },
  {
@@ -35704,7 +35747,7 @@
   "k": "Ton niveau",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Ton niveau</h2> <p className=\"muted small\">Ces réponses règlent la précision de tes séances : charges, tempo, récupération, prévention.</p> <{} label={}><{} id=\"nq-compet\" options={} value={} onChange={} /></{}> {} <{} label={}><{} id=\"nq-xp\" options={} value={} onChange={} /></{}> <{} label={}><{} id=\"nq-freq\" options={} value={} onChange={} /></{}> {} <{} title=\"T",
-  "where": "src/04_client.js:971",
+  "where": "src/04_client.js:1011",
   "n": 1
  },
  {
@@ -35712,7 +35755,7 @@
   "k": "Ces réponses règlent la précision de tes séances : charges, tempo, récupération, prévention.",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Ton niveau</h2> <p className=\"muted small\">Ces réponses règlent la précision de tes séances : charges, tempo, récupération, prévention.</p> <{} label={}><{} id=\"nq-compet\" options={} value={} onChange={} /></{}> {} <{} label={}><{} id=\"nq-xp\" options={} value={} onChange={} /></{}> <{} label={}><{} id=\"nq-freq\" options={} value={} onChange={} /></{}> {} <{} title=\"T",
-  "where": "src/04_client.js:971",
+  "where": "src/04_client.js:1011",
   "n": 1
  },
  {
@@ -35720,14 +35763,14 @@
   "k": "Tes records et performances (facultatif)",
   "kind": "attr",
   "ctx": "<div className=\"stack form\"><h2>Ton niveau</h2> <p className=\"muted small\">Ces réponses règlent la précision de tes séances : charges, tempo, récupération, prévention.</p> <{} label={}><{} id=\"nq-compet\" options={} value={} onChange={} /></{}> {} <{} label={}><{} id=\"nq-xp\" options={} value={} onChange={} /></{}> <{} label={}><{} id=\"nq-freq\" options={} value={} onChange={} /></{}> {} <{} title=\"T",
-  "where": "src/04_client.js:971",
+  "where": "src/04_client.js:1011",
   "n": 1
  },
  {
   "h": "103fb7cd40",
   "k": "Sans préciser",
   "kind": "string",
-  "where": "src/04_client.js:974",
+  "where": "src/04_client.js:1014",
   "n": 2
  },
  {
@@ -35735,21 +35778,21 @@
   "k": "Ton poste",
   "kind": "attr",
   "ctx": "<{} label=\"Ton poste\"><{} id=\"nq-poste\" options={} value={} onChange={} /></{}>",
-  "where": "src/04_client.js:974",
+  "where": "src/04_client.js:1014",
   "n": 1
  },
  {
   "h": "1b6ba690e5",
   "k": "Expérience",
   "kind": "string",
-  "where": "src/04_client.js:975",
+  "where": "src/04_client.js:1015",
   "n": 1
  },
  {
   "h": "a5e428e515",
   "k": "Séances",
   "kind": "string",
-  "where": "src/04_client.js:976",
+  "where": "src/04_client.js:1016",
   "n": 1
  },
  {
@@ -35757,49 +35800,49 @@
   "k": "Ton profil",
   "kind": "text",
   "ctx": "<div className=\"field\"><span className=\"field-l\">Ton profil</span><{} value={} onChange={} recommended={} /> <span className=\"field-h\">{}{}</span></div>",
-  "where": "src/04_client.js:977",
+  "where": "src/04_client.js:1017",
   "n": 3
  },
  {
   "h": "d4d5499ada",
   "k": "Tu as choisi un profil plus exigeant que conseillé : ton coach le vérifiera.",
   "kind": "string",
-  "where": "src/04_client.js:978",
+  "where": "src/04_client.js:1018",
   "n": 1
  },
  {
   "h": "fb69fc9780",
   "k": "Remplis seulement ce que tu connais",
   "kind": "string",
-  "where": "src/04_client.js:979",
+  "where": "src/04_client.js:1019",
   "n": 1
  },
  {
   "h": "4b429467b0",
   "k": ", en musculation et en",
   "kind": "string",
-  "where": "src/04_client.js:979",
+  "where": "src/04_client.js:1019",
   "n": 1
  },
  {
   "h": "fc354de1d1",
   "k": ", en musculation et en {}",
   "kind": "pattern",
-  "where": "src/04_client.js:979",
+  "where": "src/04_client.js:1019",
   "n": 1
  },
  {
   "h": "5884325e42",
   "k": ": tes charges et tes allures seront calculées dès ta première séance.",
   "kind": "string",
-  "where": "src/04_client.js:979",
+  "where": "src/04_client.js:1019",
   "n": 1
  },
  {
   "h": "cda883f287",
   "k": "Remplis seulement ce que tu connais{} : tes charges et tes allures seront calculées dès ta première séance.",
   "kind": "pattern",
-  "where": "src/04_client.js:979",
+  "where": "src/04_client.js:1019",
   "n": 1
  },
  {
@@ -35807,7 +35850,7 @@
   "k": "Avant 18 ans, pas de charge maximale : note plutôt tes performances au poids du corps, en vitesse ou en endurance.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Avant 18 ans, pas de charge maximale : note plutôt tes performances au poids du corps, en vitesse ou en endurance.</p>",
-  "where": "src/04_client.js:980",
+  "where": "src/04_client.js:1020",
   "n": 1
  },
  {
@@ -35815,7 +35858,7 @@
   "k": "Une charge levée plusieurs fois suffit (ex. 100 kg × 5) : ton maximum est estimé avec la formule d'Epley.",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Une charge levée plusieurs fois suffit (ex. 100 kg × 5) : ton maximum est estimé avec la formule d'Epley.</p>",
-  "where": "src/04_client.js:980",
+  "where": "src/04_client.js:1020",
   "n": 1
  },
  {
@@ -35823,7 +35866,7 @@
   "k": "Tes objectifs",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 1
  },
  {
@@ -35831,7 +35874,7 @@
   "k": "Ce que tu veux dans ton suivi",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 2
  },
  {
@@ -35839,7 +35882,7 @@
   "k": "Même prix : tu choisis seulement ce que tu fais.",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 1
  },
  {
@@ -35847,7 +35890,7 @@
   "k": "1. Ton entraînement",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 1
  },
  {
@@ -35855,7 +35898,7 @@
   "k": "Ce que tu travailles. Un seul programme à la fois : il dure 12 semaines.",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 1
  },
  {
@@ -35863,14 +35906,14 @@
   "k": "2. Ta composition corporelle",
   "kind": "text",
   "ctx": "<div className=\"stack\"><h2>Tes objectifs</h2> <div className=\"field\"><span className=\"field-l\">Ce que tu veux dans ton suivi</span><{} value={} onChange={} idp=\"ob-mod\" /> <span className=\"field-h\">Même prix : tu choisis seulement ce que tu fais.{}</span></div> <div className=\"field\"><span className=\"field-l\">1. Ton entraînement</span><span className=\"field-h\">Ce que tu travailles. Un seul program",
-  "where": "src/04_client.js:983",
+  "where": "src/04_client.js:1023",
   "n": 1
  },
  {
   "h": "56c381a040",
   "k": "Choisis quand même ton objectif : il règle tes repères de nutrition.",
   "kind": "string",
-  "where": "src/04_client.js:985",
+  "where": "src/04_client.js:1025",
   "n": 1
  },
  {
@@ -35878,7 +35921,7 @@
   "k": "Conseillés pour un",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Conseillés pour un {} : {}.</p>",
-  "where": "src/04_client.js:987",
+  "where": "src/04_client.js:1027",
   "n": 1
  },
  {
@@ -35886,7 +35929,7 @@
   "k": "Conseillé",
   "kind": "text",
   "ctx": "<{} tone=\"gold\">Conseillé</{}>",
-  "where": "src/04_client.js:989",
+  "where": "src/04_client.js:1029",
   "n": 2
  },
  {
@@ -35894,7 +35937,7 @@
   "k": "Ton matériel",
   "kind": "text",
   "ctx": "<div className=\"field\"><span className=\"field-l\">Ton matériel</span><{} value={} onChange={} idp=\"ob-mat\" /></div>",
-  "where": "src/04_client.js:993",
+  "where": "src/04_client.js:1033",
   "n": 1
  },
  {
@@ -35902,7 +35945,7 @@
   "k": "Ta santé",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Ta santé</h2> <p className=\"muted small\">Réponds honnêtement : un « oui » ne t'empêche pas de t'entraîner, mais il faudra l'avis de ton médecin avant les séances intenses.</p> {} {} {} {} {} </div>",
-  "where": "src/04_client.js:995",
+  "where": "src/04_client.js:1035",
   "n": 1
  },
  {
@@ -35910,28 +35953,28 @@
   "k": "Réponds honnêtement : un « oui » ne t'empêche pas de t'entraîner, mais il faudra l'avis de ton médecin avant les séances intenses.",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Ta santé</h2> <p className=\"muted small\">Réponds honnêtement : un « oui » ne t'empêche pas de t'entraîner, mais il faudra l'avis de ton médecin avant les séances intenses.</p> {} {} {} {} {} </div>",
-  "where": "src/04_client.js:995",
+  "where": "src/04_client.js:1035",
   "n": 1
  },
  {
   "h": "a721993901",
   "k": "Non",
   "kind": "string",
-  "where": "src/04_client.js:997",
+  "where": "src/04_client.js:1037",
   "n": 2
  },
  {
   "h": "eaa02f3f33",
   "k": "Oui",
   "kind": "string",
-  "where": "src/04_client.js:997",
+  "where": "src/04_client.js:1037",
   "n": 2
  },
  {
   "h": "c13d32f987",
   "k": "Qu'est-ce que c'est ? Depuis quand ? Est-ce suivi par un médecin ?",
   "kind": "string",
-  "where": "src/04_client.js:998",
+  "where": "src/04_client.js:1038",
   "n": 1
  },
  {
@@ -35939,7 +35982,7 @@
   "k": "Précise (obligatoire)",
   "kind": "attr",
   "ctx": "<{} label=\"Précise (obligatoire)\" id={} hint={}><textarea id={} rows=\"2\" maxLength=\"400\" value={} onChange={}></textarea></{}>",
-  "where": "src/04_client.js:998",
+  "where": "src/04_client.js:1038",
   "n": 1
  },
  {
@@ -35947,7 +35990,7 @@
   "k": "Précise chaque « oui » en quelques mots : ton coach en a besoin pour adapter tes séances en sécurité.",
   "kind": "text",
   "ctx": "<p className=\"small warn-t\">Précise chaque « oui » en quelques mots : ton coach en a besoin pour adapter tes séances en sécurité.</p>",
-  "where": "src/04_client.js:999",
+  "where": "src/04_client.js:1039",
   "n": 1
  },
  {
@@ -35955,7 +35998,7 @@
   "k": "Avis médical recommandé",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Avis médical recommandé</b><p>Consulte ton médecin avant de commencer et montre-lui ton programme. En attendant, tes séances restent en mode Reprise et ton coach en est informé.</p></div></div>",
-  "where": "src/04_client.js:1000",
+  "where": "src/04_client.js:1040",
   "n": 1
  },
  {
@@ -35963,7 +36006,7 @@
   "k": "Consulte ton médecin avant de commencer et montre-lui ton programme. En attendant, tes séances restent en mode Reprise et ton coach en est informé.",
   "kind": "text",
   "ctx": "<div className=\"alert warn\"><div><b>Avis médical recommandé</b><p>Consulte ton médecin avant de commencer et montre-lui ton programme. En attendant, tes séances restent en mode Reprise et ton coach en est informé.</p></div></div>",
-  "where": "src/04_client.js:1000",
+  "where": "src/04_client.js:1040",
   "n": 1
  },
  {
@@ -35971,7 +36014,7 @@
   "k": "Critères de reprise de la course",
   "kind": "attr",
   "ctx": "<{} title=\"Critères de reprise de la course\" sub=\"Coche chaque critère rempli.\"> {} <{} label=\"Jambe blessée\"><{} options={} value={} onChange={} /></{}> {} </{}>",
-  "where": "src/04_client.js:1001",
+  "where": "src/04_client.js:1041",
   "n": 1
  },
  {
@@ -35979,7 +36022,7 @@
   "k": "Coche chaque critère rempli.",
   "kind": "attr",
   "ctx": "<{} title=\"Critères de reprise de la course\" sub=\"Coche chaque critère rempli.\"> {} <{} label=\"Jambe blessée\"><{} options={} value={} onChange={} /></{}> {} </{}>",
-  "where": "src/04_client.js:1001",
+  "where": "src/04_client.js:1041",
   "n": 1
  },
  {
@@ -35987,14 +36030,14 @@
   "k": "Jambe blessée",
   "kind": "attr",
   "ctx": "<{} title=\"Critères de reprise de la course\" sub=\"Coche chaque critère rempli.\"> {} <{} label=\"Jambe blessée\"><{} options={} value={} onChange={} /></{}> {} </{}>",
-  "where": "src/04_client.js:1001",
+  "where": "src/04_client.js:1041",
   "n": 1
  },
  {
   "h": "a45206d839",
   "k": "Aucune / autre",
   "kind": "string",
-  "where": "src/04_client.js:1003",
+  "where": "src/04_client.js:1043",
   "n": 1
  },
  {
@@ -36002,7 +36045,7 @@
   "k": "Tous les critères doivent être remplis avant de commencer ce programme. Sinon, poursuis ta rééducation avec ton kiné.",
   "kind": "text",
   "ctx": "<p className=\"small\">Tous les critères doivent être remplis avant de commencer ce programme. Sinon, poursuis ta rééducation avec ton kiné.</p>",
-  "where": "src/04_client.js:1004",
+  "where": "src/04_client.js:1044",
   "n": 1
  },
  {
@@ -36010,7 +36053,7 @@
   "k": "Moins de 18 ans",
   "kind": "attr",
   "ctx": "<{} title=\"Moins de 18 ans\" sub=\"L'inscription se fait avec un parent ou un tuteur légal.\"> <div className=\"row2\"><{} label=\"Nom du parent ou tuteur\" id=\"ob-pn\"><input id=\"ob-pn\" value={} onChange={} /></{}> <{} label=\"E-mail du parent\" id=\"ob-pe\"><input id=\"ob-pe\" type=\"email\" value={} onChange={} /></{}></div> <p className=\"muted small\">Pas de test de charge maximale avant 18 ans : les charges s",
-  "where": "src/04_client.js:1006",
+  "where": "src/04_client.js:1046",
   "n": 1
  },
  {
@@ -36018,7 +36061,7 @@
   "k": "L'inscription se fait avec un parent ou un tuteur légal.",
   "kind": "attr",
   "ctx": "<{} title=\"Moins de 18 ans\" sub=\"L'inscription se fait avec un parent ou un tuteur légal.\"> <div className=\"row2\"><{} label=\"Nom du parent ou tuteur\" id=\"ob-pn\"><input id=\"ob-pn\" value={} onChange={} /></{}> <{} label=\"E-mail du parent\" id=\"ob-pe\"><input id=\"ob-pe\" type=\"email\" value={} onChange={} /></{}></div> <p className=\"muted small\">Pas de test de charge maximale avant 18 ans : les charges s",
-  "where": "src/04_client.js:1006",
+  "where": "src/04_client.js:1046",
   "n": 1
  },
  {
@@ -36026,7 +36069,7 @@
   "k": "Nom du parent ou tuteur",
   "kind": "attr",
   "ctx": "<{} title=\"Moins de 18 ans\" sub=\"L'inscription se fait avec un parent ou un tuteur légal.\"> <div className=\"row2\"><{} label=\"Nom du parent ou tuteur\" id=\"ob-pn\"><input id=\"ob-pn\" value={} onChange={} /></{}> <{} label=\"E-mail du parent\" id=\"ob-pe\"><input id=\"ob-pe\" type=\"email\" value={} onChange={} /></{}></div> <p className=\"muted small\">Pas de test de charge maximale avant 18 ans : les charges s",
-  "where": "src/04_client.js:1006",
+  "where": "src/04_client.js:1046",
   "n": 1
  },
  {
@@ -36034,7 +36077,7 @@
   "k": "E-mail du parent",
   "kind": "attr",
   "ctx": "<{} title=\"Moins de 18 ans\" sub=\"L'inscription se fait avec un parent ou un tuteur légal.\"> <div className=\"row2\"><{} label=\"Nom du parent ou tuteur\" id=\"ob-pn\"><input id=\"ob-pn\" value={} onChange={} /></{}> <{} label=\"E-mail du parent\" id=\"ob-pe\"><input id=\"ob-pe\" type=\"email\" value={} onChange={} /></{}></div> <p className=\"muted small\">Pas de test de charge maximale avant 18 ans : les charges s",
-  "where": "src/04_client.js:1006",
+  "where": "src/04_client.js:1046",
   "n": 1
  },
  {
@@ -36042,7 +36085,7 @@
   "k": "Pas de test de charge maximale avant 18 ans : les charges sont guidées par les répétitions en réserve.",
   "kind": "text",
   "ctx": "<{} title=\"Moins de 18 ans\" sub=\"L'inscription se fait avec un parent ou un tuteur légal.\"> <div className=\"row2\"><{} label=\"Nom du parent ou tuteur\" id=\"ob-pn\"><input id=\"ob-pn\" value={} onChange={} /></{}> <{} label=\"E-mail du parent\" id=\"ob-pe\"><input id=\"ob-pe\" type=\"email\" value={} onChange={} /></{}></div> <p className=\"muted small\">Pas de test de charge maximale avant 18 ans : les charges s",
-  "where": "src/04_client.js:1006",
+  "where": "src/04_client.js:1046",
   "n": 1
  },
  {
@@ -36050,7 +36093,7 @@
   "k": "Suivi",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Validation</h2> <{}><dl className=\"dl\"><dt>Programme</dt><dd>{}</dd><dt>Suivi</dt><dd>{}</dd>{}<dt>Profil</dt><dd>{}</dd><dt>Sport</dt><dd>{}</dd> <dt>Toi</dt><dd>{}</dd><dt>Records</dt><dd>{}</dd></dl> <p className=\"muted small\">À l'étape suivante : formule, durée, date de début et paiement{}.</p></{}> <label className=\"chk\"><input id=\"ob-consent\" type=\"checkbox\" c",
-  "where": "src/04_client.js:1011",
+  "where": "src/04_client.js:1051",
   "n": 4
  },
  {
@@ -36058,7 +36101,7 @@
   "k": "Sport",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Validation</h2> <{}><dl className=\"dl\"><dt>Programme</dt><dd>{}</dd><dt>Suivi</dt><dd>{}</dd>{}<dt>Profil</dt><dd>{}</dd><dt>Sport</dt><dd>{}</dd> <dt>Toi</dt><dd>{}</dd><dt>Records</dt><dd>{}</dd></dl> <p className=\"muted small\">À l'étape suivante : formule, durée, date de début et paiement{}.</p></{}> <label className=\"chk\"><input id=\"ob-consent\" type=\"checkbox\" c",
-  "where": "src/04_client.js:1011",
+  "where": "src/04_client.js:1051",
   "n": 4
  },
  {
@@ -36066,7 +36109,7 @@
   "k": "Records",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Validation</h2> <{}><dl className=\"dl\"><dt>Programme</dt><dd>{}</dd><dt>Suivi</dt><dd>{}</dd>{}<dt>Profil</dt><dd>{}</dd><dt>Sport</dt><dd>{}</dd> <dt>Toi</dt><dd>{}</dd><dt>Records</dt><dd>{}</dd></dl> <p className=\"muted small\">À l'étape suivante : formule, durée, date de début et paiement{}.</p></{}> <label className=\"chk\"><input id=\"ob-consent\" type=\"checkbox\" c",
-  "where": "src/04_client.js:1011",
+  "where": "src/04_client.js:1051",
   "n": 1
  },
  {
@@ -36074,70 +36117,70 @@
   "k": "À l'étape suivante : formule, durée, date de début et paiement",
   "kind": "text",
   "ctx": "<div className=\"stack form\"><h2>Validation</h2> <{}><dl className=\"dl\"><dt>Programme</dt><dd>{}</dd><dt>Suivi</dt><dd>{}</dd>{}<dt>Profil</dt><dd>{}</dd><dt>Sport</dt><dd>{}</dd> <dt>Toi</dt><dd>{}</dd><dt>Records</dt><dd>{}</dd></dl> <p className=\"muted small\">À l'étape suivante : formule, durée, date de début et paiement{}.</p></{}> <label className=\"chk\"><input id=\"ob-consent\" type=\"checkbox\" c",
-  "where": "src/04_client.js:1011",
+  "where": "src/04_client.js:1051",
   "n": 1
  },
  {
   "h": "b456fc5b31",
   "k": "performance notée",
   "kind": "string",
-  "where": "src/04_client.js:1013",
+  "where": "src/04_client.js:1053",
   "n": 1
  },
  {
   "h": "068545b399",
   "k": "performances notées",
   "kind": "string",
-  "where": "src/04_client.js:1013",
+  "where": "src/04_client.js:1053",
   "n": 1
  },
  {
   "h": "7148ff62e7",
   "k": "aucun (facultatif)",
   "kind": "string",
-  "where": "src/04_client.js:1013",
+  "where": "src/04_client.js:1053",
   "n": 1
  },
  {
   "h": "8c8e342d0d",
   "k": "(ou ton code",
   "kind": "string",
-  "where": "src/04_client.js:1014",
+  "where": "src/04_client.js:1054",
   "n": 1
  },
  {
   "h": "d126e34e9b",
   "k": "(ou ton code {})",
   "kind": "pattern",
-  "where": "src/04_client.js:1014",
+  "where": "src/04_client.js:1054",
   "n": 1
  },
  {
   "h": "5f992b18a3",
   "k": "ou code d'essai",
   "kind": "string",
-  "where": "src/04_client.js:1014",
+  "where": "src/04_client.js:1054",
   "n": 1
  },
  {
   "h": "ab2bee9e81",
   "k": "J'accepte que mes données d'entraînement et de santé soient enregistrées pour le suivi de mon programme par Antoine Limousi, et analysées par le coach IA (Claude, d'Anthropic) quand je l'utilise. Je peux retirer mon accord et demander leur suppression à tout moment. Je sais que ces conseils ne remplacent pas un avis médical.",
   "kind": "string",
-  "where": "src/04_client.js:1015",
+  "where": "src/04_client.js:1055",
   "n": 1
  },
  {
   "h": "c2a361b580",
   "k": "le parent ou tuteur légal",
   "kind": "string",
-  "where": "src/04_client.js:1016",
+  "where": "src/04_client.js:1056",
   "n": 1
  },
  {
   "h": "6162e2cc0a",
   "k": "mon enfant",
   "kind": "string",
-  "where": "src/04_client.js:1016",
+  "where": "src/04_client.js:1056",
   "n": 1
  },
  {
@@ -36145,7 +36188,7 @@
   "k": "Je suis",
   "kind": "text",
   "ctx": "<label className=\"chk\"><input id=\"ob-parent\" type=\"checkbox\" checked={} onChange={} /><span>Je suis {} et j'autorise l'inscription de {} ainsi que le traitement de ses données d'entraînement et de santé pour son suivi.</span></label>",
-  "where": "src/04_client.js:1016",
+  "where": "src/04_client.js:1056",
   "n": 1
  },
  {
@@ -36153,7 +36196,7 @@
   "k": "et j'autorise l'inscription de",
   "kind": "text",
   "ctx": "<label className=\"chk\"><input id=\"ob-parent\" type=\"checkbox\" checked={} onChange={} /><span>Je suis {} et j'autorise l'inscription de {} ainsi que le traitement de ses données d'entraînement et de santé pour son suivi.</span></label>",
-  "where": "src/04_client.js:1016",
+  "where": "src/04_client.js:1056",
   "n": 1
  },
  {
@@ -36161,7 +36204,7 @@
   "k": "ainsi que le traitement de ses données d'entraînement et de santé pour son suivi.",
   "kind": "text",
   "ctx": "<label className=\"chk\"><input id=\"ob-parent\" type=\"checkbox\" checked={} onChange={} /><span>Je suis {} et j'autorise l'inscription de {} ainsi que le traitement de ses données d'entraînement et de santé pour son suivi.</span></label>",
-  "where": "src/04_client.js:1016",
+  "where": "src/04_client.js:1056",
   "n": 1
  },
  {
@@ -36169,7 +36212,7 @@
   "k": "Continuer",
   "kind": "text",
   "ctx": "<{} onClick={} disabled={}>Continuer</{}>",
-  "where": "src/04_client.js:1020",
+  "where": "src/04_client.js:1060",
   "n": 4
  },
  {
@@ -36177,7 +36220,7 @@
   "k": "Continuer vers mon accès",
   "kind": "text",
   "ctx": "<{} onClick={} disabled={}>Continuer vers mon accès</{}>",
-  "where": "src/04_client.js:1020",
+  "where": "src/04_client.js:1060",
   "n": 1
  },
  {
@@ -39613,7 +39656,7 @@
   "h": "532481ad88",
   "k": "Modifier le repas",
   "kind": "attr",
-  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Nutrition</div><h1>{}</h1></div> <{} settings={} profile={} /> <div className=\"tabs-scroll\"><{} options={} value={} onChange={} /></div> {} {} {} {} {} <{} open={} title={} onClose={}> {} {} </{}> <{} open={} title=\"Modifier le repas\" onClose={}> {} </{}> </div>",
+  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Nutrition</div><h1>{}</h1></div> <div className=\"tabs-scroll\"><{} options={} value={} onChange={} /></div> <{} settings={} profile={} /> {} {} {} {} {} <{} open={} title={} onClose={}> {} {} </{}> <{} open={} title=\"Modifier le repas\" onClose={}> {} </{}> </div>",
   "where": "src/09_nutrition.js:971",
   "n": 1
  },
@@ -39635,28 +39678,28 @@
   "h": "bc935a38be",
   "k": "Mon journal",
   "kind": "string",
-  "where": "src/09_nutrition.js:974",
+  "where": "src/09_nutrition.js:973",
   "n": 1
  },
  {
   "h": "4643aa8314",
   "k": "Recettes",
   "kind": "string",
-  "where": "src/09_nutrition.js:974",
+  "where": "src/09_nutrition.js:973",
   "n": 2
  },
  {
   "h": "32354e678e",
   "k": "Mon objectif",
   "kind": "string",
-  "where": "src/09_nutrition.js:974",
+  "where": "src/09_nutrition.js:973",
   "n": 2
  },
  {
   "h": "31a9dae2ad",
   "k": "Compléments",
   "kind": "string",
-  "where": "src/09_nutrition.js:974",
+  "where": "src/09_nutrition.js:973",
   "n": 2
  },
  {
@@ -44957,8 +45000,8 @@
   "n": 1
  },
  {
-  "h": "e1721737f3",
-  "k": "Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session et tes préférences : il est exempté de consentement.",
+  "h": "87f52a83e7",
+  "k": "Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session, tes préférences, et la séance ou le bilan que tu es en train de remplir : cette saisie reste sur ton appareil et s'efface à l'enregistrement, à la déconnexion, ou à l'ouverture suivante passé 36 heures. Il est exempté de consentement.",
   "kind": "text",
   "ctx": "<div className=\"legal small\"> <p>Version du {}. Responsable du traitement : {} ({}), {}, {}.</p> <h3>Données traitées et pourquoi</h3><ul> <li><b>Compte et contact</b> (nom, e-mail, téléphone, année de naissance, sport et poste) : créer ton compte, te suivre et adapter tes séances à ton sport. Base : exécution du contrat.</li> <li><b>Données de santé et d'entraînement</b> (questionnaire santé et p",
   "where": "src/13_acces.js:841",
@@ -45820,14 +45863,6 @@
   "kind": "string",
   "where": "src/13_acces.js:954",
   "n": 1
- },
- {
-  "h": "1c56710b73",
-  "k": "Reprendre",
-  "kind": "text",
-  "ctx": "<{} small onClick={}>Reprendre</{}>",
-  "where": "src/13_acces.js:962",
-  "n": 3
  },
  {
   "h": "a7a11132a8",
@@ -53417,7 +53452,7 @@
   "kind": "text",
   "ctx": "<div className=\"ic-cap\"><span>0</span><span><b className=\"ic-kw\">Effort</b> {} · <b className=\"ic-kr\">Récupération</b></span><span>{}</span></div>",
   "where": "src/20_terrain.js:385",
-  "n": 18
+  "n": 19
  },
  {
   "h": "be8b9d4696",
@@ -54808,47 +54843,19 @@
   "h": "4275c6e007",
   "k": "À faire aujourd'hui",
   "kind": "string",
-  "where": "src/25_perso.js:13",
+  "where": "src/25_perso.js:15",
   "n": 3
  },
  {
   "h": "94f61cd28c",
   "k": "Le partenaire d'Antoine",
   "kind": "string",
-  "where": "src/25_perso.js:13",
-  "n": 1
- },
- {
-  "h": "4a0818d850",
-  "k": "Ma régularité",
-  "kind": "string",
-  "where": "src/25_perso.js:14",
+  "where": "src/25_perso.js:15",
   "n": 1
  },
  {
   "h": "d3959c85b9",
   "k": "Messages et conseils",
-  "kind": "string",
-  "where": "src/25_perso.js:14",
-  "n": 1
- },
- {
-  "h": "145408b939",
-  "k": "Article de la semaine",
-  "kind": "string",
-  "where": "src/25_perso.js:15",
-  "n": 2
- },
- {
-  "h": "6e001607bb",
-  "k": "Nutrition et santé",
-  "kind": "string",
-  "where": "src/25_perso.js:16",
-  "n": 1
- },
- {
-  "h": "93bbe64b24",
-  "k": "Mes habitudes",
   "kind": "string",
   "where": "src/25_perso.js:16",
   "n": 1
@@ -54857,14 +54864,42 @@
   "h": "8c50411cf0",
   "k": "Les séances de la semaine",
   "kind": "string",
+  "where": "src/25_perso.js:16",
+  "n": 1
+ },
+ {
+  "h": "4a0818d850",
+  "k": "Ma régularité",
+  "kind": "string",
   "where": "src/25_perso.js:17",
   "n": 1
+ },
+ {
+  "h": "6e001607bb",
+  "k": "Nutrition et santé",
+  "kind": "string",
+  "where": "src/25_perso.js:18",
+  "n": 1
+ },
+ {
+  "h": "93bbe64b24",
+  "k": "Mes habitudes",
+  "kind": "string",
+  "where": "src/25_perso.js:18",
+  "n": 1
+ },
+ {
+  "h": "145408b939",
+  "k": "Article de la semaine",
+  "kind": "string",
+  "where": "src/25_perso.js:19",
+  "n": 2
  },
  {
   "h": "77e664ac86",
   "k": "Réglage non enregistré. Réessaie dans un instant.",
   "kind": "string",
-  "where": "src/25_perso.js:85",
+  "where": "src/25_perso.js:87",
   "n": 1
  },
  {
@@ -54872,7 +54907,7 @@
   "k": "Apparence et affichage",
   "kind": "attr",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54880,7 +54915,7 @@
   "k": "Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.",
   "kind": "attr",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54888,7 +54923,7 @@
   "k": "Thème",
   "kind": "attr",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54896,7 +54931,7 @@
   "k": "Taille du texte",
   "kind": "attr",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54904,7 +54939,7 @@
   "k": "Consignes des séances",
   "kind": "attr",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54912,7 +54947,7 @@
   "k": "Ce que je veux voir sur ma page du jour",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54920,7 +54955,7 @@
   "k": "« L'essentiel » garde ta séance du jour, ta semaine, les messages de ton coach, la nutrition, et ta séance terrain si tu as choisi un sport. « Tout » ajoute ta régularité, ta carte, tes habitudes, les séances en plus et l'article.",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54928,7 +54963,7 @@
   "k": "Choisir bloc par bloc",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54936,7 +54971,7 @@
   "k": "Ma page du jour",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54944,7 +54979,7 @@
   "k": "La séance du jour reste toujours en haut. Affiche, masque ou déplace le reste.",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
@@ -54952,7 +54987,7 @@
   "k": "Thèmes et défis de saison",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 2
  },
  {
@@ -54960,224 +54995,224 @@
   "k": "Noël, Pâques, grandes compétitions : couleurs de l'événement et un défi à relever.",
   "kind": "text",
   "ctx": "<{} title=\"Apparence et affichage\" sub=\"Enregistré sur ton compte : tu retrouves tes réglages sur tous tes appareils.\"> <div className=\"appear\"> <{} label=\"Thème\"><{} id=\"ap-theme\" options={} value={} onChange={} /></{}> <div className=\"field\"><span className=\"field-l\" id=\"ap-acc-l\">Couleur</span> <div className=\"swatches\" role=\"radiogroup\" aria-labelledby=\"ap-acc-l\">{}</div></div> <{} label=\"Tail",
-  "where": "src/25_perso.js:91",
+  "where": "src/25_perso.js:93",
   "n": 1
  },
  {
   "h": "e9227cff6f",
   "k": "Consignes en mots simples : séries, repos, effort à garder en réserve.",
   "kind": "string",
-  "where": "src/25_perso.js:98",
+  "where": "src/25_perso.js:100",
   "n": 1
  },
  {
   "h": "7fe969cabd",
   "k": "Vocabulaire du préparateur : RIR, tempo, % du maximum, échauffement RAMP.",
   "kind": "string",
-  "where": "src/25_perso.js:98",
+  "where": "src/25_perso.js:100",
   "n": 1
  },
  {
   "h": "b2de2082c0",
   "k": "L'essentiel",
   "kind": "string",
-  "where": "src/25_perso.js:101",
+  "where": "src/25_perso.js:103",
   "n": 1
  },
  {
   "h": "66e641d1e5",
   "k": "Monter :",
   "kind": "string",
-  "where": "src/25_perso.js:111",
+  "where": "src/25_perso.js:113",
   "n": 1
  },
  {
   "h": "e9753c4d3a",
   "k": "Monter : {}",
   "kind": "pattern",
-  "where": "src/25_perso.js:111",
+  "where": "src/25_perso.js:113",
   "n": 1
  },
  {
   "h": "b2ada9516f",
   "k": "Descendre :",
   "kind": "string",
-  "where": "src/25_perso.js:111",
+  "where": "src/25_perso.js:113",
   "n": 1
  },
  {
   "h": "c9e7423f15",
   "k": "Descendre : {}",
   "kind": "pattern",
-  "where": "src/25_perso.js:111",
+  "where": "src/25_perso.js:113",
   "n": 1
  },
  {
   "h": "9ac36bcd34",
   "k": "Afficher :",
   "kind": "string",
-  "where": "src/25_perso.js:112",
+  "where": "src/25_perso.js:114",
   "n": 1
  },
  {
   "h": "e979363f12",
   "k": "Afficher : {}",
   "kind": "pattern",
-  "where": "src/25_perso.js:112",
+  "where": "src/25_perso.js:114",
   "n": 1
  },
  {
   "h": "90fa197103",
   "k": "répétitions en réserve",
   "kind": "string",
-  "where": "src/25_perso.js:135",
+  "where": "src/25_perso.js:137",
   "n": 2
  },
  {
   "h": "2ddd084496",
   "k": "garde {} à {} répétitions en réserve",
   "kind": "pattern",
-  "where": "src/25_perso.js:135",
+  "where": "src/25_perso.js:137",
   "n": 1
  },
  {
   "h": "5272603831",
   "k": "garde 1 répétition en réserve",
   "kind": "string",
-  "where": "src/25_perso.js:136",
+  "where": "src/25_perso.js:138",
   "n": 1
  },
  {
   "h": "2a582261b7",
   "k": "va jusqu'au bout de la série",
   "kind": "string",
-  "where": "src/25_perso.js:136",
+  "where": "src/25_perso.js:138",
   "n": 1
  },
  {
   "h": "2655e5b590",
   "k": "garde {} répétitions en réserve",
   "kind": "pattern",
-  "where": "src/25_perso.js:136",
+  "where": "src/25_perso.js:138",
   "n": 1
  },
  {
   "h": "4c07aff1fe",
   "k": "séries",
   "kind": "string",
-  "where": "src/25_perso.js:150",
+  "where": "src/25_perso.js:152",
   "n": 1
  },
  {
   "h": "0439415bd6",
   "k": "{} séries",
   "kind": "pattern",
-  "where": "src/25_perso.js:150",
+  "where": "src/25_perso.js:152",
   "n": 1
  },
  {
   "h": "13790fe29c",
   "k": "1 série",
   "kind": "string",
-  "where": "src/25_perso.js:150",
+  "where": "src/25_perso.js:152",
   "n": 1
  },
  {
   "h": "9e59f37a73",
   "k": "séries de",
   "kind": "string",
-  "where": "src/25_perso.js:151",
+  "where": "src/25_perso.js:153",
   "n": 2
  },
  {
   "h": "40d3e5003b",
   "k": "{} séries de {} par côté",
   "kind": "pattern",
-  "where": "src/25_perso.js:151",
+  "where": "src/25_perso.js:153",
   "n": 1
  },
  {
   "h": "f8eb68d11a",
   "k": "1 série de",
   "kind": "string",
-  "where": "src/25_perso.js:151",
+  "where": "src/25_perso.js:153",
   "n": 2
  },
  {
   "h": "fe1697c446",
   "k": "1 série de {} par côté",
   "kind": "pattern",
-  "where": "src/25_perso.js:151",
+  "where": "src/25_perso.js:153",
   "n": 1
  },
  {
   "h": "2ad284c250",
   "k": "{} séries de {}",
   "kind": "pattern",
-  "where": "src/25_perso.js:152",
+  "where": "src/25_perso.js:154",
   "n": 1
  },
  {
   "h": "25853d6d7a",
   "k": "1 série de {}",
   "kind": "pattern",
-  "where": "src/25_perso.js:152",
+  "where": "src/25_perso.js:154",
   "n": 1
  },
  {
   "h": "7ce3e332aa",
   "k": "4 séries de 5 répétitions.",
   "kind": "string",
-  "where": "src/25_perso.js:160",
+  "where": "src/25_perso.js:162",
   "n": 1
  },
  {
   "h": "bc029cae4c",
   "k": "arrête la série quand il te reste environ 2 répétitions en réserve. RIR 4 = très facile, RIR 0 = échec.",
   "kind": "string",
-  "where": "src/25_perso.js:161",
+  "where": "src/25_perso.js:163",
   "n": 1
  },
  {
   "h": "39f3b21085",
   "k": "temps de repos entre deux séries.",
   "kind": "string",
-  "where": "src/25_perso.js:162",
+  "where": "src/25_perso.js:164",
   "n": 1
  },
  {
   "h": "c8393c186f",
   "k": "descente en 3 s, pas de pause, montée explosive (X), pas de pause en haut.",
   "kind": "string",
-  "where": "src/25_perso.js:163",
+  "where": "src/25_perso.js:165",
   "n": 1
  },
  {
   "h": "98ecb61ca0",
   "k": "charge rapportée à ton maximum estimé à partir de tes séances (formule d'Epley) ou de tes tests.",
   "kind": "string",
-  "where": "src/25_perso.js:164",
+  "where": "src/25_perso.js:166",
   "n": 1
  },
  {
   "h": "6957b7942e",
   "k": "vitesse maximale aérobie : la vitesse de course que tu tiens environ 6 minutes, mesurée par le test demi-Cooper.",
   "kind": "string",
-  "where": "src/25_perso.js:165",
+  "where": "src/25_perso.js:167",
   "n": 1
  },
  {
   "h": "56cf6f23ef",
   "k": "échauffement en 4 temps : s'activer (Raise), mobiliser (Activate & Mobilise), puis préparer l'effort maximal (Potentiate).",
   "kind": "string",
-  "where": "src/25_perso.js:166",
+  "where": "src/25_perso.js:168",
   "n": 1
  },
  {
   "h": "567544188b",
   "k": "note de 0 (repos) à 10 (maximal) donnée 15 à 30 min après la séance.",
   "kind": "string",
-  "where": "src/25_perso.js:167",
+  "where": "src/25_perso.js:169",
   "n": 1
  },
  {
@@ -55185,7 +55220,7 @@
   "k": "Revenir à une seule question",
   "kind": "text",
   "ctx": "<div className=\"stack-s\"><{} value={} onChange={} data={} /><button type=\"button\" className=\"linkbtn\" onClick={}>Revenir à une seule question</button></div>",
-  "where": "src/25_perso.js:179",
+  "where": "src/25_perso.js:181",
   "n": 1
  },
  {
@@ -55193,7 +55228,7 @@
   "k": "Comment tu te sens aujourd'hui ?",
   "kind": "text",
   "ctx": "<div className=\"ready card\"> <div className=\"card-h\"><div><h3>Comment tu te sens aujourd'hui ?</h3><p className=\"muted small\">La séance s'ajuste à ta forme du jour.</p></div></div> <{} id=\"rd-one\" min={} max={} value={} lo=\"Pas en forme\" hi=\"Au top\" onChange={} /> {} <button type=\"button\" className=\"linkbtn\" onClick={}>Détailler (5 questions et détente)</button> </div>",
-  "where": "src/25_perso.js:180",
+  "where": "src/25_perso.js:182",
   "n": 1
  },
  {
@@ -55201,7 +55236,7 @@
   "k": "La séance s'ajuste à ta forme du jour.",
   "kind": "text",
   "ctx": "<div className=\"ready card\"> <div className=\"card-h\"><div><h3>Comment tu te sens aujourd'hui ?</h3><p className=\"muted small\">La séance s'ajuste à ta forme du jour.</p></div></div> <{} id=\"rd-one\" min={} max={} value={} lo=\"Pas en forme\" hi=\"Au top\" onChange={} /> {} <button type=\"button\" className=\"linkbtn\" onClick={}>Détailler (5 questions et détente)</button> </div>",
-  "where": "src/25_perso.js:180",
+  "where": "src/25_perso.js:182",
   "n": 1
  },
  {
@@ -55209,7 +55244,7 @@
   "k": "Pas en forme",
   "kind": "attr",
   "ctx": "<div className=\"ready card\"> <div className=\"card-h\"><div><h3>Comment tu te sens aujourd'hui ?</h3><p className=\"muted small\">La séance s'ajuste à ta forme du jour.</p></div></div> <{} id=\"rd-one\" min={} max={} value={} lo=\"Pas en forme\" hi=\"Au top\" onChange={} /> {} <button type=\"button\" className=\"linkbtn\" onClick={}>Détailler (5 questions et détente)</button> </div>",
-  "where": "src/25_perso.js:180",
+  "where": "src/25_perso.js:182",
   "n": 1
  },
  {
@@ -55217,7 +55252,7 @@
   "k": "Au top",
   "kind": "attr",
   "ctx": "<div className=\"ready card\"> <div className=\"card-h\"><div><h3>Comment tu te sens aujourd'hui ?</h3><p className=\"muted small\">La séance s'ajuste à ta forme du jour.</p></div></div> <{} id=\"rd-one\" min={} max={} value={} lo=\"Pas en forme\" hi=\"Au top\" onChange={} /> {} <button type=\"button\" className=\"linkbtn\" onClick={}>Détailler (5 questions et détente)</button> </div>",
-  "where": "src/25_perso.js:180",
+  "where": "src/25_perso.js:182",
   "n": 1
  },
  {
@@ -55225,28 +55260,28 @@
   "k": "Détailler (5 questions et détente)",
   "kind": "text",
   "ctx": "<div className=\"ready card\"> <div className=\"card-h\"><div><h3>Comment tu te sens aujourd'hui ?</h3><p className=\"muted small\">La séance s'ajuste à ta forme du jour.</p></div></div> <{} id=\"rd-one\" min={} max={} value={} lo=\"Pas en forme\" hi=\"Au top\" onChange={} /> {} <button type=\"button\" className=\"linkbtn\" onClick={}>Détailler (5 questions et détente)</button> </div>",
-  "where": "src/25_perso.js:180",
+  "where": "src/25_perso.js:182",
   "n": 1
  },
  {
   "h": "e2e2e19c9c",
   "k": "Feu vert",
   "kind": "string",
-  "where": "src/25_perso.js:183",
+  "where": "src/25_perso.js:185",
   "n": 1
  },
  {
   "h": "f5ab5e10e2",
   "k": "Prudence",
   "kind": "string",
-  "where": "src/25_perso.js:183",
+  "where": "src/25_perso.js:185",
   "n": 1
  },
  {
   "h": "762954d50f",
   "k": "Séance allégée",
   "kind": "string",
-  "where": "src/25_perso.js:183",
+  "where": "src/25_perso.js:185",
   "n": 1
  },
  {
@@ -56777,11 +56812,25 @@
   "n": 1
  },
  {
+  "h": "d9a12b9c5b",
+  "k": "Replier l'article",
+  "kind": "string",
+  "where": "src/30_article.js:22",
+  "n": 1
+ },
+ {
+  "h": "2b1f4e47ec",
+  "k": "Lire l'article",
+  "kind": "string",
+  "where": "src/30_article.js:22",
+  "n": 1
+ },
+ {
   "h": "6da13addb0",
   "k": "Source",
   "kind": "text",
   "ctx": "<details><summary>Source</summary><ul className=\"refs\">{}</ul></details>",
-  "where": "src/30_article.js:19",
+  "where": "src/30_article.js:23",
   "n": 1
  },
  {
@@ -59353,6 +59402,50 @@
   "k": "Tout se modifie ensuite dans PowerPoint, y compris les noms de tes joueurs. Le logo et les couleurs que tu choisis restent sur cet appareil.",
   "kind": "string",
   "where": "src/39_seance_pptx.js:303",
+  "n": 1
+ },
+ {
+  "h": "f44545f186",
+  "k": "Ma séance en cours",
+  "kind": "attr",
+  "ctx": "<div className={} role=\"region\" aria-label=\"Ma séance en cours\"> <div className=\"sbar-p\"><span style={}></span></div> {} </div>",
+  "where": "src/41_confort.js:54",
+  "n": 1
+ },
+ {
+  "h": "64ea99a913",
+  "k": "C'est reparti !",
+  "kind": "string",
+  "where": "src/41_confort.js:56",
+  "n": 1
+ },
+ {
+  "h": "5dc188e52a",
+  "k": "Passer",
+  "kind": "string",
+  "where": "src/41_confort.js:57",
+  "n": 1
+ },
+ {
+  "h": "e23574c818",
+  "k": "exercices faits",
+  "kind": "text",
+  "ctx": "<div className=\"sbar-r\"><div className=\"sbar-t\"><b>{}</b><span>exercices faits</span></div> <div className=\"sbar-b\"><button type=\"button\" onClick={}>{}</button></div></div>",
+  "where": "src/41_confort.js:58",
+  "n": 1
+ },
+ {
+  "h": "6bf1bd74a9",
+  "k": "Terminer",
+  "kind": "string",
+  "where": "src/41_confort.js:59",
+  "n": 1
+ },
+ {
+  "h": "b90eb26965",
+  "k": "Exercice suivant",
+  "kind": "string",
+  "where": "src/41_confort.js:59",
   "n": 1
  },
  {

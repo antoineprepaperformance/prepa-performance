@@ -114,7 +114,7 @@ async def run():
         ok(rows == 3, "coach : 3 clients listés (2 comptes + 1 fiche) [%d]" % rows)
         await shot(co, "coach_clients")
         # sauvegarde
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         ok(await has(co, "Mon compte"), "réglages : carte Mon compte")
         async with co.expect_download(timeout=10000) as dl:
             await btn(co, "Télécharger une sauvegarde")
@@ -133,6 +133,9 @@ async def run():
         # le client supprimé retombe sur l'inscription
         await c2.bring_to_front(); await c2.reload(); await c2.wait_for_timeout(1500)
         ok(await has(c2, "Commencer mon inscription", 6000), "client supprimé : peut se réinscrire")
+        # ouverture sans réseau : le message prévu, pas un plantage (l'écran d'erreur se servait d'une valeur déclarée plus bas)
+        await c2.add_init_script("window.__FS_GET_ERR = 'unavailable'"); await c2.reload(); await c2.wait_for_timeout(1500)
+        ok(await has(c2, "Pas de connexion internet", 6000) and not await has(c2, "Un problème d'affichage", 500), "client sans réseau : « Pas de connexion internet », pas de plantage")
         await co.bring_to_front()
         await co.set_viewport_size({"width": 390, "height": 844}); await co.wait_for_timeout(300)
         ov = await co.evaluate("Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
@@ -140,7 +143,8 @@ async def run():
         sh = await co.evaluate("document.querySelector('.side').getBoundingClientRect().height")
         ok(sh < 160, "coach téléphone : en-tête compact (%d px)" % sh)
         await shot(co, "coach_tel_clair", full=False)
-        await btn(co, "Offres & réglages", exact=True)
+        await co.locator(".c-tabs button", has_text="Plus").click(); await co.wait_for_timeout(200)
+        await co.locator(".plus-l button", has_text="Offres & réglages").click(); await co.locator("#reg-sec button", has_text="Tout").click()
         await shot(co, "coach_tel_reglages")
         await b.close()
     print("\n%d OK, %d échecs" % (len(oks), len(fails)))

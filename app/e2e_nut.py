@@ -77,7 +77,7 @@ async def run():
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         grid = {k: await co.input_value("#pr-" + k) for k in ["nut0", "nut1", "nut2", "nut3", "auto0"]}
         ok(grid == {"nut0": "5.9", "nut1": "15", "nut2": "27", "nut3": "49", "auto0": "12.9"}, "grille : Nutrition seule 5,90 / 15 / 27 / 49 €, Autonomie inchangée", grid)
         ok(await co.locator("#pl-nut4").count() == 1 and await co.locator("#pl-nut52").count() == 1, "liens Stripe : une ligne Nutrition seule (1 à 12 mois)")

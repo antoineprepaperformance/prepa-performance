@@ -55,7 +55,7 @@ async def run():
             await coach.locator(".modal").get_by_role("button", name="Enregistrer", exact=True).click(); await coach.wait_for_timeout(300)
             await shot(coach, "coach_exos")
             # --- Réglages
-            await btn(coach, "Offres & réglages", exact=True)
+            await btn(coach, "Offres & réglages", exact=True); await coach.locator("#reg-sec button", has_text="Tout").click()
             await coach.fill("#st-p", "06 12 34 56 78"); await coach.fill("#st-e", "antoine.prepa@example.com"); await coach.fill("#st-i", "@antoineprepaperf")
             await shot(coach, "coach_settings")
             await coach.get_by_role("button", name="Enregistrer", exact=True).first.click(); await coach.wait_for_timeout(300)

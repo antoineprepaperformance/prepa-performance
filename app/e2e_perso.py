@@ -95,7 +95,7 @@ async def run():
             await btn(co, "Revenir à l'espace coach"); await co.wait_for_timeout(500)
 
             # ---------- réglages du coach : couper un événement, message personnalisé ----------
-            await btn(co, "Offres & réglages", exact=True); await co.wait_for_timeout(400)
+            await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click(); await co.wait_for_timeout(400)
             card = co.locator(".card", has_text="Thèmes et défis de saison")
             ok(await card.count() == 1 and await card.locator(".saisons-l li").count() >= 6, "coach : liste des événements à venir", await card.locator(".saisons-l li").count())
             await card.locator("li", has_text="Halloween").first.get_by_role("button", name="Message").click(); await co.wait_for_timeout(200)
@@ -131,7 +131,11 @@ async def run():
             # Le test demande donc son titre à l'application plutôt que de figer celui du moment (e2e_contenu.py
             # vérifie, lui, que c'est bien le bon article qui est choisi à une date donnée).
             titre = await c.evaluate("() => (articleOfWeek() || {}).titre || ''")
+            # replié sur son premier paragraphe (28 décembre 2026), entier en un bouton
+            plie = len(await art.inner_text()) if await art.count() else 0
+            if await art.get_by_role("button", name="Lire l'article").count(): await art.get_by_role("button", name="Lire l'article").click(); await c.wait_for_timeout(200)
             atxt = await art.inner_text() if await art.count() else ""
+            ok(0 < plie < len(atxt), "article de la semaine : replié d'abord, entier quand on le demande", [plie, len(atxt)])
             ok(await art.count() == 1 and bool(titre) and titre in atxt and "Source" in atxt, "page du jour : article de la semaine avec sa source", [titre, atxt[:200]])
             ban = c.locator("section.saison")
             bt = await ban.inner_text() if await ban.count() else ""
@@ -141,7 +145,7 @@ async def run():
             await c.goto(URL + "?as=p1&saison=2026-12-10"); await c.wait_for_timeout(1200)
             ok(await c.locator("section.saison").count() == 0 and (await attrs(c))["event"] is None, "Noël coupé par le coach : ni bandeau ni couleurs")
             # le coach le remet
-            await co.bring_to_front(); await btn(co, "Offres & réglages", exact=True); await co.wait_for_timeout(400)
+            await co.bring_to_front(); await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click(); await co.wait_for_timeout(400)
             card = co.locator(".card", has_text="Thèmes et défis de saison")
             await card.get_by_role("switch", name="Activer : Noël").click(); await btn(co, "Enregistrer les thèmes"); await co.wait_for_timeout(400)
             await c.bring_to_front(); await c.reload(); await c.wait_for_timeout(1300)

@@ -26,7 +26,8 @@ def hook(page, tag):
 
 
 def dans(a, b):
-    return (a or "").lower() in (b or "").lower()
+    """espaces insécables des titres ramenées à des espaces simples"""
+    return (a or "").lower() in (b or "").replace("\xa0", " ").lower()
 
 
 def ok(cond, msg, extra=""):

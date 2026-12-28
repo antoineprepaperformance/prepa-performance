@@ -77,7 +77,7 @@ async def run():
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         await co.get_by_role("radio", name="Automatique (relais installé)").click()
         await co.fill("#pl-suivi24", "https://buy.stripe.com/test_suivi1")
         await co.fill("#pl-auto4", "ftp://faux")
@@ -174,7 +174,7 @@ async def run():
         ok(plan["status"] == "archived" and od["withdrawal"].get("refundedAt"), "coach : remboursement noté, accès clôturé")
 
         # ---------- client C : commande sans paiement en ligne, confirmée par le coach ----------
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         await co.get_by_role("radio", name="Je confirme moi-même").click(); await co.fill("#pl-suivi24", "")
         await co.fill("#pay-info", "Je t'envoie un lien de paiement par e-mail sous 24 h.")
         await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(500)

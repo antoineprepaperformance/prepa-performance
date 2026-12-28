@@ -86,7 +86,7 @@ async def run():
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         grid = {k: await co.input_value("#pr-" + k) for k in ["auto0", "auto3", "ia0", "ia3", "suivi21", "suivi22", "surmesure0", "surmesure3"]}
         ok(grid == {"auto0": "12.9", "auto3": "109", "ia0": "19", "ia3": "159", "suivi21": "239", "suivi22": "449", "surmesure0": "199", "surmesure3": "1899"}, "grille du 17 novembre : 4 formules × 1, 3, 6, 12 mois", grid)
         ok(await co.locator("#pl-surmesure52").count() == 1 and await co.locator("#pl-auto8").count() == 0 and await co.locator("#pl-essentiel4").count() == 0, "liens Stripe : 16 liens (plus de lien 2 mois, plus d'Essentiel)")

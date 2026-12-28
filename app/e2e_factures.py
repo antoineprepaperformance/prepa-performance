@@ -87,7 +87,7 @@ async def run():
         ok(await has(co, "Bonjour", 8000), "coach connecté")
         await btn(co, "Finances", exact=True)
         ok(await has(co, "Déclaration URSSAF") and await has(co, "Aucune facture pour l'instant"), "page Finances : déclaration du mois et registre vide")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         await co.get_by_role("radio", name="Automatique (relais installé)").click()
         await co.fill("#pl-suivi24", "https://buy.stripe.com/test_suivi4")
         for k, v in [("siret", "123 456 789 00012"), ("adresse", "12 rue du Stade, 33270 Floirac"), ("email", "contact@antoine-prepa.fr"), ("telephone", "06 12 34 56 78"),

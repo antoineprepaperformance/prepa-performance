@@ -1,6 +1,6 @@
 /* ===== Espace client ===== */
 const CLIENT_TABS = [
-  { id: "today", n: "Aujourd'hui", i: "M4 12h16M12 4v16" },
+  { id: "today", n: "Aujourd'hui", i: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6" },
   { id: "programme", n: "Programme", i: "M4 6h16M4 12h16M4 18h10" },
   { id: "bilan", n: "Bilan", i: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" },
   { id: "nutrition", n: "Nutrition", i: "M12 8c-1.2-2.2-3.4-3-5.4-2.2C3.8 7 3.6 11 5.4 14.6 6.6 17 8.4 19 10 19c.9 0 1.3-.4 2-.4s1.1.4 2 .4c1.6 0 3.4-2 4.6-4.4 1.8-3.6 1.6-7.6-1.2-8.8C15.4 5 13.2 5.8 12 8zM12 8c0-2 .8-3.6 2.6-4.4" },
@@ -87,10 +87,12 @@ function ClientRoot({ db, uid, settings, lib, exo, retourCoach }) {
     setSt({ phase: "app", src: ls });
   }
   if (st.phase === "detect") return html`<${Splash} text="Chargement de ton espace…" />`;
-  if (st.phase === "error") return html`<div>${retour}<div className="splash"><${Logo} size=${56} /><p>${st.msg}</p><div className="btnrow"><${Btn} onClick=${() => location.reload()}>Réessayer</${Btn}><${SignOutLink} /></div></div></div>`;
   /* le retour vers l'espace coach doit exister AVANT d'avoir un dossier d'athlète : sinon Antoine, qui
-     n'a pas encore rempli son inscription, se retrouve coincé dans l'écran d'accueil */
+     n'a pas encore rempli son inscription, se retrouve coincé dans l'écran d'accueil.
+     Déclaré avant l'écran d'erreur, qui s'en sert : plus bas, une ouverture sans réseau plantait au lieu
+     d'afficher « Pas de connexion internet » */
   const retour = retourCoach ? html`<div className="demo-bar"><span>Ton espace athlète</span><span className="btnrow"><button type="button" className="linkbtn" onClick=${retourCoach}>Revenir à mon espace coach</button></span></div>` : null;
+  if (st.phase === "error") return html`<div>${retour}<div className="splash"><${Logo} size=${56} /><p>${st.msg}</p><div className="btnrow"><${Btn} onClick=${() => location.reload()}>Réessayer</${Btn}><${SignOutLink} /></div></div></div>`;
   if (st.phase === "onboard") return html`<div>${retour}<${Onboarding} settings=${settings} onSubmit=${submit} onCode=${applyAccessCode} /></div>`;
   return html`<${ClientApp} src=${st.src} settings=${settings} lib=${lib} exo=${exo} db=${db} uid=${uid} retourCoach=${retourCoach} />`;
 }
@@ -112,6 +114,7 @@ function ClientApp({ src, settings, lib, exo, demo, onExit, onSwitch, db, uid, r
   const [terrain, setTerrain] = useState(null);
   const [msgs, setMsgs] = useState(false);
   useSanteImport(demo ? null : src, data.ready);
+  useEffect(() => { brAll(); }, []); /* efface les saisies de plus de 36 heures (41_confort.js) */
   /* langue de l'application enregistrée dans le profil : Antoine voit dans quelle langue écrire au client */
   useEffect(() => { if (demo || !data.ready || !data.profile || !data.profile.name || !src || !src.setProfile) return; if ((data.profile.lang || "fr") !== LANG) src.setProfile({ ...data.profile, lang: LANG }).catch(() => {}); }, [data.ready, data.profile && data.profile.lang]);
   useSantePull(demo ? null : src, relayOf(settings), !!(data.profile && data.profile.santeSync && data.profile.santeSync.on), data.ready);
@@ -314,14 +317,14 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const train = trainOn(prog.mods);
   const hero = !train ? html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Suivi nutrition</div>
-      <h1>${name ? name + " : " : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
+      <h1>${name ? nbTxt(name + " : ") : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">${offerNut(plan) ? "Formule Nutrition seule : tes repères, tes repas et tes bilans sont ici. Pour ajouter des séances de musculation ou de cardio, passe à la formule Autonomie." : "Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil."}</p>
       ${dated ? html`<p className="muted small">Formule ${offerName(plan.offer)} · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : null}
     </div>` : html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Bloc ${ps.block} — ${block.n}</div>
-      <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? titreGrille
-        : next ? "prochaine séance : " + next.s.t.toLowerCase() : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
+      <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? nbTxt(titreGrille)
+        : next ? nbTxt("prochaine séance : " + next.s.t.toLowerCase()) : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">${ps.wib === 4 ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
       ${precision}
@@ -334,10 +337,12 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
         <${Stat} n=${stats.logs.filter((l) => l.kind !== "presentiel").length} label="Séances au total" />
       </div>
     </div>`;
+  /* séance commencée et pas encore enregistrée (41_confort.js) : le bouton propose de la reprendre */
+  const commencee = !!(next && !data.logs[next.key] && brGet(brKey("seance", src, plan, next.key)));
   const nextB = html`${next ? html`<button type="button" className="next" onClick=${() => openSession(next)}>
       <div><div className="eyebrow">Séance ${next.extra ? "supplémentaire" : next.sid}${next.opt ? " · optionnelle" : ""}${next.s.lieu ? " · " + next.s.lieu : ""}</div>
         <div className="next-t">${next.s.t}</div><div className="muted small">${next.s.focus || ""} · ${plural(next.s.items.length, "exercice")}</div></div>
-      <span className="next-go">Commencer</span></button>` : null}`;
+      <span className="next-go">${commencee ? "Reprendre" : "Commencer"}</span></button>` : null}`;
   /* première semaine d'un client qui débute (35_demarrage.js) : un seul cap, deux séances */
   const demar = demarrageState(data, plan, prog, lib, todayISO());
   /* alertes qui ne sont pas des tâches du jour (accès, avis médical) ; bilan et tests passent dans « À faire aujourd'hui » */
@@ -396,8 +401,8 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const bascule = simpleParDefaut ? html`<div className="center">
     <button type="button" className="linkbtn" onClick=${basculer}>${simple ? "Afficher tout ce que l'application sait faire" : "Revenir à l'affichage simple"}</button>
     ${simple ? html`<p className="muted small">Affichage simplifié : l'essentiel d'abord. Tout le reste est là, en un bouton.</p>` : null}</div>` : null;
-  if (wide) return html`<div className="stack">${fenJours}${hero}<div className="cols2"><div className="stack">${ban}${nextB}${alerts}${vnote}${pick(["todo", "partenaire", "coach", "terrain", "week", "extras"])}${bascule}</div><div className="stack">${pick(["stats", "carte", "nutri", "habits"])}</div></div></div>`;
-  return html`<div className="stack today">${hero}${ban}${nextB}${alerts}${vnote}${pick(order)}${bascule}${fenJours}</div>`;
+  if (wide) return html`<div className="stack">${fenJours}${hero}<div className="cols2"><div className="stack">${nextB}${alerts}${vnote}${ban}${pick(["todo", "partenaire", "coach", "terrain", "week", "extras", "article"])}${bascule}</div><div className="stack">${pick(["stats", "carte", "nutri", "habits"])}</div></div></div>`;
+  return html`<div className="stack today">${hero}${nextB}${alerts}${vnote}${ban}${pick(order)}${bascule}${fenJours}</div>`;
 }
 function CoachMsg({ text, coach, title }) {
   return html`<div className="coachmsg"><${Logo} size=${26} /><div><div className="eyebrow">${title || "Message de " + (coach && coach.name || COACH_NAME_DEFAULT)}</div><p data-notr="1">${text}</p></div></div>`;
@@ -497,7 +502,14 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
   const items = useMemo(() => [...entry.s.items, ...preventionFor(entry, prog, plan, niv, data.profile && data.profile.sport)].map((it) => matItem(it, prog)), [entry.key, niv]);
   const [drillView, setDrillView] = useState(null);
   const spN = (sportOf(data.profile) || {}).n || "";
-  const [ready, setReady] = useState(existing && existing.readiness ? existing.readiness.values : null);
+  /* saisie gardée sur l'appareil jusqu'à l'enregistrement (41_confort.js). Reprise seulement si la séance est
+     toujours la même : mêmes exercices, dans le même ordre. */
+  const bk = brKey("seance", src, plan, entry.key);
+  const br0 = useMemo(() => { if (existing) return null; const b = brGet(bk); return b && Array.isArray(b.vals) && b.vals.length === items.length && b.vals.every((x, i) => x && x.e === items[i].e) ? b : null; }, [entry.key]);
+  const touche = useRef(!!br0), fini = useRef(false), repris = useRef(!!br0);
+  const parLui = (f) => (x) => { touche.current = true; f(x); };
+  const [ready, setReady] = useState(existing && existing.readiness ? existing.readiness.values : br0 ? br0.ready || null : null);
+  const [rest, setRest] = useState(br0 && br0.rest && br0.rest.end > Date.now() ? br0.rest : null);
   const rd = detailed ? readinessOf(ready, data) : null;
   const taper = detailed ? taperFor(plan, entry.w) : null;
   /* autorégulation (34_autoreg.js) : décision déterministe prise une fois à l'ouverture de la séance, à partir
@@ -512,41 +524,61 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
       const prev = prevSets(data, it.e, entry.key);
       const n = Math.max(1, d.sets || 1);
       const target = parseInt(String(d.reps), 10) || "";
+      if (br0 && Array.isArray(br0.vals[i].sets) && br0.vals[i].sets.length) return { e: it.e, sets: clone(br0.vals[i].sets), prev };
       return { e: it.e, sets: Array.from({ length: Math.max(n, ex && ex.sets ? ex.sets.length : 0) }, (_, k) => ex && ex.sets && ex.sets[k] ? { ...ex.sets[k] } : { kg: prev && prev.sets[Math.min(k, prev.sets.length - 1)] ? prev.sets[Math.min(k, prev.sets.length - 1)].kg : "", reps: target }), prev };
     }
-    return { e: it.e, done: ex ? !!ex.done : false };
+    return { e: it.e, done: ex ? !!ex.done : !!(br0 && br0.vals[i].done) };
   }));
   /* la forme du jour, l'affûtage ou l'autorégulation changent le nombre de séries : on ajuste les lignes sans perdre la saisie */
   useEffect(() => {
     if (existing) return;
+    /* saisie reprise : ses lignes sont déjà les bonnes, on ne les recompte pas à l'ouverture */
+    if (repris.current) { repris.current = false; return; }
     setVals((vs) => vs.map((v, i) => {
       if (!v.sets) return v;
       const n = Math.max(1, doses[i].sets || 1);
       if (v.sets.length === n) return v;
       const filled = v.sets.filter((s) => s.kg !== "" && s.kg !== null && s.kg !== undefined && !(v.prev && v.prev.sets.some((p) => p.kg === s.kg))).length;
-      if (v.sets.length > n) return { ...v, sets: v.sets.slice(0, Math.max(n, filled)) };
-      const last = v.sets[v.sets.length - 1] || { kg: "", reps: "" };
+      const cochees = v.sets.reduce((m, s, k) => (s.ok ? k + 1 : m), 0); /* une série cochée est faite : jamais retirée */
+      if (v.sets.length > n) return { ...v, sets: v.sets.slice(0, Math.max(n, filled, cochees)) };
+      const last = { ...(v.sets[v.sets.length - 1] || { kg: "", reps: "" }), ok: undefined };
       return { ...v, sets: [...v.sets, ...Array.from({ length: n - v.sets.length }, () => ({ ...last }))] };
     }));
   }, [doses]);
-  const [rpe, setRpe] = useState(existing ? existing.rpe : null);
-  const [duree, setDuree] = useState(existing ? existing.duree : 60);
-  const [douleur, setDouleur] = useState(existing ? existing.douleur || 0 : 0);
-  const [zone, setZone] = useState(existing ? existing.zone || "" : "");
-  const [comment, setComment] = useState(existing ? existing.comment || "" : "");
-  const [date, setDate] = useState(existing ? existing.date : (isCurrent ? todayISO() : addDays(plan.start, (entry.w - 1) * 7)));
+  const b1 = br0 || {};
+  const [rpe, setRpe] = useState(existing ? existing.rpe : b1.rpe ?? null);
+  const [duree, setDuree] = useState(existing ? existing.duree : b1.duree ?? 60);
+  const [douleur, setDouleur] = useState(existing ? existing.douleur || 0 : b1.douleur || 0);
+  const [zone, setZone] = useState(existing ? existing.zone || "" : b1.zone || "");
+  const [comment, setComment] = useState(existing ? existing.comment || "" : b1.comment || "");
+  const [date, setDate] = useState(existing ? existing.date : b1.date ? b1.date : (isCurrent ? todayISO() : addDays(plan.start, (entry.w - 1) * 7)));
   const [busy, setBusy] = useState(false);
   const [confirmDel, setConfirmDel] = useState(false);
   const [sheet, setSheet] = useState(null);
   const [film, setFilm] = useState(null);
-  const upd = (i, f) => setVals((v) => v.map((x, k) => (k === i ? f(clone(x)) : x)));
+  const upd = (i, f) => { touche.current = true; setVals((v) => v.map((x, k) => (k === i ? f(clone(x)) : x))); };
+  /* rien n'est gardé tant que le client n'a rien touché : ouvrir une séance pour la lire ne crée pas de reprise */
+  useEffect(() => { if (existing || fini.current || !touche.current) return; brSet(bk, { vals: vals.map((v) => ({ e: v.e, sets: v.sets, done: v.done })), ready, rpe, duree, douleur, zone, comment, date, rest }); }, [vals, ready, rpe, duree, douleur, zone, comment, date, rest]);
+  const faitEx = (v) => !!v && (v.sets ? v.sets.length > 0 && v.sets.every((s) => s.ok) : !!v.done);
+  const nFaits = vals.filter(faitEx).length;
+  const lancer = (d) => { const s = restSecs(d && d.rest); bipPret(); if (s) setRest({ end: Date.now() + s * 1000, total: s }); };
+  /* série cochée : la récupération prescrite démarre seule, sauf après la toute dernière de la séance */
+  const cocher = (i, k) => {
+    const on = !vals[i].sets[k].ok;
+    upd(i, (x) => { x.sets[k].ok = on ? true : undefined; return x; });
+    if (!on) return;
+    const reste = vals.some((v, j) => (v.sets ? v.sets.some((s, q) => !s.ok && !(j === i && q === k)) : !v.done));
+    if (reste) lancer(doses[i]); else setRest(null);
+  };
+  const versSuivant = () => { const k = vals.findIndex((v) => !faitEx(v)); try { const el = k < 0 ? document.querySelector(".player .finish") : document.querySelectorAll(".player .exlist > li")[k]; if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
+  const quitter = () => { if (!existing && touche.current && !fini.current) toast("Ta saisie est gardée sur cet appareil : reprends ta séance quand tu veux.", "ok"); onClose(); };
   const save = async () => {
     if (rpe === null || rpe === undefined) { toast("Indique ton effort ressenti (0 à 10) avant d'enregistrer.", "warn"); return; }
     setBusy(true);
     const log = { key: entry.key, w: entry.w, sid: entry.sid, date, title: entry.s.t, items: vals.map((v, i) => ({ e: v.e, done: v.sets ? true : !!v.done, sets: v.sets ? v.sets.map((s) => ({ kg: num(s.kg), reps: num(s.reps) })) : undefined, prev: items[i] && items[i].prev ? true : undefined })),
       rpe, duree: num(duree) || 0, load: (rpe || 0) * (num(duree) || 0), douleur, zone: douleur > 0 ? zone : "", comment, savedAt: nowISO(), niveau: niv,
       readiness: rd ? { values: ready, score: rd.score, lvl: rd.lvl } : undefined, opt: entry.opt ? true : undefined };
-    try { await src.saveLog(entry.key, log); toast("Séance enregistrée.", "ok"); onClose(); }
+    try { await src.saveLog(entry.key, log); fini.current = true; brDel(bk); toast("Séance enregistrée.", "ok"); onClose(); }
     catch (e) { toast("Enregistrement impossible. Réessaie dans un instant.", "bad"); }
     finally { setBusy(false); }
   };
@@ -554,16 +586,17 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
   const wu = simple && detailed && entry.s.wu && !(CONTENT.RAMP || {})[entry.s.wu] ? entry.s.wu : warmupFor(entry, prog, plan, niv);
   const nPrev = items.filter((x) => x.prev).length;
   const nSpec = items.filter((x) => x.spec).length;
-  return html`<div className="player">
-    <header className="p-top"><button type="button" className="back" onClick=${onClose} aria-label="Retour">‹</button>
+  return html`<div className=${"player" + (existing ? "" : " avec-barre")}>
+    <header className="p-top"><button type="button" className="back" onClick=${quitter} aria-label="Retour">‹</button>
       <div><div className="eyebrow">Semaine ${entry.w} · séance ${entry.extra ? "supplémentaire" : entry.sid}${entry.opt ? " (optionnelle)" : ""}${entry.s.lieu ? " · " + entry.s.lieu : ""} · profil ${nivName(niv)}</div><h2>${entry.s.t}</h2>
         ${!simple ? html`<button type="button" className="linkbtn sm" onClick=${() => setGloss(true)}>Comprendre les consignes</button>` : null}</div></header>
+    ${br0 ? html`<p className="note">Séance reprise là où tu l'avais laissée.</p>` : null}
     ${entry.s.focus ? html`<p className="muted">${entry.s.focus}</p>` : null}
     ${entry.s.modCut ? html`<p className="note">${entry.s.modCut === "cardio" ? "Version musculation : la partie cardio est retirée, comme tu l'as choisi dans ton suivi." : "Version cardio : la partie musculation est retirée, comme tu l'as choisi dans ton suivi."}</p>` : null}
     ${plan.medicalHold ? html`<div className="alert warn"><div><b>Mode Reprise</b><p>En attendant l'avis de ton médecin, les charges et les intensités sont réduites.</p></div></div>` : null}
     ${taper ? html`<div className="alert gold"><div><b>Affûtage</b><p>${taper.n}</p></div></div>` : null}
     <${AutoregNote} a=${auto} rep=${entry.rep} />
-    ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${setReady} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${setReady} data=${data} />`) : null}
+    ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${parLui(setReady)} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${parLui(setReady)} data=${data} />`) : null}
     ${wu ? html`<div className="wu"><b>${detailed && !simple ? "Échauffement RAMP" : "Échauffement"}</b><p>${wu}</p></div>` : null}
     <ol className="exlist">${items.map((it, i) => {
       const ex = exOf(it.e, plan.equipment, prog, exo);
@@ -587,27 +620,29 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
           <div className="btnrow"><button type="button" className="linkbtn" onClick=${() => setSheet(ex)}>Voir le mouvement</button>${ex.video ? html`<a href=${ex.video} target="_blank" rel="noopener">Voir la vidéo d'Antoine</a>` : null}
             <button type="button" className="linkbtn" onClick=${() => setFilm(ex)}>Me filmer et vérifier</button></div>
         </details>
-        ${v && v.sets ? html`<div className="sets">
-          <div className="sets-h"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div>
-          ${v.sets.map((s, k) => html`<div className="set" key=${k}><span className="set-n">${k + 1}</span>
+        ${v && v.sets ? html`<div className=${"sets" + (existing ? "" : " ck")}>
+          <div className="sets-h"><span>Série</span><span>Charge (kg)</span><span>Rép.</span>${existing ? null : html`<span>Fait</span>`}</div>
+          ${v.sets.map((s, k) => html`<div className=${"set" + (s.ok ? " ok" : "")} key=${k}><span className="set-n">${k + 1}</span>
             <input id=${"kg-" + i + "-" + k} inputMode="decimal" aria-label=${"Charge série " + (k + 1)} value=${s.kg ?? ""} placeholder=${d.kg ? fmtN(d.kg[0], 1) : ""} onChange=${(e) => upd(i, (x) => { x.sets[k].kg = e.target.value; return x; })} />
-            <input id=${"rp-" + i + "-" + k} inputMode="numeric" aria-label=${"Répétitions série " + (k + 1)} value=${s.reps ?? ""} onChange=${(e) => upd(i, (x) => { x.sets[k].reps = e.target.value; return x; })} /></div>`)}
+            <input id=${"rp-" + i + "-" + k} inputMode="numeric" aria-label=${"Répétitions série " + (k + 1)} value=${s.reps ?? ""} onChange=${(e) => upd(i, (x) => { x.sets[k].reps = e.target.value; return x; })} />
+            ${existing ? null : html`<button type="button" className="set-ok" aria-pressed=${!!s.ok} aria-label=${"Série " + (k + 1) + " faite"} onClick=${() => cocher(i, k)}>✓</button>`}</div>`)}
           <div className="sets-f">${v.prev ? html`<span className="muted small">Dernière fois (${fmtD(v.prev.date)}) : ${v.prev.sets.map((s) => (s.kg ?? "—") + " kg × " + (s.reps ?? "—")).join(" · ")}</span>` : html`<span className="muted small">Note la charge utilisée à chaque série.</span>`}
-            <button type="button" className="linkbtn" onClick=${() => upd(i, (x) => { x.sets.push({ ...(x.sets[x.sets.length - 1] || { kg: "", reps: "" }) }); return x; })}>+ série</button></div>
-        </div>` : v ? html`<button type="button" className=${"donebtn" + (v.done ? " on" : "")} aria-pressed=${!!v.done} onClick=${() => upd(i, (x) => { x.done = !x.done; return x; })}>${v.done ? "✓ Fait" : "Marquer comme fait"}</button>` : null}
+            <button type="button" className="linkbtn" onClick=${() => upd(i, (x) => { x.sets.push({ ...(x.sets[x.sets.length - 1] || { kg: "", reps: "" }), ok: undefined }); return x; })}>+ série</button></div>
+        </div>` : v ? html`<button type="button" className=${"donebtn" + (v.done ? " on" : "")} aria-pressed=${!!v.done} onClick=${() => upd(i, (x) => { x.done = !x.done; return x; })}>${v.done ? "✓ Fait" : "Marquer comme fait"}</button>
+          ${!existing && !v.done && d.sets > 1 && restSecs(d.rest) ? html`<button type="button" className="linkbtn" onClick=${() => lancer(d)}>Lancer la récupération</button>` : null}` : null}
       </li>`;
     })}</ol>
     <section className="card finish">
       <h3>Fin de séance</h3>
-      <${Field} label="Effort ressenti (0 à 10)" hint=${rpe !== null && rpe !== undefined ? RPE_LABELS[rpe] : "0 = repos, 10 = maximal"}><${Scale} id="rpe" min=${0} max=${10} value=${rpe} onChange=${setRpe} /></${Field}>
+      <${Field} label="Effort ressenti (0 à 10)" hint=${rpe !== null && rpe !== undefined ? RPE_LABELS[rpe] : "0 = repos, 10 = maximal"}><${Scale} id="rpe" min=${0} max=${10} value=${rpe} onChange=${parLui(setRpe)} /></${Field}>
       <div className="row2">
-        <${Field} label="Durée (minutes)" id="duree"><input id="duree" inputMode="numeric" value=${duree} onChange=${(e) => setDuree(e.target.value)} /></${Field}>
-        <${Field} label="Date" id="date"><input id="date" type="date" value=${date} onChange=${(e) => setDate(e.target.value)} /></${Field}>
+        <${Field} label="Durée (minutes)" id="duree"><input id="duree" inputMode="numeric" value=${duree} onChange=${(e) => parLui(setDuree)(e.target.value)} /></${Field}>
+        <${Field} label="Date" id="date"><input id="date" type="date" value=${date} onChange=${(e) => parLui(setDate)(e.target.value)} /></${Field}>
       </div>
       ${detailed && !simple ? html`<p className="muted small">Charge de la séance (effort × durée, Foster 2001) : ${rpe !== null && rpe !== undefined ? fmtN(rpe * (num(duree) || 0), 0) + " UA" : "—"}.</p>` : null}
-      <${Field} label="Douleur pendant ou après (0 à 10)" hint="Au-dessus de 3 : allège et préviens ton coach."><${Scale} id="douleur" min=${0} max=${10} value=${douleur} onChange=${setDouleur} /></${Field}>
-      ${douleur > 0 ? html`<${Field} label="Où ?" id="zone"><input id="zone" value=${zone} onChange=${(e) => setZone(e.target.value)} placeholder="Ex. genou gauche" /></${Field}>` : null}
-      <${Field} label="Commentaire (facultatif)" id="comment"><textarea id="comment" rows="3" value=${comment} onChange=${(e) => setComment(e.target.value)}></textarea></${Field}>
+      <${Field} label="Douleur pendant ou après (0 à 10)" hint="Au-dessus de 3 : allège et préviens ton coach."><${Scale} id="douleur" min=${0} max=${10} value=${douleur} onChange=${parLui(setDouleur)} /></${Field}>
+      ${douleur > 0 ? html`<${Field} label="Où ?" id="zone"><input id="zone" value=${zone} onChange=${(e) => parLui(setZone)(e.target.value)} placeholder="Ex. genou gauche" /></${Field}>` : null}
+      <${Field} label="Commentaire (facultatif)" id="comment"><textarea id="comment" rows="3" value=${comment} onChange=${(e) => parLui(setComment)(e.target.value)}></textarea></${Field}>
       <div className="actions"><${Btn} block onClick=${save} disabled=${busy}>${existing ? "Mettre à jour la séance" : "Enregistrer la séance"}</${Btn}></div>
       ${existing ? html`<div className="actions">${confirmDel ? html`<span className="small">Supprimer cette séance ?</span><${Btn} kind="danger" small onClick=${del} disabled=${busy}>Oui, supprimer</${Btn}><${Btn} kind="quiet" small onClick=${() => setConfirmDel(false)}>Annuler</${Btn}>`
         : html`<button type="button" className="linkbtn" onClick=${() => setConfirmDel(true)}>Supprimer cette séance</button>`}</div>` : null}
@@ -616,6 +651,7 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
     <${Modal} open=${!!sheet} wide title=${sheet ? sheet.n : ""} onClose=${() => setSheet(null)}>${sheet ? html`<${ExerciseSheet} e=${sheet.id} ex=${sheet} onFilm=${() => { setFilm(sheet); setSheet(null); }} />` : null}</${Modal}>
     <${Modal} open=${!!drillView} wide title=${drillView ? drillView.n : ""} onClose=${() => setDrillView(null)}>${drillView ? html`<${DrillSheet} d=${drillView} niveau=${niv} data=${data} profile=${data.profile} />` : null}</${Modal}>
     <${Modal} open=${!!film} wide title=${film ? "Correction vidéo · " + film.n : ""} onClose=${() => setFilm(null)}>${film ? html`<${VideoCheck} e=${film.id} ex=${film} data=${data} src=${src} plan=${plan} settings=${settings} ai=${ai} onClose=${() => setFilm(null)} />` : null}</${Modal}>
+    ${existing ? null : html`<${SeanceBar} fait=${nFaits} total=${vals.length} rest=${rest} setRest=${setRest} suivant=${versSuivant} />`}
   </div>`;
 }
 
@@ -647,7 +683,7 @@ function Bilans({ data, plan, prog, stats, src, lib, settings, ai, openChat }) {
       ${plan.offer === "auto" ? html`<p className="muted small">Formule Autonomie : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.</p>` : null}
       ${offerAuto(plan.offer) && !noAI(plan) ? html`<p className="muted small">Formule Autonomie + coach IA : ton bilan est analysé par le coach IA (une intelligence artificielle), qui ajuste ton programme dans des limites de sécurité. ${COACH_NAME_DEFAULT} ne répond pas personnellement aux bilans ; il est prévenu en cas de douleur ou d'alerte.</p>` : null}</div>
     <div className="weeks">${Array.from({ length: maxW }, (_, i) => i + 1).map((k) => html`<button key=${k} type="button" className=${"wk" + (k === w ? " on" : "") + (data.checkins["w" + k] ? " full" : "")} onClick=${() => setW(k)}><span>${WK}${k}</span><small>${data.checkins["w" + k] ? "✓" : "à faire"}</small></button>`)}</div>
-    <${CheckinForm} key=${"ck" + w} w=${w} prog=${prog} existing=${data.checkins["w" + w]} reply=${data.replies["w" + w]} src=${src} onSaved=${(wk) => { setSent(wk); if (ai) review(wk); }} />
+    <${CheckinForm} key=${"ck" + w} w=${w} prog=${prog} existing=${data.checkins["w" + w]} reply=${data.replies["w" + w]} src=${src} plan=${plan} onSaved=${(wk) => { setSent(wk); if (ai) review(wk); }} />
     ${sent === w ? html`<${Card} title="Ta carte athlète cette semaine" sub="Mise à jour avec ton bilan"><${CardEvo} data=${data} plan=${plan} prog=${prog} lib=${lib} /></${Card}>` : null}
     ${rev && rev.w === w ? html`<div className="coachmsg ai"><span className="ai-dot">✦</span><div className="stack-s"><div className="eyebrow">Analyse de ta semaine par le coach IA</div>
         ${rev.text ? String(rev.text).split(/\n{2,}/).map((p, k) => html`<p key=${k}>${p}</p>`) : html`<p className="muted">Le coach IA relit ta semaine (séances, charges, bilan, repas)…</p>`}
@@ -663,19 +699,21 @@ function Bilans({ data, plan, prog, stats, src, lib, settings, ai, openChat }) {
       ${data.replies["w" + c.w] ? html`<div className="reply"><b>Réponse :</b> <span data-notr="1">${data.replies["w" + c.w].text}</span></div>` : null}</div>`)}</${Card}>` : null}
   </div>`;
 }
-function CheckinForm({ w, prog, existing, reply, src, onSaved }) {
+function CheckinForm({ w, prog, existing, reply, src, plan, onSaved }) {
   const toast = useToast();
   const fields = CHECKIN.filter((f) => !(f.k === "pas" && !(prog.habits || []).length) && !(f.k === "nutrition" && !(prog.habits || []).length));
-  const [v, setV] = useState(() => ({ ...(existing || {}) }));
+  const bk = brKey("bilan", src, plan, "w" + w);
+  const [v, setV] = useState(() => ({ ...(existing || (brGet(bk) || {}).v || {}) }));
   const [busy, setBusy] = useState(false);
-  const set = (k, x) => setV((o) => ({ ...o, [k]: x }));
+  /* changer d'onglet au milieu du bilan ne l'efface plus (41_confort.js) */
+  const set = (k, x) => { const n = { ...v, [k]: x }; setV(n); if (!existing) brSet(bk, { v: n }); };
   const save = async () => {
     setBusy(true);
     const out = { ...v, w, at: (existing && existing.at) || nowISO(), editedAt: existing ? nowISO() : undefined };
     ["poids", "taille", "pas"].forEach((k) => { if (out[k] !== undefined) out[k] = num(out[k]); });
     Object.keys(out).forEach((k) => out[k] === undefined && delete out[k]);
     let ok = false;
-    try { await src.saveCheckin(w, out); ok = true; toast("Bilan envoyé.", "ok"); } catch (e) { toast("Envoi impossible. Réessaie dans un instant.", "bad"); } finally { setBusy(false); }
+    try { await src.saveCheckin(w, out); ok = true; brDel(bk); toast("Bilan envoyé.", "ok"); } catch (e) { toast("Envoi impossible. Réessaie dans un instant.", "bad"); } finally { setBusy(false); }
     if (ok && onSaved && !existing) onSaved(w);
   };
   return html`<${Card} title=${"Semaine " + w} sub=${existing ? "Envoyé le " + fmtD(existing.at) + " · tu peux le modifier" : "Réponds à ce qui te concerne"}>
@@ -768,7 +806,7 @@ function Progress({ data, plan, prog, stats, openTests, src, coach, openSante })
   const tp = testPoints(plan);
   const nextPoint = tp.find((p) => !data.tests["t" + p]);
   return html`<div className="stack">
-    <div className="hero"><div className="eyebrow">Mes progrès</div><h1>${stats.logs.filter((l) => l.kind !== "presentiel").length} séances · ${stats.adherence === null ? "régularité calculée dès la semaine 2" : Math.round(stats.adherence * 100) + " % de régularité"}</h1></div>
+    <div className="hero"><div className="eyebrow">Mes progrès</div><h1>${stats.logs.filter((l) => l.kind !== "presentiel").length} séances · ${stats.adherence === null ? "régularité calculée dès la semaine 2" : nbTxt(Math.round(stats.adherence * 100) + " % de régularité")}</h1></div>
     ${openSante ? html`<${SanteMini} data=${data} open=${openSante} />` : null}
     ${objectifs(data.profile, plan, plan && plan.programId).recomp ? html`<${RecompMesures} data=${data} stats=${stats} />` : null}
     <${Card} title="Mes tests" sub="Départ puis toutes les 4 semaines" action=${html`<${Btn} small kind="ghost" onClick=${() => openTests(nextPoint ?? 0)}>Saisir</${Btn}>`}>
@@ -792,14 +830,16 @@ function ClientProfile({ data, plan, prog, src, settings, coach, lib, openMsgs }
   const [code, setCode] = useState("");
   const [confirm, setConfirm] = useState(false);
   const apply = () => { try { src.applyCode(readCode(code)); setCode(""); toast("Programme mis à jour.", "ok"); } catch (e) { toast(e.message, "bad"); } };
+  const allerA = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} };
   return html`<div className="stack">
     <div className="prof-h"><button type="button" className="avbtn big" aria-label="Changer ma photo ou mon avatar" onClick=${() => setEdit(true)}><${Avatar} profile=${p} photo=${data.media && data.media.photo && data.media.photo.data} size=${72} ring=${true} /><span className="av-edit">✎</span></button>
       <div><div className="eyebrow">Mon profil</div><h1>${p.name || "Mon espace"}</h1>
       <p className="muted">${prog ? prog.n : ""} · formule ${offerName(plan && plan.offer)} · ${plan && plan.untilMs ? "accès jusqu'au " + fmtD(liteEnd(plan)) : durName(plan && plan.weeks)}</p>
-      <button type="button" className="linkbtn" onClick=${() => setEdit(true)}>Changer ma photo ou mon avatar</button></div></div>
+      <button type="button" className="linkbtn" onClick=${() => setEdit(true)}>Changer ma photo ou mon avatar</button>
+      <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => allerA("rg-liste")}>Mes réglages</${Btn}></div></div></div>
     <div className="cols2 prof"><${Card} title="Ma carte athlète" sub="Elle évolue avec tes séances, tes bilans et tes tests"><${CardPanel} data=${data} plan=${plan} prog=${prog} lib=${lib} /></${Card}>
       <${Badges} data=${data} plan=${plan} prog=${prog} lib=${lib} /></div>
-    <${Card} title="Mes réglages" sub="Tout ce que tu peux changer, au même endroit. Touche une ligne pour y aller.">
+    <div id="rg-liste"><${Card} title="Mes réglages" sub="Tout ce que tu peux changer, au même endroit. Touche une ligne pour y aller.">
       <ul className="rlist rg-l">${[
         ["rg-programme", "Mon programme", "Mes jours d'entraînement, ce que je travaille, mon matériel"],
         ["rg-objectifs", "Mes objectifs", "Ce que je cherche à obtenir"],
@@ -808,9 +848,9 @@ function ClientProfile({ data, plan, prog, src, settings, coach, lib, openMsgs }
         ["rg-langue", "La langue", "Français, anglais, espagnol"],
         ["rg-affichage", "L'affichage", "L'essentiel ou tout, le thème, la taille du texte"],
         ["rg-commandes", "Mes commandes", "Ma formule, mes factures, la résiliation"],
-      ].map(([id, n, d]) => html`<li key=${id}><button type="button" className="linkbtn" onClick=${() => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} }}>
+      ].map(([id, n, d]) => html`<li key=${id}><button type="button" className="linkbtn" onClick=${() => allerA(id)}>
         <b>${n}</b><span className="muted small">${d}</span></button><span aria-hidden="true">›</span></li>`)}</ul>
-    </${Card}>
+    </${Card}></div>
     <${Modal} open=${edit} title="Ma photo et mon avatar" onClose=${() => setEdit(false)}>${edit ? html`<${AvatarPicker} data=${data} src=${src} onDone=${() => setEdit(false)} />` : null}</${Modal}>
     <${Modal} open=${suivi} title="Mon programme" onClose=${() => setSuivi(false)}>${suivi ? html`<${PersoEditor} data=${data} src=${src} plan=${plan} lib=${lib} onDone=${() => setSuivi(false)} />` : null}</${Modal}>
     <div id="rg-programme"><${Card} title="Mon programme" sub=${offerNut(plan) ? "Formule Nutrition seule : pour ajouter des séances, passe à la formule Autonomie." : "Ce que tu travailles, ton matériel et tes jours d'entraînement : tout se change ici."}

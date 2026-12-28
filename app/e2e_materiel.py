@@ -199,7 +199,7 @@ async def run():
             ok(await c2.locator(".srow").count() == 3, "retour à 3 séances naturelles", await c2.locator(".srow").count())
 
             await co.bring_to_front(); await co.reload(); await co.wait_for_timeout(1200)
-            await co.locator(".side-nav button", has_text="Messages").click(); await co.wait_for_timeout(600)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Messages").click(); await co.wait_for_timeout(600)
             rows = await co.evaluate("[...document.querySelectorAll('.inbox-row')].map((e) => e.innerText.replace(/\\s+/g, ' '))")
             ok(len(rows) == 2 and "Tom Garage" in rows[0] and "Santé" in rows[0] and "Tarifs et offres" in rows[1], "boîte d'Antoine : santé en tête, sujets affichés", rows)
             await co.get_by_role("radio", name="Tarifs et offres (1)").click(); await co.wait_for_timeout(300)

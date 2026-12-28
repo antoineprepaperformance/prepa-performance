@@ -56,7 +56,7 @@ async def run():
 
             co = await A.new_page(); hook(co, "coach")
             await co.goto(URL + "?as=owner"); await co.wait_for_timeout(800)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(500)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(500)
             await co.locator(".ctable tbody tr", has_text="Claire Cycle").first.click(); await co.wait_for_timeout(900)
             await co.get_by_role("radio", name="Santé", exact=True).click(); await co.wait_for_timeout(400)
             ok(not await co.get_by_text("Son cycle").count(), "suivi pas encore activé : rien côté coach")

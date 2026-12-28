@@ -174,7 +174,7 @@ async def run():
             ok(r["e"]["medecin"] is True, "regles absentes : avis medical conseille", r["e"]["medecin"])
             co = await A.new_page(); hook(co, "coach")
             await co.goto(URL + "?as=owner"); await co.wait_for_timeout(900)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(600)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(600)
             await co.locator(".ctable tbody tr", has_text="Lina Light").first.click(); await co.wait_for_timeout(1100)
             await co.get_by_role("radio", name="Nutrition", exact=True).click(); await co.wait_for_timeout(700)
             # on resserre sur la carte elle-meme : c'est la garantie de confidentialite qu'on veut verifier

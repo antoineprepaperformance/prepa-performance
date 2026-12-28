@@ -3,6 +3,11 @@ const COACH_NAV = [
   { id: "dash", n: "Tableau de bord" }, { id: "clients", n: "Clients" }, { id: "messages", n: "Messages" }, { id: "programmes", n: "Programmes" },
   { id: "equipe", n: "Clubs" }, { id: "exos", n: "Exercices" }, { id: "codes", n: "Codes & essais" }, { id: "finances", n: "Finances" }, { id: "reglages", n: "Offres & réglages" },
 ];
+/* au téléphone : quatre écrans sous le pouce, les autres dans « Plus » (la rangée qui défilait cachait cinq onglets sur neuf) */
+const COACH_TABS = [
+  { id: "dash", n: "Accueil", i: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6" }, { id: "clients", n: "Clients", i: "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.6 3.2-5 6.5-5s5.7 1.4 6.5 5M16 4.5a3.5 3.5 0 010 6.3M18 15.2c2 .6 3.1 2.2 3.5 4.8" },
+  { id: "messages", n: "Messages", i: "M4 5h16v11H9l-5 4z" }, { id: "equipe", n: "Clubs", i: "M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6z" },
+];
 
 function rowInfo(row, lib, today, settings) {
   const p = row.profile || {}, plan = row.plan, sum = p.sum || {};
@@ -122,8 +127,15 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   useLaunchSync(db, codes.items, settings);
   useLiteSync(db, rows);
   const fin = useAutoInvoices(db, rows, settings);
-  const go = (v) => { setView(v); setSel(null); setProgSel(null); setEditDoc(null); try { window.scrollTo(0, 0); } catch (e) {} };
-  const openClient = (cid, tab) => { setSel({ cid, tab: tab || "vue" }); setView("client"); try { window.scrollTo(0, 0); } catch (e) {} };
+  /* réglages modifiés mais pas enregistrés : on le demande avant de quitter la page, au lieu de les perdre en silence */
+  const garde = useRef(null);
+  const [quitte, setQuitte] = useState(null);
+  const [regSec, setRegSec] = useState("paiement");
+  const [plus, setPlus] = useState(false);
+  const partir = (f) => { setPlus(false); if (view === "reglages" && garde.current) setQuitte({ f }); else f(); };
+  const go = (v, s) => partir(() => { if (v === "reglages" && s) setRegSec(s); setView(v); setSel(null); setProgSel(null); setEditDoc(null); try { window.scrollTo(0, 0); } catch (e) {} });
+  const openClient = (cid, tab) => partir(() => { setSel({ cid, tab: tab || "vue" }); setView("client"); try { window.scrollTo(0, 0); } catch (e) {} });
+  const actif = (id) => view === id || (view === "client" && id === "clients") || (["prog", "edit"].includes(view) && id === "programmes");
 
   const previewSrc = useMemo(() => (preview ? memSource(demo[preview === true ? "demo_lucas" : preview], "demo") : null), [preview]);
   if (preview && previewSrc) {
@@ -134,7 +146,7 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   return html`<div className="coach">
     <aside className="side">
       <${Brand} sub="Espace coach" />
-      <nav className="side-nav" aria-label="Navigation coach">${COACH_NAV.map((n) => html`<button key=${n.id} type="button" className=${view === n.id || (view === "client" && n.id === "clients") || (["prog", "edit"].includes(view) && n.id === "programmes") ? "on" : ""} onClick=${() => go(n.id)}>${n.n}${n.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}</nav>
+      <nav className="side-nav" aria-label="Navigation coach">${COACH_NAV.map((n) => html`<button key=${n.id} type="button" className=${actif(n.id) ? "on" : ""} onClick=${() => go(n.id)}>${n.n}${n.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}</nav>
       <div className="side-f"><${Btn} kind="ghost" small onClick=${() => setPreview(true)}>Aperçu côté client</${Btn}>${window.IS_SITE ? html`<div className="side-out"><${SignOutLink} /></div>` : null}</div>
     </aside>
     <main className="c-content">
@@ -143,7 +155,7 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
       ${view === "messages" ? html`<${CoachInbox} rows=${rows} seen=${msgSeen} openClient=${openClient} />` : null}
       ${view === "dash" ? html`<${Dashboard} rows=${rows} demoOn=${demoOn} realCount=${realIds.length} setShowDemo=${setShowDemo} openClient=${openClient}
           onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} onPreview=${() => setPreview(true)} settings=${settings} db=${db} versAthlete=${versAthlete}
-          msgUnread=${msgUnread} goMessages=${() => go("messages")} goReglages=${() => go("reglages")} etats=${etats} marquer=${marquer} />` : null}
+          msgUnread=${msgUnread} goMessages=${() => go("messages")} goReglages=${(s) => go("reglages", s)} fin=${fin} go=${go} etats=${etats} marquer=${marquer} />` : null}
       ${view === "equipe" ? html`<${EquipeScreen} db=${db} rows=${rows} openClient=${openClient} />` : null}
       ${view === "clients" ? html`<${ClientsList} rows=${rows} openClient=${openClient} onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} db=${db} settings=${settings} />` : null}
       ${view === "client" && selRow ? html`<${ClientDetail} key=${selRow.cid} row=${selRow} demoData=${selRow.demo ? demo[selRow.cid] : null} db=${db} lib=${lib} exo=${exo}
@@ -155,10 +167,19 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
       ${view === "edit" && editDoc ? html`<${DocEditor} doc=${editDoc} db=${db} lib=${lib} exo=${exo} onDone=${() => go("programmes")} />` : null}
       ${view === "exos" ? html`<${ExercisesView} exo=${exo} db=${db} />` : null}
       ${view === "codes" ? html`<${CodesView} db=${db} codes=${codes.items} rows=${rows} lib=${lib} settings=${settings} />` : null}
-      ${view === "dash" && db ? html`<${FinAlert} fin=${fin} go=${go} />` : null}
       ${view === "finances" ? html`<${FinancesView} db=${db} fin=${fin} settings=${settings} rows=${rows} />` : null}
-      ${view === "reglages" ? html`<${SettingsView} settings=${settings} db=${db} dl=${dl} rows=${rows} onPreview=${(d) => { try { sessionStorage.setItem("saison_preview", d); } catch (e) {} setPreview(true); }} />` : null}
+      ${view === "reglages" ? html`<${SettingsView} settings=${settings} db=${db} dl=${dl} rows=${rows} sec0=${regSec} onSec=${setRegSec} garde=${garde} onPreview=${(d) => { try { sessionStorage.setItem("saison_preview", d); } catch (e) {} setPreview(true); }} />` : null}
     </main>
+    <nav className="c-tabs" aria-label="Navigation du téléphone">
+      ${COACH_TABS.map((t) => html`<button key=${t.id} type="button" className=${actif(t.id) ? "on" : ""} aria-current=${actif(t.id) ? "page" : undefined} onClick=${() => go(t.id)}><${Icon} d=${t.i} /><span>${t.n}</span>${t.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}
+      <button type="button" className=${COACH_TABS.some((t) => actif(t.id)) ? "" : "on"} aria-expanded=${plus} onClick=${() => setPlus(true)}><${Icon} d="M4 7h16M4 12h16M4 17h16" /><span>Plus</span></button></nav>
+    <${Modal} open=${plus} title="Plus" onClose=${() => setPlus(false)}><div className="plus-l">
+      ${COACH_NAV.filter((n) => !COACH_TABS.some((t) => t.id === n.id)).map((n) => html`<button key=${n.id} type="button" className=${actif(n.id) ? "on" : ""} onClick=${() => go(n.id)}><span>${n.n}</span><span aria-hidden="true">›</span></button>`)}
+      <button type="button" onClick=${() => { setPlus(false); setPreview(true); }}><span>Aperçu côté client</span><span aria-hidden="true">›</span></button>
+      ${window.IS_SITE ? html`<${SignOutLink} />` : null}</div></${Modal}>
+    <${Modal} open=${!!quitte} title="Réglages non enregistrés" onClose=${() => setQuitte(null)}>${quitte ? html`<div className="stack-s"><p>Tu as modifié tes réglages sans les enregistrer.</p>
+      <div className="btnrow"><${Btn} onClick=${async () => { const f = quitte.f; const ok = garde.current ? await garde.current.save() : true; setQuitte(null); if (ok) f(); }}>Enregistrer et continuer</${Btn}>
+        <${Btn} kind="quiet" onClick=${() => { const f = quitte.f; garde.current = null; setQuitte(null); f(); }}>Quitter sans enregistrer</${Btn}></div></div>` : null}</${Modal}>
     <${Modal} open=${addOpen} title="Ajouter un client" onClose=${() => setAddOpen(false)}>${addOpen ? html`<${AddClient} db=${db} lib=${lib} settings=${settings} onDone=${(cid) => { setAddOpen(false); if (cid) openClient(cid, "plan"); }} />` : null}</${Modal}>
     <${Modal} open=${importOpen} title="Importer un envoi client" onClose=${() => setImportOpen(false)}>${importOpen ? html`<${ImportBox} db=${db} onDone=${(cid) => { setImportOpen(false); if (cid) openClient(cid, "vue"); }} />` : null}</${Modal}>
   </div>`;
@@ -270,7 +291,7 @@ function ClubDemandes({ db, settings, onListe }) {
    carte des résiliations, une carte des demandes de club, et une liste qui ne voyait que les alertes
    clients. Le compteur, lui, ne comptait pas la même chose que la liste juste en dessous. On réunit
    tout : chaque ligne dit qui, quoi, depuis quand, et un clic mène là où l'on agit. */
-function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages, goReglages, etats, marquer }) {
+function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages, goReglages, etats, marquer, fin, go }) {
   const [cancels, setCancels] = useState([]);
   const [devis, setDevis] = useState([]);
   const nCancel = cancels.length, nDevis = devis.length;
@@ -281,7 +302,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
   const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
-  const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: goReglages }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
+  const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: () => goReglages("paiement") }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
   const tous = [
     ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client", cle: a.r.cid, cid: a.r.cid, id: a.id, v: a.v, fait: a.fait,
       sous: a.r.info.prog ? a.r.info.prog.n : "", at: a.at || null,
@@ -328,12 +349,16 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const mrr = active.reduce((s, r) => s + (r.info.mrr || 0), 0);
   const now = new Date();
   const name = (settings && settings.coach && settings.coach.name) || COACH_NAME_DEFAULT;
-  return html`<div className="stack">
+  /* échéance URSSAF : en haut dans les dix derniers jours, en bas de page le reste du mois */
+  const urg = db && fin ? diffDays(todayISO(), declDue(fin.params).avant) <= 10 : false;
+  const finA = db ? html`<${FinAlert} fin=${fin} go=${go} />` : null;
+  return html`<div className="stack dash">
     <header className="page-h"><div><div className="eyebrow">${JOURS[now.getDay()]} ${fmtD(todayISO())}</div><h1>Bonjour ${name}</h1></div>
       <div className="btnrow"><${Btn} onClick=${onAdd}>Ajouter un client</${Btn}>${window.IS_SITE ? null : html`<${Btn} kind="ghost" onClick=${onImport}>Importer un envoi</${Btn}>`}
         ${versAthlete ? html`<${Btn} kind="quiet" onClick=${versAthlete}>Mon espace athlète</${Btn}>` : null}</div></header>
     ${window.IS_SITE && db ? html`<${PublicCancels} db=${db} rows=${rows} openClient=${openClient} onListe=${setCancels} /><${ClubDemandes} db=${db} settings=${settings} onListe=${setDevis} />` : null}
-    ${legalMissing(settings).length ? html`<div className="alert warn"><div><b>Informations légales à compléter</b><p>${legalMissing(settings).join(", ")} : elles s'affichent dans tes conditions de vente et tes mentions légales.</p></div></div>` : null}
+    ${urg ? finA : null}
+    ${legalMissing(settings).length ? html`<div className="alert warn"><div><b>Informations légales à compléter</b><p>${legalMissing(settings).join(", ")} : elles s'affichent dans tes conditions de vente et tes mentions légales.</p></div><${Btn} small kind="ghost" onClick=${() => goReglages("legal")}>Compléter</${Btn}></div>` : null}
     ${demoOn ? html`<div className="alert gold"><div><b>${realCount ? "Exemples affichés" : "Exemples affichés en attendant tes premiers clients"}</b><p>Les clients marqués EXEMPLE ne sont pas enregistrés : ils montrent ce que tu verras.</p></div><${Btn} small kind="ghost" onClick=${() => setShowDemo(false)}>Masquer</${Btn}></div>`
       : html`<div className="right"><button type="button" className="linkbtn" onClick=${() => setShowDemo(true)}>Afficher les exemples</button></div>`}
     <div className="stats4">
@@ -342,7 +367,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
       <${Stat} n=${wkPl ? wkDone + "/" + wkPl : "—"} label="Séances cette semaine" sub=${wkPl ? Math.round((wkDone / wkPl) * 100) + " % réalisées" : null} />
       <${Stat} n=${eur(mrr)} label="Revenu mensuel estimé" sub="formules actives" />
     </div>
-    <${Card} title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") + " · " + plural(new Set(aFaire.map((x) => x.cle)).size, "personne") + (nAGerer ? " · " + nAGerer + " à gérer" : "") : "Rien d'urgent"}>
+    <${Card} className="d-af" title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") + " · " + plural(new Set(aFaire.map((x) => x.cle)).size, "personne") + (nAGerer ? " · " + nAGerer + " à gérer" : "") : "Rien d'urgent"}>
       ${listeVus.length || listeGeres.length ? html`<${Seg} id="af-onglets" options=${[{ v: "ouverts", n: "À traiter (" + aFaire.length + ")" }, ...(listeVus.length ? [{ v: "vus", n: "Vus (" + listeVus.length + ")" }] : []), ...(listeGeres.length ? [{ v: "geres", n: "Gérés (" + listeGeres.length + ")" }] : [])]} value=${onglet} onChange=${(v) => { setVue(v); setTout(false); }} />` : null}
       ${liste.length ? html`<ul className="alerts">${vus.map((g) => html`<li key=${g.cle}>
         <div className="af-qui">${g.items[0] && g.items[0].go ? html`<button type="button" className="af-n" onClick=${g.items[0].go}><b>${g.qui}</b></button>` : html`<b>${g.qui}</b>`}${g.sous ? html`<span className="muted small">${g.sous}</span>` : null}
@@ -360,6 +385,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
         <li><b>Sans compte.</b> Crée le client avec « Ajouter un client », copie son code d'accès et envoie-le-lui avec le lien de la page. Ses données restent sur son téléphone : il t'envoie ses données (un texte à copier) et tu les importes avec « Importer un envoi ».</li>
         <li>Pour voir l'expérience du client, ouvre l'<button type="button" className="linkbtn" onClick=${onPreview}>aperçu côté client</button>.</li>
       </ol></${Card}>` : null}
+    ${urg ? null : finA}
   </div>`;
 }
 function ClientTable({ rows, openClient, gestion, clubs, onSupprimer }) {
@@ -374,11 +400,11 @@ function ClientTable({ rows, openClient, gestion, clubs, onSupprimer }) {
       const i = r.info;
       return html`<tr key=${r.cid} onClick=${() => openClient(r.cid)} tabIndex="0" onKeyDown=${(e) => e.key === "Enter" && openClient(r.cid)}>
         <th><span className="who"><${Avatar} profile=${r.profile} size=${30} /><span><b>${r.profile.name || "Client"}</b><span className="chips">${clubName(r) ? html`<${Pill} tone="gold">${clubName(r)}</${Pill}>` : null}${r.demo ? html`<${Pill}>EXEMPLE</${Pill}>` : null}${r.profile.local ? html`<${Pill}>sans compte</${Pill}>` : null}</span><small>${sportLabel(r.profile) || r.profile.sport || ""}</small></span></span></th>
-        <td>${i.prog ? i.prog.n : "—"}<small>${i.plan ? offerName(i.plan.offer) + " · " + planDur(i.plan) : (i.p.request ? "demandé : " + (i.p.request.offer === "lite" ? "Lite" : durName(i.p.request.weeks)) : "")}</small></td>
-        <td>${i.ps && i.ps.phase === "en_cours" ? html`<div className="mini"><${Bar} value=${i.ps.week / i.ps.weeks} /><small>S${i.ps.week}/${i.ps.weeks} · ${i.weekDone}/${i.weekPlanned} cette semaine</small></div>` : "—"}</td>
-        <td>${i.adherence === null ? "—" : html`<span className=${i.adherence >= 0.8 ? "ok-t" : i.adherence >= 0.6 ? "warn-t" : "bad-t"}>${Math.round(i.adherence * 100)} %</span>`}</td>
-        <td>${i.sum.lastLogAt ? fmtD(i.sum.lastLogAt) : "—"}</td>
-        <td><${Pill} tone=${i.status.tone}>${i.status.n}</${Pill}>${graves(r) ? html` <${Pill} tone="bad">${plural(graves(r), "alerte")}</${Pill}>` : null}</td>
+        <td data-l="Programme">${i.prog ? i.prog.n : "—"}<small>${i.plan ? offerName(i.plan.offer) + " · " + planDur(i.plan) : (i.p.request ? "demandé : " + (i.p.request.offer === "lite" ? "Lite" : durName(i.p.request.weeks)) : "")}</small></td>
+        <td data-l="Avancement">${i.ps && i.ps.phase === "en_cours" ? html`<div className="mini"><${Bar} value=${i.ps.week / i.ps.weeks} /><small>S${i.ps.week}/${i.ps.weeks} · ${i.weekDone}/${i.weekPlanned} cette semaine</small></div>` : "—"}</td>
+        <td data-l="Régularité">${i.adherence === null ? "—" : html`<span className=${i.adherence >= 0.8 ? "ok-t" : i.adherence >= 0.6 ? "warn-t" : "bad-t"}>${Math.round(i.adherence * 100)} %</span>`}</td>
+        <td data-l="Dernière séance">${i.sum.lastLogAt ? fmtD(i.sum.lastLogAt) : "—"}</td>
+        <td className="ct-s"><${Pill} tone=${i.status.tone}>${i.status.n}</${Pill}>${graves(r) ? html` <${Pill} tone="bad">${plural(graves(r), "alerte")}</${Pill}>` : null}</td>
       ${gestion ? html`<td>${r.demo ? html`<span className="muted small">exemple</span>` : html`<button type="button" className="linkbtn bad-t" onClick=${(e) => { e.stopPropagation(); onSupprimer(r); }}>Supprimer</button>`}</td>` : null}
       </tr>`;
     })}</tbody></table></div>`;
@@ -503,6 +529,8 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
   const toast = useToast();
   const ai = useAI();
   const [t, setT] = useState(reply ? reply.text : "");
+  /* un bilan auquel tu as déjà répondu s'ouvre replié : seuls ceux qui attendent prennent de la place */
+  const [plie, setPlie] = useState(!!reply);
   const [busy, setBusy] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const iaRev = data ? chatMsgs(data).filter((m) => m.kind === "bilan" && m.w === c.w).slice(-1)[0] : null;
@@ -514,6 +542,7 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
   useEffect(() => { setT(reply ? reply.text : ""); }, [reply && reply.text]);
   const send = async () => { setBusy(true); try { await src.setReply(c.w, t.trim()); toast("Réponse envoyée.", "ok"); } catch (e) { toast("Envoi impossible" + errWhy(e, true), "bad"); } finally { setBusy(false); } };
   return html`<${Card} title=${"Semaine " + c.w} sub=${"Reçu le " + fmtD(c.at)} action=${reply ? html`<${Pill} tone="ok">Répondu</${Pill}>` : html`<${Pill} tone="gold">À lire</${Pill}>`}>
+    ${plie ? html`<p className="small"><b>Ta réponse :</b> ${t}</p><div><button type="button" className="linkbtn" onClick=${() => setPlie(false)}>Voir le bilan ou modifier ma réponse</button></div>` : html`<${React.Fragment}>
     <${CheckinView} c=${c} />
     ${data && data.profile && data.profile.lang && data.profile.lang !== "fr" ? html`<${TrLink} text=${[c.victoire && "Réussite : " + c.victoire, c.difficulte && "Difficulté : " + c.difficulte, c.question && "Question : " + c.question].filter(Boolean).join("\n")} />` : null}
     ${iaRev ? html`<details><summary>Analyse déjà envoyée au client par le coach IA</summary><p className="small">${iaRev.t}</p>${iaRev.ev && iaRev.ev.length ? html`<div className="evs">${iaRev.ev.map((x, k) => html`<span key=${k} className="ev">✓ ${x}</span>`)}</div>` : null}</details>` : null}
@@ -521,7 +550,7 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
     ${data && data.profile ? html`<${TrSend} text=${t} setText=${setT} to=${data.profile.lang} id=${"rep-trad-" + c.w} />` : null}
     <div className="btnrow">${["Très bonne semaine, on continue comme ça.", "Allège les charges de 10 % cette semaine et surveille la douleur.", "Bravo pour ta régularité !"].map((q) => html`<button key=${q} type="button" className="chipbtn" onClick=${() => setT(t ? t + " " + q : q)}>${q}</button>`)}</div>
     <div className="actions"><${Btn} onClick=${send} disabled=${busy || !t.trim()}>${reply ? "Mettre à jour la réponse" : "Envoyer la réponse"}</${Btn}>
-      ${ai.sample && data ? html`<${Btn} kind="ghost" onClick=${draft} disabled=${drafting}>${drafting ? "Rédaction…" : "✦ Rédiger avec l'IA"}</${Btn}>` : null}</div>
+      ${ai.sample && data ? html`<${Btn} kind="ghost" onClick=${draft} disabled=${drafting}>${drafting ? "Rédaction…" : "✦ Rédiger avec l'IA"}</${Btn}>` : null}</div></${React.Fragment}>`}
   </${Card}>`;
 }
 function CoachLogs({ data, src, plan, prog, exo }) {

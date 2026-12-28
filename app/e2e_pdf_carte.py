@@ -103,7 +103,7 @@ async def run():
 
             # ---------- coach : dépôt du PDF ----------
             await co.bring_to_front(); await co.reload(); await co.wait_for_timeout(1000)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(500)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(500)
             await co.locator(".ctable tbody tr", has_text="Paul Pdf").first.click(); await co.wait_for_timeout(900)
             await co.get_by_role("radio", name="Fichiers PDF").click(); await co.wait_for_timeout(300)
             await co.set_input_files("#pdf-file", PDF_PATH); await co.wait_for_timeout(200)
@@ -146,7 +146,7 @@ async def run():
             await btn(co, "Enregistrer le programme"); await co.wait_for_timeout(500)
 
             # ---------- planning bi-quotidien côté coach et côté client, programme déjà assigné ----------
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(500)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(500)
             await co.locator(".ctable tbody tr", has_text="Paul Pdf").first.click(); await co.wait_for_timeout(900)
             ok(await co.locator("header.page-h .eyebrow", has_text="Stage test").count() == 1, "fiche client : le nouveau programme apparaît tout de suite en en-tête")
             await co.get_by_role("radio", name="Séances", exact=True).click(); await co.wait_for_timeout(500)
@@ -180,7 +180,7 @@ async def run():
             await co.screenshot(path=f"{OUT}/05_import_semaine_type.png", full_page=True)
 
             # ---------- coach : réponse de l'IA illisible (JSON cassé) : message d'erreur avec un extrait à copier, pas de plantage ----------
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(500)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(500)
             await co.locator(".ctable tbody tr", has_text="Paul Pdf").first.click(); await co.wait_for_timeout(900)
             await co.get_by_role("radio", name="Fichiers PDF").click(); await co.wait_for_timeout(400)
             await co.set_input_files("#pdf-file", PDF_PATH); await co.wait_for_timeout(200)

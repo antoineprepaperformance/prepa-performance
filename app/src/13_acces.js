@@ -4,7 +4,7 @@ const CGV_VERSION = "2026-12-07";
    Elle change dès qu'un nouveau traitement apparaît, alors que les conditions de vente, elles, ne bougent
    pas pour autant — et la version des CGV sert de preuve d'acceptation dans chaque commande. Les mélanger
    reviendrait à redater le contrat à chaque ajout de fonction. */
-const CONFID_VERSION = "2026-11-17";
+const CONFID_VERSION = "2026-12-28";
 const TRIAL_DURS = [{ w: 1, n: "1 semaine" }, { w: 2, n: "2 semaines" }];
 const CODE_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function normCode(s) { return String(s || "").toUpperCase().replace(/\s+/g, "").replace(/[^A-Z0-9-]/g, "").slice(0, 24); }
@@ -158,8 +158,8 @@ function PartenaireCard({ settings, profile }) {
   const remise = Math.round(Number(p.remise) || 0);
   return html`<${Card} title=${"Le partenaire d'Antoine : " + p.nom} sub=${remise ? "−" + remise + " % sur ta première commande" : null}>
     <p className="small">${p.quoi}</p>
-    ${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
-    <div className="btnrow"><a className="btn" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
+    <div className="part-r">${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
+      <a className="btn ghost sm" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
     <p className="muted small">${p.mention}</p>
     ${p.note ? html`<p className="muted small">${p.note}</p>` : null}
   </${Card}>`;
@@ -172,8 +172,8 @@ function PartenaireBanner({ settings, profile }) {
   const remise = Math.round(Number(p.remise) || 0);
   return html`<section className="card part-b">
     <div className="part-h"><b>${p.nom}</b>${remise ? html`<${Pill} tone="gold">${"−" + remise + " % sur ta première commande"}</${Pill}>` : null}</div>
-    ${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
-    <div className="btnrow"><a className="btn" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
+    <div className="part-r">${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
+      <a className="btn ghost sm" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
     <p className="muted small">${p.mention}</p>
   </section>`;
 }
@@ -864,7 +864,7 @@ function LegalDocFr({ kind, settings }) {
     <h3>Combien de temps</h3><p>Pendant ton accompagnement, puis 3 ans après ton dernier contact pour le suivi commercial ; les données de santé sont supprimées 3 mois après la fin de ton dernier programme si tu ne reprends pas. Désactiver le suivi du cycle arrête aussitôt l'estimation et le partage ; les dates que tu as notées restent dans ta santé du jour jusqu'à ce que tu les effaces, ce que tu peux faire toi-même et à tout moment par le bouton « Effacer mes dates notées ». Factures : 10 ans (obligation légale).</p>
     <h3>Mineurs</h3><p>Avant 15 ans, l'inscription demande l'accord conjoint de l'enfant et d'un titulaire de l'autorité parentale (article 45 de la loi Informatique et Libertés). Avant 18 ans, la commande est passée par un parent.</p>
     <h3>Tes droits</h3><p>Accès, rectification, effacement, limitation, portabilité, opposition, retrait du consentement et directives après décès : écris à ${v(L.email)}. Tu peux aussi saisir la CNIL (cnil.fr).</p>
-    <h3>Traceurs</h3><p>Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session et tes préférences : il est exempté de consentement.</p>
+    <h3>Traceurs</h3><p>Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session, tes préférences, et la séance ou le bilan que tu es en train de remplir : cette saisie reste sur ton appareil et s'efface à l'enregistrement, à la déconnexion, ou à l'ouverture suivante passé 36 heures. Il est exempté de consentement.</p>
     ${html`<h3>Coach IA</h3><p>${window.IS_SITE ? "S'il est activé, l" : "L"}e coach IA est une intelligence artificielle (${AI_WHO}). Ses réponses sont des repères d'entraînement, pas des avis médicaux ; ${L.editeur} voit vos échanges et peut corriger ses ajustements.</p>`}
   </div>`;
   return html`<div className="legal small">

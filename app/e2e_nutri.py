@@ -29,7 +29,7 @@ async def run():
             A = await b.new_context(viewport={"width": 1280, "height": 900}, color_scheme="dark")
             coach = await A.new_page(); hook(coach, "coach")
             await coach.goto(URL + "?as=owner"); await coach.wait_for_timeout(700)
-            await btn(coach, "Offres & réglages", exact=True)
+            await btn(coach, "Offres & réglages", exact=True); await coach.locator("#reg-sec button", has_text="Tout").click()
             await shot(coach, "coach_settings_ai")
             await coach.get_by_role("button", name="Enregistrer", exact=True).first.click(); await coach.wait_for_timeout(300)
             # client

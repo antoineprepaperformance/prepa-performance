@@ -92,10 +92,10 @@ async def run():
                "un bouton Supprimer par vrai client, et aucun sur un exemple", await co.locator("table.ctable tbody").get_by_role("button", name="Supprimer").count())
             # les exemples ne s'affichent plus des qu'il y a de vrais clients : on les redemande pour verifier
             # qu'ils n'offrent pas de suppression (elle ne menerait a rien : ils ne sont pas enregistres)
-            await co.locator(".side-nav button", has_text="Tableau de bord").first.click(); await co.wait_for_timeout(700)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Tableau de bord").first.click(); await co.wait_for_timeout(700)
             if await co.get_by_role("button", name="Afficher les exemples").count():
                 await co.get_by_role("button", name="Afficher les exemples").first.click(); await co.wait_for_timeout(600)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(700)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(700)
             await co.get_by_role("button", name="Gérer", exact=True).click(); await co.wait_for_timeout(500)
             n_demo = await co.locator("table.ctable tbody td", has_text="exemple").count()
             n_sup = await co.locator("table.ctable tbody").get_by_role("button", name="Supprimer").count()
@@ -122,7 +122,7 @@ async def run():
                "supprimer un client ne touche pas les autres", await mdb_keys(co, "clients/u_g1/"))
 
             # ---------- ecran Clubs : deux onglets ----------
-            await co.locator(".side-nav button", has_text="Clubs").first.click(); await co.wait_for_timeout(900)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clubs").first.click(); await co.wait_for_timeout(900)
             c = await co.inner_text("body")
             ok(dans("Clubs (1)", c) and dans("Modèles de saison", c), "écran Clubs : deux onglets, et le nombre de clubs", c[:400])
             ok(dans("US Gestion", c) and dans("3 places prises sur 20", c), "chaque club dit ce qu'il a acheté et combien de places sont prises", c[:600])
@@ -146,7 +146,7 @@ async def run():
             # ---------- un seul compte : l'espace athlete du coach ----------
             # Antoine s'etait fait deux comptes faute de pouvoir basculer. Un bouton suffit, et son dossier
             # d'athlete ne doit pas se compter parmi ses clients.
-            await co.locator(".side-nav button", has_text="Tableau de bord").first.click(); await co.wait_for_timeout(800)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Tableau de bord").first.click(); await co.wait_for_timeout(800)
             ok(await co.get_by_role("button", name="Mon espace athlète").count() == 1, "tableau de bord : le bouton « Mon espace athlète »")
             await co.get_by_role("button", name="Mon espace athlète").first.click(); await co.wait_for_timeout(2000)
             ta = await co.inner_text("body")

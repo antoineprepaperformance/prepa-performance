@@ -129,6 +129,35 @@ async def run():
             ok(cyc_club == [["Cycle 4", "Saison · semaines 15 à 20", 12]], "la saison du club garde le numéro du cycle acheté", cyc_club)
             await co.screenshot(path=f"{OUT}/03_club.png", full_page=True)
 
+            # ---------- séances en PowerPoint : logo, couleurs lues dans le logo, fichier valide, rien à saisir pour l'entraîneur ----------
+            from PIL import Image, ImageDraw
+            im = Image.new("RGBA", (600, 700), (255, 255, 255, 0)); dr = ImageDraw.Draw(im); dr.rectangle((40, 40, 560, 660), fill=(10, 80, 40, 255)); dr.rectangle((40, 260, 560, 400), fill=(230, 120, 0, 255)); im.save(f"{OUT}/logo_test.png")
+            async def pptx_recu(pg):
+                await pg.evaluate("window.__lastDownload = null"); await btn(pg, "Télécharger en PowerPoint"); await pg.wait_for_function("window.__lastDownload", timeout=20000)
+                nom, b64 = await pg.evaluate("async () => { const o = window.__lastDownload, u = new Uint8Array(await o.data.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return [o.filename, btoa(s)]; }")
+                import base64, io, zipfile
+                z = zipfile.ZipFile(io.BytesIO(base64.b64decode(b64)))
+                return nom, z, {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith((".xml", ".rels"))}
+            await co.set_input_files("#px-logo", f"{OUT}/logo_test.png"); await co.wait_for_timeout(600)
+            c1, c2 = await co.input_value("#px-c1"), await co.input_value("#px-c2")
+            proche = lambda h, r: all(abs(int(h[1 + 2 * i:3 + 2 * i], 16) - r[i]) < 14 for i in range(3))
+            ok(proche(c1, (10, 80, 40)) and proche(c2, (230, 120, 0)), "couleurs du club lues dans son logo", [c1, c2])
+            await co.fill("#px-e1", "Équipe verte"); await btn(co, "Enregistrer pour le club"); await co.wait_for_timeout(600)
+            vis = ((await mdb_prefix(co, "clubs/"))[0].get("visuel") or {})
+            ok(vis.get("logo", "").startswith("data:image/png") and len(vis["logo"]) < 200000 and vis.get("c1") == c1 and vis.get("e1") == "Équipe verte", "logo réduit et couleurs rangés dans la fiche du club", {k: str(v)[:40] for k, v in vis.items()})
+            nom, z, X = await pptx_recu(co)
+            import xml.dom.minidom as md
+            for x in X.values(): md.parseString(x)
+            sl = [k for k in X if k.startswith("ppt/slides/slide")]
+            s1 = X["ppt/slides/slide1.xml"]
+            ok(nom == "Club Test - Cycle 4.pptx" and z.testzip() is None and len(sl) >= 24 and "ppt/media/logo.png" in z.namelist(), "un fichier PowerPoint par cycle : 12 séances, au moins 2 pages chacune, avec le logo", [nom, len(sl)])
+            ok(all(k in s1 for k in ("HEURE", "COMBAT", "FORMAT / CONTENUS", "DISPOSITIF", "BOISSONS + CONSIGNES", "RESSOURCES", "ÉQUIPE VERTE", "ÉQUIPE 2", "19H30", "Lundi 2 Novembre")), "la feuille d'Antoine : bandeau, tableau horaire, deux équipes", s1[:200])
+            ok(c1[1:].upper() in X["ppt/theme/theme1.xml"] and c2[1:].upper() in X["ppt/theme/theme1.xml"], "le thème du fichier porte les couleurs du club")
+            tous = " ".join(X[k] for k in sl)
+            ok("Zébulon" not in tous and "Adversaire" not in tous and "undefined" not in tous and "NaN" not in tous, "aucun prénom ni adversaire dans le PowerPoint, aucun trou")
+            ok(await co.evaluate("""() => { const f = (a, b) => pxPalette(a, b); return ["#FFE100", "#0D0D0C", "#FFFFFF", "#7F7F7F", "#C8102E"].every((a) => ["#FFFFFF", "#000000", "#FFE100", "#0033A0"].every((b) => {
+              const p = f(a, b), h = { accent2: p.c2, bg1: "FFFFFF", tx1: "000000" }; return pxContraste(p.c1, h[p.sur1]) >= 4.4 && pxContraste(p.c1, h[p.eq1]) >= 4.4 && pxContraste(p.c2, h[p.eq2]) >= 4.4 && pxContraste(p.pause, h[p.surp]) >= 3; })); }"""), "texte lisible quelles que soient les couleurs du club")
+
             # ---------- recalage : la saison à partir d'un cycle, et une date de début en milieu de semaine ----------
             rr = await co.evaluate("""(m) => { const base = { jours: [0, 2], match: 5, heure: '19h30', anon: true };
               const sai = eqRecaler(m, { ...base, du: '2026-11-02', offre: 'saison', cycle: 4 });
@@ -169,6 +198,25 @@ async def run():
             cl = [x for x in await mdb_prefix(co, "clubs/") if x.get("n") == "Club Test"][0]
             ok((await mdb(co, "clients/u_eq1") or {}).get("clubRole") == "entraineur" and cl["membres"].get("u_eq1") == "entraineur", "rôle entraîneur enregistré")
             await co.screenshot(path=f"{OUT}/04_rattachement.png", full_page=True)
+
+            # ---------- côté entraîneur : le même bouton, avec ses propres couleurs gardées sur son appareil ----------
+            en = await A.new_page(); hook(en, "entraineur-pptx")
+            await en.goto(URL + "?as=eq1"); await en.wait_for_timeout(1500)
+            ok(await en.get_by_role("button", name="Séances en PowerPoint").count() == 1 or await has(en, "Ta saison d'équipe"), "l'entraîneur voit sa saison d'équipe")
+            await btn(en, "Séances en PowerPoint")
+            ok(await en.input_value("#px-c1") == c1 and await en.input_value("#px-e1") == "Équipe verte" and await en.locator(".px-logo img").count() == 1, "l'entraîneur retrouve le logo et les couleurs réglés pour son club")
+            ok(await en.get_by_role("button", name="Enregistrer pour le club").count() == 0, "l'entraîneur ne modifie pas la fiche du club")
+            await en.locator("#px-c1").fill("#123456"); await en.wait_for_timeout(300)
+            nom, z, X = await pptx_recu(en)
+            ok("123456" in X["ppt/theme/theme1.xml"] and ((await mdb(en, "clubs/" + cl["id"]) or {}).get("visuel") or {}).get("c1") == c1, "sa couleur sert à son fichier, celle du club ne bouge pas", nom)
+            await en.reload(); await en.wait_for_timeout(1300); await btn(en, "Séances en PowerPoint")
+            ok(await en.input_value("#px-c1") == "#123456", "son réglage est gardé sur son appareil")
+            await btn(en, "Revenir au réglage du club"); ok(await en.input_value("#px-c1") == c1, "retour au réglage du club")
+            await en.set_viewport_size({"width": 390, "height": 844}); await en.reload(); await en.wait_for_timeout(1300); await btn(en, "Séances en PowerPoint")
+            ok(await en.locator("#px-quoi").is_visible(), "carte PowerPoint ouverte au téléphone")
+            ok(await en.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "carte PowerPoint au téléphone : rien ne dépasse")
+            await en.screenshot(path=f"{OUT}/05_powerpoint_telephone.png", full_page=True)
+            await en.close()
 
             # ---------- libellés vus par les joueurs et l'entraîneur : traduits (le contenu du classeur reste en français) ----------
             for lang, attendu in (("en", {"Ta séance d'équipe, ce soir": "Your team session, tonight", "Voir le détail": "See the details", "Ta saison d'équipe": "Your team season",

@@ -1,0 +1,69 @@
+{
+ "semaine": "2026-12-28",
+ "publications": [
+  {
+   "id": "2026-12-28-a",
+   "quand": "2026-12-28T12:30",
+   "type": "story",
+   "images": [
+    "01_story_lundi_chiffre.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un quiz : à publier toi-même"
+  },
+  {
+   "id": "2026-12-28-b",
+   "quand": "2026-12-29T18:30",
+   "type": "carrousel",
+   "images": [
+    "02_post_mardi_swing_1.jpg",
+    "03_post_mardi_swing_2.jpg",
+    "04_post_mardi_swing_3.jpg",
+    "05_post_mardi_swing_4.jpg",
+    "06_post_mardi_swing_5.jpg"
+   ],
+   "auto": true,
+   "legende": "Une kettlebell sous le sapin ? Voilà le premier exercice à apprendre avec. 🔔\nLe kettlebell swing, en 3 repères :\n1. une charnière de hanche, pas un squat : fesses en arrière, dos plat ;\n2. ce sont les hanches qui envoient la kettlebell, les bras guident seulement ;\n3. en haut, debout et gainé, sans te pencher en arrière.\nLa séance : 12 rounds de 30 secondes de swing, 30 secondes de repos. 12 minutes, deux fois par semaine.\n\nDans une étude sur 21 jeunes hommes, 6 semaines de ce format ont fait gagner 19,8 % de hauteur de saut et 9,8 % de force maximale au demi-squat, autant que des sauts squat chargés. Petite étude, mais un outil simple pour l'explosivité à la maison.\nSi ton dos s'arrondit, c'est trop lourd ou tu es trop fatigué : arrête la série.\n👉 Enregistre le carrousel pour ta première séance de janvier. Dans l'application, le swing a son animation et ses remplaçants si tu n'as pas de kettlebell.\n\nSource : Lake JP, Lauder MA. Kettlebell swing training improves maximal and explosive strength. J Strength Cond Res. 2012;26(8):2228-2233 (21 hommes de 18 à 27 ans, kettlebell de 12 ou 16 kg selon le poids, deux séances par semaine pendant 6 semaines).\n\n#preparationphysique #kettlebell #kettlebellswing #explosivite #musculation #entrainementmaison #rugby #sportcollectif #coachingenligne"
+  },
+  {
+   "id": "2026-12-28-c",
+   "quand": "2026-12-30T11:00",
+   "type": "story",
+   "images": [
+    "07_story_mercredi_recette.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique et un sondage : à publier toi-même"
+  },
+  {
+   "id": "2026-12-28-d",
+   "quand": "2026-12-31T11:00",
+   "type": "post",
+   "images": [
+    "08_post_jeudi_sommeil.jpg"
+   ],
+   "auto": true,
+   "legende": "Ce soir on fête, et c'est très bien. Juste une info pour demain matin. 🌙\nUne revue de 69 publications : après une nuit de moins de 6 heures, la performance physique baisse en moyenne de 7,6 %. Et chaque heure passée éveillé avant l'effort coûte environ 0,4 % de plus.\nLe conseil pour le 1er janvier :\n1. pas de test, pas de record ;\n2. une séance légère, une marche, ou un vrai jour de repos ;\n3. la séance lourde, ce sera le 2 ou le 3, après une vraie nuit.\n👉 Partage-le à celui qui a prévu ses tests de force le 1er au matin. Bonne fin d'année ✨\n\nSource : Craven J, McCartney D, Desbrow B, Sabapathy S, Bellinger P, Roberts L, Irwin C. Effects of acute sleep loss on physical performance: a systematic and meta-analytical review. Sports Med. 2022;52(11):2669-2690 (227 mesures tirées de 69 publications ; perte de sommeil aiguë = 6 heures ou moins sur 24 heures).\n\n#preparationphysique #sommeil #recuperation #performance #nouvelan #reveillon #rugby #coachingenligne"
+  },
+  {
+   "id": "2026-12-28-e",
+   "quand": "2027-01-02T10:00",
+   "type": "story",
+   "images": [
+    "09_story_samedi_defi.jpg"
+   ],
+   "auto": false,
+   "note": "Story avec ta musique, le lien du site et un curseur : à publier toi-même"
+  },
+  {
+   "id": "2026-12-28-f",
+   "quand": "2027-01-03T19:00",
+   "type": "post",
+   "images": [
+    "10_post_dimanche_reprise.jpg"
+   ],
+   "auto": true,
+   "legende": "Deux semaines de fêtes, et l'impression d'avoir tout perdu ? Bonne nouvelle : le muscle revient vite. 💪\nDans une étude, des hommes ont fait du développé couché 6 semaines, arrêté 3 semaines, repris, et ainsi de suite pendant 6 mois. À la fin, ils avaient gagné autant de muscle et de force que ceux qui ne s'étaient jamais arrêtés.\nTa semaine de reprise :\n1. semaine 1 : tes exercices habituels, mais tu t'arrêtes en gardant 2 à 3 répétitions en réserve ;\n2. semaine 2 : retour à tes charges habituelles si tout va bien ;\n3. une douleur qui ne passe pas : on va voir le médecin ou le kiné, pas plus lourd.\n👉 Enregistre-le et commence demain. Dans l'application, ta séance de la semaine est déjà prête.\n\nSource : Ogasawara R, Yasuda T, Ishii N, Abe T. Comparison of muscle hypertrophy following 6-month of continuous and periodic strength training. Eur J Appl Physiol. 2013;113(4):975-985 (14 jeunes hommes non entraînés, développé couché à 75 % du maximum, 3 × 10, 3 fois par semaine ; 3 cycles de 6 semaines d'entraînement et 3 semaines d'arrêt contre 24 semaines continues). Les répétitions en réserve sont le repère de charge de la méthode d'Antoine.\n\n#preparationphysique #reprise #musculation #force #nouvelan #objectif2027 #rugby #sportcollectif #coachingenligne"
+  }
+ ]
+}

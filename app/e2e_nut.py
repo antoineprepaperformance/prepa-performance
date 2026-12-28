@@ -1,5 +1,5 @@
 """Site : formule Nutrition seule (7 décembre 2026) — grille et lien Stripe dans l'espace coach, carte Autonomie à trois niveaux
-sur la page d'accueil (le « Dès … » reste le prix d'un programme), commande (objectif au lieu du programme, 5,90 €), paiement par
+sur la page d'accueil (« Dès 5,90 € la nutrition seule, 12,90 € avec le programme »), commande (objectif au lieu du programme, 5,90 €), paiement par
 le relais accepté par les règles, puis l'application en suivi « nutrition seulement » : pas d'onglet Programme ni de séance,
 modules non modifiables, pas de coach IA ni de messagerie ; CGV à jour."""
 import pathlib
@@ -102,7 +102,8 @@ async def run():
         ok(subs == ["Programme + nutrition", "Avec le coach IA", "Nutrition seule"], "accueil : carte Autonomie à trois niveaux, la Nutrition seule en dernier", subs)
         ok(await card.get_by_text("5,90 €").count() > 0 and await card.get_by_text("soit 4,08 €/mois").count() > 0, "accueil : Nutrition seule à 5,90 €, 49 € les 12 mois (soit 4,08 €/mois)")
         hero = await vis.locator(".l-hero").inner_text()
-        ok("Dès 12,90 €" in hero and "5,90" not in hero, "accueil : « Dès 12,90 € » reste le prix d'un programme", hero[-200:])
+        hero = hero.replace("\xa0", " ")
+        ok("Dès 5,90 € la nutrition seule, 12,90 € avec le programme" in hero, "accueil : le prix le plus bas d'abord, avec ce qu'il achète, et le prix d'un programme à côté", hero[-240:])
         await card.scroll_into_view_if_needed(); await shot(vis, "accueil_autonomie")
         await vis.goto(URL + "?v=2#cgv"); await vis.wait_for_timeout(1500)
         ok(await has(vis, "Nutrition seule (la partie nutrition d'Autonomie") and await has(vis, "pas un suivi diététique ni un avis médical") and await has(vis, "Version du 7 déc. 2026"), "CGV : Nutrition seule décrite, repères généraux, nouvelle version")

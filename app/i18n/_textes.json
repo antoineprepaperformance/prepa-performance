@@ -39656,57 +39656,57 @@
   "h": "532481ad88",
   "k": "Modifier le repas",
   "kind": "attr",
-  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Nutrition</div><h1>{}</h1></div> <div className=\"tabs-scroll\"><{} options={} value={} onChange={} /></div> <{} settings={} profile={} /> {} {} {} {} {} <{} open={} title={} onClose={}> {} {} </{}> <{} open={} title=\"Modifier le repas\" onClose={}> {} </{}> </div>",
-  "where": "src/09_nutrition.js:971",
+  "ctx": "<div className=\"stack\"> <div className=\"hero\"><div className=\"eyebrow\">Nutrition</div><h1>{}</h1></div> <div className=\"tabs-scroll\"><{} options={} value={} onChange={} /></div> {} {} {} {} {} {} <{} open={} title={} onClose={}> {} {} </{}> <{} open={} title=\"Modifier le repas\" onClose={}> {} </{}> </div>",
+  "where": "src/09_nutrition.js:974",
   "n": 1
  },
  {
   "h": "31c621f5bc",
   "k": "Des repas équilibrés, sans compter.",
   "kind": "string",
-  "where": "src/09_nutrition.js:972",
+  "where": "src/09_nutrition.js:975",
   "n": 1
  },
  {
   "h": "888cc760bc",
   "k": "Fixe ton objectif en 1 minute.",
   "kind": "string",
-  "where": "src/09_nutrition.js:972",
+  "where": "src/09_nutrition.js:975",
   "n": 1
  },
  {
   "h": "bc935a38be",
   "k": "Mon journal",
   "kind": "string",
-  "where": "src/09_nutrition.js:973",
+  "where": "src/09_nutrition.js:976",
   "n": 1
  },
  {
   "h": "4643aa8314",
   "k": "Recettes",
   "kind": "string",
-  "where": "src/09_nutrition.js:973",
+  "where": "src/09_nutrition.js:976",
   "n": 2
  },
  {
   "h": "32354e678e",
   "k": "Mon objectif",
   "kind": "string",
-  "where": "src/09_nutrition.js:973",
+  "where": "src/09_nutrition.js:976",
   "n": 2
  },
  {
   "h": "31a9dae2ad",
   "k": "Compléments",
   "kind": "string",
-  "where": "src/09_nutrition.js:973",
+  "where": "src/09_nutrition.js:976",
   "n": 2
  },
  {
   "h": "8828c6d667",
   "k": "Ajouté à ton journal d'aujourd'hui.",
   "kind": "string",
-  "where": "src/09_nutrition.js:975",
+  "where": "src/09_nutrition.js:977",
   "n": 1
  },
  {
@@ -39714,7 +39714,7 @@
   "k": "Jour précédent",
   "kind": "attr",
   "ctx": "<div className=\"daynav\"><button type=\"button\" className=\"x\" aria-label=\"Jour précédent\" onClick={}>‹</button> <b>{}</b> <button type=\"button\" className=\"x\" aria-label=\"Jour suivant\" disabled={} onClick={}>›</button></div> {} {} <div className=\"addrow\"> {} <button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">▥</span><b>Scanner un produit</b><small>code-barres</small></button>",
-  "where": "src/09_nutrition.js:981",
+  "where": "src/09_nutrition.js:983",
   "n": 2
  },
  {
@@ -39722,7 +39722,7 @@
   "k": "Jour suivant",
   "kind": "attr",
   "ctx": "<div className=\"daynav\"><button type=\"button\" className=\"x\" aria-label=\"Jour précédent\" onClick={}>‹</button> <b>{}</b> <button type=\"button\" className=\"x\" aria-label=\"Jour suivant\" disabled={} onClick={}>›</button></div> {} {} <div className=\"addrow\"> {} <button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">▥</span><b>Scanner un produit</b><small>code-barres</small></button>",
-  "where": "src/09_nutrition.js:981",
+  "where": "src/09_nutrition.js:983",
   "n": 2
  },
  {
@@ -39730,7 +39730,7 @@
   "k": "Scanner un produit",
   "kind": "text",
   "ctx": "<div className=\"daynav\"><button type=\"button\" className=\"x\" aria-label=\"Jour précédent\" onClick={}>‹</button> <b>{}</b> <button type=\"button\" className=\"x\" aria-label=\"Jour suivant\" disabled={} onClick={}>›</button></div> {} {} <div className=\"addrow\"> {} <button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">▥</span><b>Scanner un produit</b><small>code-barres</small></button>",
-  "where": "src/09_nutrition.js:981",
+  "where": "src/09_nutrition.js:983",
   "n": 2
  },
  {
@@ -39738,7 +39738,7 @@
   "k": "plats types, aliments",
   "kind": "text",
   "ctx": "<div className=\"daynav\"><button type=\"button\" className=\"x\" aria-label=\"Jour précédent\" onClick={}>‹</button> <b>{}</b> <button type=\"button\" className=\"x\" aria-label=\"Jour suivant\" disabled={} onClick={}>›</button></div> {} {} <div className=\"addrow\"> {} <button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">▥</span><b>Scanner un produit</b><small>code-barres</small></button>",
-  "where": "src/09_nutrition.js:981",
+  "where": "src/09_nutrition.js:983",
   "n": 1
  },
  {
@@ -39746,7 +39746,7 @@
   "k": "dont +",
   "kind": "text",
   "ctx": "<span className=\"small ok-t\">dont +{} kcal de bonus d'activité</span>",
-  "where": "src/09_nutrition.js:986",
+  "where": "src/09_nutrition.js:988",
   "n": 1
  },
  {
@@ -39754,7 +39754,7 @@
   "k": "kcal de bonus d'activité",
   "kind": "text",
   "ctx": "<span className=\"small ok-t\">dont +{} kcal de bonus d'activité</span>",
-  "where": "src/09_nutrition.js:986",
+  "where": "src/09_nutrition.js:988",
   "n": 1
  },
  {
@@ -39762,7 +39762,7 @@
   "k": "calories estimées",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">📷</span><b>Photo du repas</b><small>calories estimées</small></button>",
-  "where": "src/09_nutrition.js:989",
+  "where": "src/09_nutrition.js:991",
   "n": 1
  },
  {
@@ -39770,7 +39770,7 @@
   "k": "Décrire",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">✎</span><b>Décrire</b><small>en une phrase</small></button>",
-  "where": "src/09_nutrition.js:991",
+  "where": "src/09_nutrition.js:993",
   "n": 1
  },
  {
@@ -39778,21 +39778,21 @@
   "k": "en une phrase",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"addbtn\" onClick={}><span className=\"ab-i\">✎</span><b>Décrire</b><small>en une phrase</small></button>",
-  "where": "src/09_nutrition.js:991",
+  "where": "src/09_nutrition.js:993",
   "n": 1
  },
  {
   "h": "a7e47ca4ee",
   "k": "Photo, description et lecture d'étiquette demandent d'ouvrir l'application connecté à ton compte Claude.",
   "kind": "string",
-  "where": "src/09_nutrition.js:994",
+  "where": "src/09_nutrition.js:996",
   "n": 1
  },
  {
   "h": "ded73460a1",
   "k": "Ton coach a désactivé le coach IA.",
   "kind": "string",
-  "where": "src/09_nutrition.js:994",
+  "where": "src/09_nutrition.js:996",
   "n": 1
  },
  {
@@ -39800,28 +39800,28 @@
   "k": "Supprimer",
   "kind": "text",
   "ctx": "<div key={} className=\"meal\"> <div className=\"meal-h\"><b>{}</b>{}<button type=\"button\" className=\"linkbtn\" onClick={}>Modifier</button><button type=\"button\" className=\"linkbtn\" onClick={}>Supprimer</button></div> <p className=\"muted small\">{}{}</p> {}</div>",
-  "where": "src/09_nutrition.js:996",
+  "where": "src/09_nutrition.js:998",
   "n": 3
  },
  {
   "h": "cb87ac824c",
   "k": "— {} kcal · P {} g",
   "kind": "pattern",
-  "where": "src/09_nutrition.js:998",
+  "where": "src/09_nutrition.js:1000",
   "n": 1
  },
  {
   "h": "0ea3a3c09e",
   "k": "Prends ton repas en photo, scanne un produit ou décris-le.",
   "kind": "string",
-  "where": "src/09_nutrition.js:999",
+  "where": "src/09_nutrition.js:1001",
   "n": 1
  },
  {
   "h": "f60f97d3fd",
   "k": "Scanne un produit ou ajoute tes aliments en quelques secondes.",
   "kind": "string",
-  "where": "src/09_nutrition.js:999",
+  "where": "src/09_nutrition.js:1001",
   "n": 1
  },
  {
@@ -39829,7 +39829,7 @@
   "k": "Aucun repas noté",
   "kind": "attr",
   "ctx": "<{} title=\"Aucun repas noté\" text={} />",
-  "where": "src/09_nutrition.js:999",
+  "where": "src/09_nutrition.js:1001",
   "n": 1
  },
  {
@@ -39837,7 +39837,7 @@
   "k": "7 derniers jours",
   "kind": "attr",
   "ctx": "<{} title=\"7 derniers jours\" sub=\"Calories notées par jour ; le trait indique ta cible\"><{} data={} unit=\"kcal\" target={} /></{}>",
-  "where": "src/09_nutrition.js:1002",
+  "where": "src/09_nutrition.js:1005",
   "n": 1
  },
  {
@@ -39845,21 +39845,21 @@
   "k": "Calories notées par jour ; le trait indique ta cible",
   "kind": "attr",
   "ctx": "<{} title=\"7 derniers jours\" sub=\"Calories notées par jour ; le trait indique ta cible\"><{} data={} unit=\"kcal\" target={} /></{}>",
-  "where": "src/09_nutrition.js:1002",
+  "where": "src/09_nutrition.js:1005",
   "n": 1
  },
  {
   "h": "981da77455",
   "k": "Décrire un repas",
   "kind": "string",
-  "where": "src/09_nutrition.js:1004",
+  "where": "src/09_nutrition.js:1008",
   "n": 1
  },
  {
   "h": "9c78b18608",
   "k": "Saisir un repas",
   "kind": "string",
-  "where": "src/09_nutrition.js:1004",
+  "where": "src/09_nutrition.js:1008",
   "n": 1
  },
  {
@@ -39867,7 +39867,7 @@
   "k": "Fixe ton objectif nutrition",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"srow\" onClick={}><span className=\"srow-id\">🍽</span><span className=\"srow-t\"><b>Fixe ton objectif nutrition</b><span className=\"muted small\">Calories, protéines et pas calculés pour toi en 1 minute</span></span><span className=\"srow-s\">›</span></button>",
-  "where": "src/09_nutrition.js:1016",
+  "where": "src/09_nutrition.js:1020",
   "n": 1
  },
  {
@@ -39875,7 +39875,7 @@
   "k": "Calories, protéines et pas calculés pour toi en 1 minute",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"srow\" onClick={}><span className=\"srow-id\">🍽</span><span className=\"srow-t\"><b>Fixe ton objectif nutrition</b><span className=\"muted small\">Calories, protéines et pas calculés pour toi en 1 minute</span></span><span className=\"srow-s\">›</span></button>",
-  "where": "src/09_nutrition.js:1016",
+  "where": "src/09_nutrition.js:1020",
   "n": 1
  },
  {
@@ -39883,7 +39883,7 @@
   "k": "Nutrition du jour",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"nutri-mini\" onClick={}> <div className=\"nm-h\"><b>Nutrition du jour</b><span className=\"muted small\">{} noté{}</span></div> {} <span className=\"small\">Eau : {} / {} L</span> {} </button>",
-  "where": "src/09_nutrition.js:1022",
+  "where": "src/09_nutrition.js:1026",
   "n": 1
  },
  {
@@ -39891,7 +39891,7 @@
   "k": "noté",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"nutri-mini\" onClick={}> <div className=\"nm-h\"><b>Nutrition du jour</b><span className=\"muted small\">{} noté{}</span></div> {} <span className=\"small\">Eau : {} / {} L</span> {} </button>",
-  "where": "src/09_nutrition.js:1022",
+  "where": "src/09_nutrition.js:1026",
   "n": 1
  },
  {
@@ -39899,21 +39899,21 @@
   "k": "Eau :",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"nutri-mini\" onClick={}> <div className=\"nm-h\"><b>Nutrition du jour</b><span className=\"muted small\">{} noté{}</span></div> {} <span className=\"small\">Eau : {} / {} L</span> {} </button>",
-  "where": "src/09_nutrition.js:1022",
+  "where": "src/09_nutrition.js:1026",
   "n": 1
  },
  {
   "h": "acf90a5a88",
   "k": "La recette du moment",
   "kind": "string",
-  "where": "src/09_nutrition.js:1024",
+  "where": "src/09_nutrition.js:1028",
   "n": 1
  },
  {
   "h": "a84ddc79ae",
   "k": "Recette de la semaine",
   "kind": "string",
-  "where": "src/09_nutrition.js:1024",
+  "where": "src/09_nutrition.js:1028",
   "n": 2
  },
  {
@@ -39921,35 +39921,35 @@
   "k": "Ajoute tes repas pour un retour sur l'équilibre de ton assiette.",
   "kind": "text",
   "ctx": "<span className=\"small\">Ajoute tes repas pour un retour sur l'équilibre de ton assiette.</span>",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
   "h": "39c89e475c",
   "k": "activité)",
   "kind": "string",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
   "h": "8d0e0d1e45",
   "k": "(+{} activité)",
   "kind": "pattern",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
   "h": "66d428c3d3",
   "k": "· dépense",
   "kind": "string",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
   "h": "634abd5c65",
   "k": "· dépense {} kcal",
   "kind": "pattern",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
@@ -39957,7 +39957,7 @@
   "k": "· protéines",
   "kind": "text",
   "ctx": "<{} value={} /><span className=\"small\">{} / {} kcal{} · protéines {} / {} g{}</span>",
-  "where": "src/09_nutrition.js:1026",
+  "where": "src/09_nutrition.js:1030",
   "n": 1
  },
  {
@@ -60381,266 +60381,287 @@
   "h": "321e596d70",
   "k": "Dès",
   "kind": "string",
-  "where": "src/site/11_site.js:246",
+  "where": "src/site/11_site.js:249",
+  "n": 2
+ },
+ {
+  "h": "76655f7c26",
+  "k": "la nutrition seule,",
+  "kind": "string",
+  "where": "src/site/11_site.js:249",
+  "n": 1
+ },
+ {
+  "h": "61bf5ad3bf",
+  "k": "avec le programme · paiement unique, sans abonnement · droit de rétractation de 14 jours",
+  "kind": "string",
+  "where": "src/site/11_site.js:249",
+  "n": 1
+ },
+ {
+  "h": "156780fb17",
+  "k": "Dès {} la nutrition seule, {} avec le programme · paiement unique, sans abonnement · droit de rétractation de 14 jours",
+  "kind": "pattern",
+  "where": "src/site/11_site.js:249",
   "n": 1
  },
  {
   "h": "6aa11179d6",
   "k": "· paiement unique, sans abonnement · droit de rétractation de 14 jours",
   "kind": "string",
-  "where": "src/site/11_site.js:246",
+  "where": "src/site/11_site.js:250",
   "n": 1
  },
  {
   "h": "0c01b3a907",
   "k": "Dès {} · paiement unique, sans abonnement · droit de rétractation de 14 jours",
   "kind": "pattern",
-  "where": "src/site/11_site.js:246",
+  "where": "src/site/11_site.js:250",
   "n": 1
  },
  {
   "h": "d313d327d8",
   "k": ", pour les",
   "kind": "string",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "16d8649084",
   "k": "premiers clients",
   "kind": "string",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "4f90fe59ba",
   "k": ", pour les {} premiers clients",
   "kind": "pattern",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "c6fb304398",
   "k": ", jusqu'au",
   "kind": "string",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "727b5fba92",
   "k": ", jusqu'au {}",
   "kind": "pattern",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "870bec9d11",
   "k": "Code {} : −{} % sur ta première commande{}.",
   "kind": "pattern",
-  "where": "src/site/11_site.js:249",
+  "where": "src/site/11_site.js:254",
   "n": 1
  },
  {
   "h": "69ea72dbeb",
   "k": "Avec le coach IA",
   "kind": "string",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 1
  },
  {
   "h": "b6c41d7a8d",
   "k": "Nutrition seule",
   "kind": "string",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 2
  },
  {
   "h": "71cdd4c579",
   "k": "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme.",
   "kind": "string",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 1
  },
  {
   "h": "bcb24af9ca",
   "k": "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme. {}",
   "kind": "pattern",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 1
  },
  {
   "h": "58d6d46d3d",
   "k": "Objectif calculé, journal des repas, plats types, scan des produits et recettes, sans programme d'entraînement ni coach IA.",
   "kind": "string",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 1
  },
  {
   "h": "74f6930ddc",
   "k": "Sans coach IA.",
   "kind": "string",
-  "where": "src/site/11_site.js:260",
+  "where": "src/site/11_site.js:265",
   "n": 1
  },
  {
   "h": "5c94f213a5",
   "k": "soit {}/mois",
   "kind": "pattern",
-  "where": "src/site/11_site.js:261",
+  "where": "src/site/11_site.js:266",
   "n": 1
  },
  {
   "h": "dbeb19eae6",
   "k": "Je peux essayer avant de payer ?",
   "kind": "string",
-  "where": "src/site/11_site.js:267",
+  "where": "src/site/11_site.js:272",
   "n": 1
  },
  {
   "h": "e140a26dce",
   "k": "Oui : le bouton « Essayer 7 jours gratuitement » en haut de cette page ouvre 7 jours avec le coach IA, sans paiement ni carte bancaire. L'essai ne devient jamais une commande payante : il faut une nouvelle commande de ta part.",
   "kind": "string",
-  "where": "src/site/11_site.js:268",
+  "where": "src/site/11_site.js:273",
   "n": 1
  },
  {
   "h": "2e61572817",
   "k": "Est-ce un abonnement ?",
   "kind": "string",
-  "where": "src/site/11_site.js:269",
+  "where": "src/site/11_site.js:274",
   "n": 1
  },
  {
   "h": "0916a255b2",
   "k": "Non. Chaque formule se paie une seule fois, pour 1, 3, 6 ou 12 mois, sans renouvellement automatique : rien ne t'est prélevé à la fin de ta période.",
   "kind": "string",
-  "where": "src/site/11_site.js:270",
+  "where": "src/site/11_site.js:275",
   "n": 1
  },
  {
   "h": "4a38a11d8d",
   "k": "Je peux changer d'avis après avoir commandé ?",
   "kind": "string",
-  "where": "src/site/11_site.js:271",
+  "where": "src/site/11_site.js:276",
   "n": 1
  },
  {
   "h": "3b89b9f93f",
   "k": "Oui : tu as 14 jours à compter de ta commande pour te rétracter, sans motif, depuis « Mes commandes » ou par e-mail. Si tu as demandé à commencer tout de suite, tu paies seulement la part du service déjà fournie et le reste t'est remboursé.",
   "kind": "string",
-  "where": "src/site/11_site.js:272",
+  "where": "src/site/11_site.js:277",
   "n": 1
  },
  {
   "h": "f9e5c2b42a",
   "k": "Il me faut une salle et du matériel ?",
   "kind": "string",
-  "where": "src/site/11_site.js:273",
+  "where": "src/site/11_site.js:278",
   "n": 1
  },
  {
   "h": "91c0a32c91",
   "k": "Non. Tu indiques ce que tu as (rien du tout, quelques haltères, une salle complète) et chaque exercice impossible est remplacé par un équivalent qui travaille la même chose. Les séances à la maison sans matériel sont prévues.",
   "kind": "string",
-  "where": "src/site/11_site.js:274",
+  "where": "src/site/11_site.js:279",
   "n": 1
  },
  {
   "h": "6cae9d2aea",
   "k": "Et si je suis débutant, ou déjà très entraîné ?",
   "kind": "string",
-  "where": "src/site/11_site.js:275",
+  "where": "src/site/11_site.js:280",
   "n": 1
  },
  {
   "h": "582a007160",
   "k": "Le questionnaire d'inscription te place sur l'un des quatre profils — Reprise, Sportif, Performance ou Haut niveau — qui règlent les charges, le volume et la récupération. Les mots suivent aussi : explications simples pour un débutant, langage de préparateur pour un athlète confirmé.",
   "kind": "string",
-  "where": "src/site/11_site.js:276",
+  "where": "src/site/11_site.js:281",
   "n": 1
  },
  {
   "h": "e566300d39",
   "k": "Je reviens d'une blessure, c'est pour moi ?",
   "kind": "string",
-  "where": "src/site/11_site.js:277",
+  "where": "src/site/11_site.js:282",
   "n": 1
  },
  {
   "h": "6817b8d35a",
   "k": "Oui, si ta rééducation est terminée et que ton médecin ou ton kiné t'a donné son accord pour reprendre. Le programme « Retour à la course après blessure » avance par étapes : marche et course en alternance, course continue, puis retour aux appuis. Une douleur inhabituelle pendant une séance : tu t'arrêtes et tu en parles à ton médecin ou à ton kiné. L'application ne remplace pas ta rééducation et ne pose aucun diagnostic.",
   "kind": "string",
-  "where": "src/site/11_site.js:278",
+  "where": "src/site/11_site.js:283",
   "n": 1
  },
  {
   "h": "018200c50c",
   "k": "En quelle langue ?",
   "kind": "string",
-  "where": "src/site/11_site.js:279",
+  "where": "src/site/11_site.js:284",
   "n": 1
  },
  {
   "h": "3550ecca27",
   "k": "Français, anglais ou espagnol, au choix en haut de la page et modifiable à tout moment. Pour les textes juridiques, seule la version française fait foi.",
   "kind": "string",
-  "where": "src/site/11_site.js:280",
+  "where": "src/site/11_site.js:285",
   "n": 1
  },
  {
   "h": "e12110f53f",
   "k": "Choisis ton objectif",
   "kind": "string",
-  "where": "src/site/11_site.js:282",
+  "where": "src/site/11_site.js:287",
   "n": 1
  },
  {
   "h": "43131584c8",
   "k": "8 programmes : perte de poids, muscle, force, vitesse, sports collectifs, remise en forme, course, retour après blessure.",
   "kind": "string",
-  "where": "src/site/11_site.js:282",
+  "where": "src/site/11_site.js:287",
   "n": 1
  },
  {
   "h": "b2110a3147",
   "k": "Ton plan sur mesure",
   "kind": "string",
-  "where": "src/site/11_site.js:283",
+  "where": "src/site/11_site.js:288",
   "n": 1
  },
  {
   "h": "d24627bc02",
   "k": "Profil Reprise, Sportif, Performance ou Haut niveau : charges, tempo, récupération et prévention adaptés. Formule de 1 à 12 mois, payée une fois, sans abonnement.",
   "kind": "string",
-  "where": "src/site/11_site.js:283",
+  "where": "src/site/11_site.js:288",
   "n": 1
  },
  {
   "h": "078a139e35",
   "k": "Tes séances, guidées",
   "kind": "string",
-  "where": "src/site/11_site.js:284",
+  "where": "src/site/11_site.js:289",
   "n": 1
  },
  {
   "h": "36246ae0a6",
   "k": "La dose de la semaine, chaque mouvement animé, tes charges de la dernière fois. En plus : séances flash à la maison, récupération, recettes et santé au quotidien.",
   "kind": "string",
-  "where": "src/site/11_site.js:284",
+  "where": "src/site/11_site.js:289",
   "n": 1
  },
  {
   "h": "90e647f02f",
   "k": "Tes progrès, visibles",
   "kind": "string",
-  "where": "src/site/11_site.js:285",
+  "where": "src/site/11_site.js:290",
   "n": 1
  },
  {
   "h": "202228c772",
   "k": "Tests toutes les 4 semaines, courbes, nutrition, badges et ta carte athlète qui évolue.",
   "kind": "string",
-  "where": "src/site/11_site.js:285",
+  "where": "src/site/11_site.js:290",
   "n": 1
  },
  {
@@ -60648,7 +60669,7 @@
   "k": "Antoine Limousi · préparateur physique",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60656,7 +60677,7 @@
   "k": "Des programmes construits par un préparateur physique de haut niveau (UBB Sevens champion de France, Girondins de Bordeaux, CREPS de Bordeaux, bobsleigh), et un suivi chaque semaine, où que tu t'entraînes.",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60664,7 +60685,7 @@
   "k": "Me contacter",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60672,7 +60693,7 @@
   "k": "Ta carte athlète évolue avec tes séances, tes bilans et tes tests.",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60680,7 +60701,7 @@
   "k": "Comment ça marche",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60688,7 +60709,7 @@
   "k": "Les programmes",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60696,7 +60717,7 @@
   "k": "Les formules",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60704,7 +60725,7 @@
   "k": ". Toutes les formules : paiement unique pour 1, 3, 6 ou 12 mois, sans abonnement ni renouvellement automatique. Droit de rétractation de 14 jours (voir les conditions de vente).",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60712,7 +60733,7 @@
   "k": "Questions fréquentes",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60720,7 +60741,7 @@
   "k": "Une autre question ?",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60728,7 +60749,7 @@
   "k": "Écris-moi",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60736,7 +60757,7 @@
   "k": ", ou lis les conditions de vente en bas de page.",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60744,7 +60765,7 @@
   "k": "Prêt à commencer ?",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60752,7 +60773,7 @@
   "k": "Crée ton compte, choisis ton objectif et ton profil : ton programme démarre dès ton paiement ou avec ton code d'essai.",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60760,7 +60781,7 @@
   "k": "Une question ? Me contacter",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60768,7 +60789,7 @@
   "k": "Bordeaux Métropole",
   "kind": "attr",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60776,7 +60797,7 @@
   "k": "Contact",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60784,7 +60805,7 @@
   "k": "Résilier votre contrat",
   "kind": "text",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 2
  },
  {
@@ -60792,7 +60813,7 @@
   "k": "Offre club : demander un devis",
   "kind": "attr",
   "ctx": "<div className=\"landing\"> <{} /> <header className=\"l-top\"><{} sub=\"Préparation physique en ligne\" /><div className=\"btnrow\"><{} compact id=\"lang-accueil\" /><{} kind=\"quiet\" small onClick={}>Connexion</{}><span className=\"l-top-cta\"><{} small onClick={}>Commencer</{}></span></div></header> {} <section className=\"l-hero\"> <div className=\"stack\"> <div className=\"eyebrow\">Antoine Limousi · préparateu",
-  "where": "src/site/11_site.js:286",
+  "where": "src/site/11_site.js:291",
   "n": 1
  },
  {
@@ -60800,7 +60821,7 @@
   "k": "Crée ton compte : ton accès offert sera appliqué à la dernière étape.",
   "kind": "text",
   "ctx": "<div className=\"alert okb\"><div><b>Code {}</b><p>Crée ton compte : ton accès offert sera appliqué à la dernière étape.</p></div><{} small onClick={}>J'en profite</{}></div>",
-  "where": "src/site/11_site.js:289",
+  "where": "src/site/11_site.js:294",
   "n": 1
  },
  {
@@ -60808,7 +60829,7 @@
   "k": "J'en profite",
   "kind": "text",
   "ctx": "<div className=\"alert okb\"><div><b>Code {}</b><p>Crée ton compte : ton accès offert sera appliqué à la dernière étape.</p></div><{} small onClick={}>J'en profite</{}></div>",
-  "where": "src/site/11_site.js:289",
+  "where": "src/site/11_site.js:294",
   "n": 1
  },
  {
@@ -60816,7 +60837,7 @@
   "k": "Essayer 7 jours gratuitement",
   "kind": "text",
   "ctx": "<{} onClick={}>Essayer 7 jours gratuitement</{}>",
-  "where": "src/site/11_site.js:295",
+  "where": "src/site/11_site.js:300",
   "n": 2
  },
  {
@@ -60824,7 +60845,7 @@
   "k": "Tu entraînes une équipe ? Voir l'offre club",
   "kind": "text",
   "ctx": "<p className=\"small\"><button type=\"button\" className=\"linkbtn l-toclub\" onClick={}>Tu entraînes une équipe ? Voir l'offre club</button></p>",
-  "where": "src/site/11_site.js:298",
+  "where": "src/site/11_site.js:303",
   "n": 1
  },
  {
@@ -60832,7 +60853,7 @@
   "k": "· 12 semaines",
   "kind": "text",
   "ctx": "<div key={} className=\"pcard\"><b>{}</b><span>{}</span><small>{} · 12 semaines</small></div>",
-  "where": "src/site/11_site.js:305",
+  "where": "src/site/11_site.js:310",
   "n": 1
  },
  {
@@ -60840,7 +60861,7 @@
   "k": "Autonomie",
   "kind": "text",
   "ctx": "<div className=\"card l-offer l-auto\"><h3>Autonomie</h3> <p className=\"small\">Tous les programmes et les profils, des séances qui s'ajustent toutes seules à tes résultats, les tests, les séances terrain, flash et récup, la santé au quotidien et la nutrition complète. Rien à attendre de personne : tu avances à ton rythme.</p> {} {}</div>",
-  "where": "src/site/11_site.js:306",
+  "where": "src/site/11_site.js:311",
   "n": 3
  },
  {
@@ -60848,14 +60869,14 @@
   "k": "Tous les programmes et les profils, des séances qui s'ajustent toutes seules à tes résultats, les tests, les séances terrain, flash et récup, la santé au quotidien et la nutrition complète. Rien à attendre de personne : tu avances à ton rythme.",
   "kind": "text",
   "ctx": "<div className=\"card l-offer l-auto\"><h3>Autonomie</h3> <p className=\"small\">Tous les programmes et les profils, des séances qui s'ajustent toutes seules à tes résultats, les tests, les séances terrain, flash et récup, la santé au quotidien et la nutrition complète. Rien à attendre de personne : tu avances à ton rythme.</p> {} {}</div>",
-  "where": "src/site/11_site.js:306",
+  "where": "src/site/11_site.js:311",
   "n": 1
  },
  {
   "h": "c5d9ec787d",
   "k": "Programme + nutrition",
   "kind": "string",
-  "where": "src/site/11_site.js:308",
+  "where": "src/site/11_site.js:313",
   "n": 1
  },
  {
@@ -60863,28 +60884,28 @@
   "k": "Essai gratuit de 7 jours avec le coach IA, sans paiement",
   "kind": "text",
   "ctx": "<button type=\"button\" className=\"linkbtn\" onClick={}>Essai gratuit de 7 jours avec le coach IA, sans paiement</button>",
-  "where": "src/site/11_site.js:309",
+  "where": "src/site/11_site.js:314",
   "n": 1
  },
  {
   "h": "d13f79ef62",
   "k": "Complet pour le moment : écris-moi pour être prévenu d'une place.",
   "kind": "string",
-  "where": "src/site/11_site.js:311",
+  "where": "src/site/11_site.js:316",
   "n": 1
  },
  {
   "h": "26214931c2",
   "k": "seulement, pour garder du temps pour chacun.",
   "kind": "string",
-  "where": "src/site/11_site.js:311",
+  "where": "src/site/11_site.js:316",
   "n": 1
  },
  {
   "h": "f940622520",
   "k": "{} seulement, pour garder du temps pour chacun.",
   "kind": "pattern",
-  "where": "src/site/11_site.js:311",
+  "where": "src/site/11_site.js:316",
   "n": 1
  },
  {
@@ -60892,7 +60913,7 @@
   "k": "Instagram :",
   "kind": "text",
   "ctx": "<div className=\"small muted\">Instagram : {}</div>",
-  "where": "src/site/11_site.js:322",
+  "where": "src/site/11_site.js:327",
   "n": 1
  },
  {
@@ -60900,7 +60921,7 @@
   "k": "Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p className=\"small\">Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.</p> <div className=\"btnrow\"><{} onClick={}>Créer mon compte et t'écrire</{}><{} kind=\"ghost\" onClick={}>J'ai déjà un compte</{",
-  "where": "src/site/11_site.js:324",
+  "where": "src/site/11_site.js:329",
   "n": 1
  },
  {
@@ -60908,7 +60929,7 @@
   "k": "Créer mon compte et t'écrire",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p className=\"small\">Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.</p> <div className=\"btnrow\"><{} onClick={}>Créer mon compte et t'écrire</{}><{} kind=\"ghost\" onClick={}>J'ai déjà un compte</{",
-  "where": "src/site/11_site.js:324",
+  "where": "src/site/11_site.js:329",
   "n": 1
  },
  {
@@ -60916,7 +60937,7 @@
   "k": "J'ai déjà un compte",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p className=\"small\">Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.</p> <div className=\"btnrow\"><{} onClick={}>Créer mon compte et t'écrire</{}><{} kind=\"ghost\" onClick={}>J'ai déjà un compte</{",
-  "where": "src/site/11_site.js:324",
+  "where": "src/site/11_site.js:329",
   "n": 2
  },
  {
@@ -60924,14 +60945,14 @@
   "k": "Tu peux aussi m'écrire sur Instagram :",
   "kind": "text",
   "ctx": "<p className=\"muted small\">Tu peux aussi m'écrire sur Instagram :</p><{} coach={} />",
-  "where": "src/site/11_site.js:327",
+  "where": "src/site/11_site.js:332",
   "n": 1
  },
  {
   "h": "a33c58f5ec",
   "k": "Connexion",
   "kind": "string",
-  "where": "src/site/11_site.js:330",
+  "where": "src/site/11_site.js:335",
   "n": 2
  }
 ]

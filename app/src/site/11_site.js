@@ -243,6 +243,13 @@ function Landing() {
   /* « Dès … » : le prix d'entrée d'un programme (la Nutrition seule n'en a pas) */
   const heroPrices = offers.filter((o) => !o.nut).map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
   const heroPrice = heroPrices.length ? Math.min(...heroPrices.map(Number)) : null;
+  const heroLine = heroPrice != null ? html`<p className="small muted">${"Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours"}</p>` : null;
+  /* code pionniers : la limite est réelle (date et nombre d'utilisations, conditions de vente, article 6), aucun compte à rebours */
+  const pio = pionniersLive(settings);
+  const pioLine = pio ? html`<p className="small gold-t l-pio">${"Code " + pio.code + " : −" + Math.round(pio.pct) + " % sur ta première commande" + (Number(pio.max) > 1 ? ", pour les " + Math.round(pio.max) + " premiers clients" : "") + (pio.untilMs ? ", jusqu'au " + fmtDY(isoOf(new Date(pio.untilMs))) : "") + "."}</p>` : null;
+  const toClubs = () => { const el = document.getElementById("clubs"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  /* lien des messages envoyés aux clubs (#offre-club) : on arrive sur l'offre, sans ouvrir le formulaire de devis */
+  useEffect(() => { if ((location.hash || "") !== "#offre-club") return undefined; const t = setTimeout(toClubs, 350); return () => clearTimeout(t); }, [settings]);
   const sm = (settings && settings.surmesure) || {};
   /* essai gratuit de 7 jours : un code public créé dans l'espace coach (Codes & essais), appliqué à la fin de l'inscription */
   const essai = settings && settings.essai && settings.essai.on && settings.essai.code ? settings.essai : null;
@@ -253,6 +260,23 @@ function Landing() {
   const subN = { ia: "Avec le coach IA", nut: "Nutrition seule" }, subD = (o) => (o.id === "ia" ? "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme. " + aiLimitTxt(settings, o.id) : o.id === "nut" ? "Objectif calculé, journal des repas, plats types, scan des produits et recettes, sans programme d'entraînement ni coach IA." : "Sans coach IA.");
   const prices = (o) => html`<div className="l-prices">${DURS.map((d) => { const v = offerPrice(settings, o.id, d.w); return html`<div key=${d.w}><b>${eur2(v)}</b><small>${d.n}</small>${isLongW(d.w) && v ? html`<small>${"soit " + eur(Math.round(v / monthsOfW(d.w))) + "/mois"}</small>` : null}</div>`; })}</div>`;
   const coach = (settings && settings.coach) || {};
+  /* Questions fréquentes : réponses tirées des conditions de vente (articles 2, 6, 7 bis et 8 de src/13_acces.js) et de
+     l'application. Aucun prix écrit ici : la ligne de réassurance du haut s'en charge. La question de l'essai
+     n'apparaît que si l'essai gratuit est réellement ouvert, pour ne jamais promettre ce qui n'est pas proposé. */
+  const faq = [
+    essai ? ["Je peux essayer avant de payer ?",
+      "Oui : le bouton « Essayer 7 jours gratuitement » en haut de cette page ouvre 7 jours avec le coach IA, sans paiement ni carte bancaire. L'essai ne devient jamais une commande payante : il faut une nouvelle commande de ta part."] : null,
+    ["Est-ce un abonnement ?",
+      "Non. Chaque formule se paie une seule fois, pour 1, 3, 6 ou 12 mois, sans renouvellement automatique : rien ne t'est prélevé à la fin de ta période."],
+    ["Je peux changer d'avis après avoir commandé ?",
+      "Oui : tu as 14 jours à compter de ta commande pour te rétracter, sans motif, depuis « Mes commandes » ou par e-mail. Si tu as demandé à commencer tout de suite, tu paies seulement la part du service déjà fournie et le reste t'est remboursé."],
+    ["Il me faut une salle et du matériel ?",
+      "Non. Tu indiques ce que tu as (rien du tout, quelques haltères, une salle complète) et chaque exercice impossible est remplacé par un équivalent qui travaille la même chose. Les séances à la maison sans matériel sont prévues."],
+    ["Et si je suis débutant, ou déjà très entraîné ?",
+      "Le questionnaire d'inscription te place sur l'un des quatre profils — Reprise, Sportif, Performance ou Haut niveau — qui règlent les charges, le volume et la récupération. Les mots suivent aussi : explications simples pour un débutant, langage de préparateur pour un athlète confirmé."],
+    ["En quelle langue ?",
+      "Français, anglais ou espagnol, au choix en haut de la page et modifiable à tout moment. Pour les textes juridiques, seule la version française fait foi."],
+  ].filter(Boolean);
   const steps = [["Choisis ton objectif", "8 programmes : perte de poids, muscle, force, vitesse, sports collectifs, remise en forme, course, retour après blessure."],
     ["Ton plan sur mesure", "Profil Reprise, Sportif, Performance ou Haut niveau : charges, tempo, récupération et prévention adaptés. Formule de 1 à 12 mois, payée une fois, sans abonnement."],
     ["Tes séances, guidées", "La dose de la semaine, chaque mouvement animé, tes charges de la dernière fois. En plus : séances flash à la maison, récupération, recettes et santé au quotidien."],
@@ -267,7 +291,9 @@ function Landing() {
         <h1>Ton programme, tes séances et tes progrès au même endroit.</h1>
         <p className="muted">Des programmes construits par un préparateur physique de haut niveau (UBB Sevens champion de France, Girondins de Bordeaux, CREPS de Bordeaux, bobsleigh), et un suivi chaque semaine, où que tu t'entraînes.</p>
         <div className="btnrow">${essai ? html`<${Btn} onClick=${tryIt}>Essayer 7 jours gratuitement</${Btn}>` : null}<${Btn} kind=${essai ? "ghost" : undefined} onClick=${() => setAuth("signup")}>Créer mon compte</${Btn}><${Btn} kind="ghost" onClick=${() => setAuth("login")}>J'ai déjà un compte</${Btn}><${Btn} kind="ghost" onClick=${() => setContact(true)}>Me contacter</${Btn}></div>
-        ${heroPrice != null ? html`<p className="small muted">${"Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours"}</p>` : null}
+        ${heroLine}
+        ${pioLine}
+        ${clubOn(settings) ? html`<p className="small"><button type="button" className="linkbtn l-toclub" onClick=${toClubs}>Tu entraînes une équipe ? Voir l'offre club</button></p>` : null}
         <${InstallButton} />
       </div>
       <div className="l-card"><${AthleteCard} data=${demo} stats=${cardStats(demo, demo.plan, dprog, {})} size=${260} idp="l" /><p className="muted small center">Ta carte athlète évolue avec tes séances, tes bilans et tes tests.</p></div>
@@ -286,7 +312,10 @@ function Landing() {
       <p className="muted small">${tvaLine(settings)}. Toutes les formules : paiement unique pour 1, 3, 6 ou 12 mois, sans abonnement ni renouvellement automatique. Droit de rétractation de 14 jours (voir les conditions de vente).</p></section>
     <${ClubSection} settings=${settings} onDevis=${() => setClub(true)} />
     <${PartenaireSection} settings=${settings} />
-    <section className="l-sec l-cta"><h2>Prêt à commencer ?</h2><p className="muted">Crée ton compte, choisis ton objectif et ton profil : ton programme démarre dès ton paiement ou avec ton code d'essai.</p><div className="btnrow center"><${Btn} onClick=${() => setAuth("signup")}>Créer mon compte</${Btn}><${Btn} kind="ghost" onClick=${() => setContact(true)}>Une question ? Me contacter</${Btn}></div></section>
+    <section className="l-sec"><h2>Questions fréquentes</h2><div className="stack">
+      ${faq.map(([q, a], i) => html`<details key=${i}><summary>${q}</summary><p className="small muted">${a}</p></details>`)}
+      <p className="muted small">Une autre question ? <button type="button" className="linkbtn" onClick=${() => setContact(true)}>Écris-moi</button>, ou lis les conditions de vente en bas de page.</p></div></section>
+    <section className="l-sec l-cta"><h2>Prêt à commencer ?</h2><p className="muted">Crée ton compte, choisis ton objectif et ton profil : ton programme démarre dès ton paiement ou avec ton code d'essai.</p><div className="btnrow center">${essai ? html`<${Btn} onClick=${tryIt}>Essayer 7 jours gratuitement</${Btn}>` : null}<${Btn} kind=${essai ? "ghost" : undefined} onClick=${() => setAuth("signup")}>Créer mon compte</${Btn}><${Btn} kind="ghost" onClick=${() => setContact(true)}>Une question ? Me contacter</${Btn}></div>${heroLine}${pioLine}</section>
     <footer className="l-foot"><${Brand} sub="Bordeaux Métropole" />
       ${coach.instagram ? html`<div className="small muted">Instagram : ${coach.instagram}</div>` : null}
       <div className="btnrow"><button type="button" className="linkbtn" onClick=${() => setContact(true)}>Contact</button><button type="button" className="linkbtn" onClick=${() => setLegal("cgv")}>Conditions de vente</button><button type="button" className="linkbtn" onClick=${() => setLegal("confidentialite")}>Confidentialité</button><button type="button" className="linkbtn" onClick=${() => setLegal("mentions")}>Mentions légales</button><button type="button" className="linkbtn" onClick=${() => setCancel(true)}>Résilier votre contrat</button></div></footer>

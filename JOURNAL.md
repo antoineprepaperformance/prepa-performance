@@ -3,6 +3,16 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 28 décembre 2026 (suite) · les séances d'un club en PowerPoint, à ses couleurs
+
+- **Demande d'Antoine**, avec sa feuille de séance comme modèle : que l'entraîneur d'un club télécharge lui-même ses séances en PowerPoint, aux couleurs et avec le logo de son club. Une page à afficher par séance (bandeau durée, contact, ressources, thème ; tableau heure, durée, combat, contenus, dispositif, pauses boisson ; deux équipes), puis le détail des exercices.
+- **Où** : fiche du club dans l'espace coach (Antoine y met le logo une fois, « Enregistrer pour le club »), et carte « Ta saison d'équipe » de l'entraîneur, bouton « Séances en PowerPoint ». Au choix : la prochaine séance ou un cycle entier.
+- **Comment** : le fichier est fabriqué dans le navigateur (`app/src/39_seance_pptx.js`), sans bibliothèque ajoutée ni service extérieur. Les deux couleurs sont lues dans le logo ; la couleur du texte s'adapte pour rester lisible. Tout suit le thème du fichier : on change une couleur dans PowerPoint, tout suit.
+- **Données** : le logo et les couleurs sont dans la fiche du club (`clubs/{id}.visuel`), déjà lisible par ses membres et modifiable par Antoine seul : **`firestore.rules` ne change pas**. Si l'entraîneur choisit d'autres couleurs, elles restent sur son appareil. Les cases des équipes sont vides : aucun nom de joueur ne passe par l'application.
+- **Horaires arrondis** à 5 minutes sur la feuille, avec une minute de boisson entre deux blocs ; le minuteur garde les durées exactes.
+- Conditions de vente (article 2 bis) et liste de l'offre club alignées. Textes traduits en anglais et en espagnol ; le contenu du PowerPoint reste en français, comme les séances.
+- Tests : `e2e_equipe.py` ouvre le fichier produit et vérifie ses pages, ses couleurs, l'absence de prénom, et l'écran de l'entraîneur.
+
 ## 28 décembre 2026 · une seule mise à jour pour lancer janvier, et l'accueil qui oriente mieux
 
 - **Une seule pull request au lieu de trois.** Les branches `maj/2026-12-08` (articles, handball, questions fréquentes) et `maj/2026-12-16-offres` (contrôles des offres, `VENTE.md`, deux correctifs de l'espace coach) entraient en conflit entre elles dès que l'une était fusionnée. Elles sont réunies ici, `docs/` reconstruit une fois. La n° 58 (Nutrition seule) reste à part, exprès : elle demande trois gestes à la main (règles Firestore, relais, liens Stripe), celle-ci n'en demande aucun.

@@ -449,6 +449,7 @@ function EquipeScreen({ db, rows, openClient }) {
         ${c.demandes ? html`<p className="small"><b>Demandes du club :</b> ${c.demandes}</p>` : null}
         <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setVue({ kind: "nouveau", id: c.id })} disabled=${busy}>Changer l'achat, les jours ou les dates</${Btn}><${Btn} small kind="quiet" onClick=${supprimer} disabled=${busy}>Supprimer le club</${Btn}></div>
       </${Card}>
+      <${EqPptx} key=${"px" + c.id} sai=${c} db=${db} coachView=${true} />
       <${Card} title="Ses clients" sub=${mbr.length ? plural(mbr.length, "client rattaché", "clients rattachés") + " à ce club" : "Personne pour l'instant : un joueur est rattaché quand il entre le code du club, ou depuis sa fiche (Sport & terrain)."}>
         ${mbr.length ? html`<ul className="rlist">${mbr.map((r) => html`<li key=${r.cid}><button type="button" className="linkbtn" onClick=${() => openClient && openClient(r.cid)}><b>${r.profile.name || "Client"}</b></button>
           <span className="muted small">${r.profile.clubRole === "entraineur" ? "Entraîneur" : "Joueur"}${r.info && r.info.plan ? " · " + offerName(r.info.plan.offer) : ""}${r.info && r.info.sum && r.info.sum.lastLogAt ? " · dernière séance le " + fmtD(r.info.sum.lastLogAt) : ""}</span></li>`)}</ul>`
@@ -610,11 +611,13 @@ function EqJoueurCard({ data, go, db }) {
   const today = todayISO();
   if (p.clubRole === "entraineur") {
     if (vue === "saison") return html`<${EqSaisonView} sai=${sai} titre=${sai.n} sub=${eqClubSub(sai)} onBack=${() => setVue("")} />`;
+    if (vue === "ppt") return html`<${EqPptx} sai=${sai} onBack=${() => setVue("")} />`;
     const x = eqSeanceAt(sai, today) || eqProchaine(sai, today);
     return html`<${Card} title="Ta saison d'équipe" sub=${sai.n + " · " + plural((sai.seances || []).length, "séance") + " en " + plural(eqCycles(sai).length, "cycle")}
       action=${html`<${Btn} small onClick=${() => setVue("saison")}>Ouvrir la saison</${Btn}>`}>
       ${x ? html`<p className="small"><b>${x.d === today ? "Ce soir" : fmtDY(x.d)}${x.debut ? " · " + x.debut : ""}</b> : ${(x.acts || []).map((a) => a.n).join(" · ")}</p>` : html`<p className="muted small">La saison est terminée : toutes ses séances restent consultables.</p>`}
-      <p className="muted small">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p></${Card}>`;
+      <p className="muted small">Ouvre une séance pour la lancer au minuteur sur le terrain : les activités s'enchaînent avec leurs durées.</p>
+      <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setVue("ppt")}>Séances en PowerPoint</${Btn}></div></${Card}>`;
   }
   const s = eqSeanceAt(sai, today) || null;
   const proch = s ? null : eqProchaine(sai, today);

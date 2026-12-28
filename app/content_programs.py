@@ -532,6 +532,7 @@ CLUB = {
         "Posée sur tes jours d'entraînement, ton horaire et ton jour de match, à partir de ta date de début : la séance de veille de match reste la veille du match.",
         "Chaque séance avec son thème (Modéré, Intense, Vitesse, Volume), ses activités et leurs durées.",
         "Le minuteur qui enchaîne les activités de la séance, sur le terrain, au téléphone.",
+        "Chaque séance en PowerPoint, aux couleurs et avec le logo de ton club, à télécharger et à modifier.",
         "La bibliothèque : exercices animés, fiches terrain par sport et par poste, tests de référence.",
         "Avec l'accès joueurs : chaque joueur voit la séance d'équipe du jour et suit son programme individuel.",
         "Deux codes à distribuer : un pour tes entraîneurs (3 places), un pour tes joueurs si tu prends l'accès joueurs (une place par joueur).",

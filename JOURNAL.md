@@ -13,6 +13,7 @@ on y lit ce qui a déjà été fait et ce qui a été écarté.
 - **Questions fréquentes** : « Je reviens d'une blessure, c'est pour moi ? » (demande du commercial). Le texte a été recalé sur le vrai programme, « Retour à la course après blessure », et sur ses vraies étapes.
 - **Article de la semaine du 28 décembre** (il manquait) : la reprise après une pause courte. Source : Ogasawara R, Yasuda T, Ishii N, Abe T. Eur J Appl Physiol 2013;113(4):975-985 (14 hommes, développé couché, 24 semaines ; trois semaines d'arrêt entre des cycles de six semaines, gains comparables à un entraînement continu).
 - **Pas changé, exprès** : la mention « article 293 B du CGI » des factures. La référence passe au code des impositions sur les biens et services au 1er janvier 2027, mais l'ancienne reste valable jusqu'au 30 juin 2028, et service-public.gouv.fr ne donne pas encore la nouvelle formule.
+- **Piège écrit noir sur blanc dans `MISE_EN_LIGNE.md`** : recoller `firestore.rules` en entier dans Firebase efface l'UID du relais (le fichier contient `RELAIS_UID`), et les paiements Stripe n'ouvrent plus l'accès tout seuls. Toute pull request qui change les règles doit le rappeler, ou donner seulement les mots à ajouter.
 - Tests ajoutés : `e2e_tarifs.py` (montants, liens en double, anciens prix), `e2e_factures.py` (taux), `e2e_site.py`, `e2e_contenu.py`.
 - **Recalé le soir même sur la n° 58**, fusionnée pendant les tests : la formule Nutrition seule profite des mêmes corrections, et `VENTE.md` donne maintenant les 20 liens Stripe.
 

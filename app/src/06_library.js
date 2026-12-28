@@ -300,10 +300,13 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
         <${Field} label="E-mail" id="st-e"><input id="st-e" value=${coach.email} onChange=${(e) => setCoach({ ...coach, email: e.target.value })} /></${Field}></div></div></${Card}>
     <${Card} title="Paiement en ligne" sub="Le client n'a accès au programme qu'après paiement, ou avec un code que tu lui donnes">
       <div className="form">
-        ${(() => { const m = payLiensManquants(settings), orf = payLiensOrphelins(settings); return (m.length || orf.length) ? html`<div className="alert warn"><div>
+        ${(() => { const m = payLiensManquants(settings), orf = payLiensOrphelins(settings), x2 = payLiensDoublons(settings); return (m.length || orf.length || x2.length) ? html`<div className="alert warn"><div>
+          ${x2.length ? html`<b>Même lien collé pour plusieurs formules</b>
+            <p>Un lien Stripe n'a qu'un seul montant : l'une de ces formules se paierait au mauvais prix.</p>
+            <ul className="small">${x2.map((g) => html`<li key=${g[0]}>${g.join(" et ")}</li>`)}</ul>` : null}
           ${m.length ? html`<b>${plural(m.length, "lien de paiement manquant", "liens de paiement manquants")}</b>
             <p>Ces formules n'ont pas de lien Stripe : le client qui les choisit lit « Antoine te contacte pour le paiement » au lieu de payer en ligne.</p>
-            <ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul>` : null}
+            <ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul>` : null}
           ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à aucune formule en vente (restes d'une grille précédente) : " + orf.join(", ")}.</p>` : null}
         </div></div>` : null; })()}
         <${Field} label="Activation après paiement"><${Seg} options=${[{ v: "manuel", n: "Je confirme moi-même" }, ...(window.IS_SITE ? [{ v: "auto", n: "Automatique (relais installé)" }] : [])]} value=${pay.mode} onChange=${(v) => setPay({ ...pay, mode: v })} /></${Field}>
@@ -361,9 +364,9 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
       ${(() => { const e = tarifEcarts(settings); return e.length ? html`<div className="alert warn"><div>
         <b>${plural(e.length, "prix enregistré", "prix enregistrés") + " différent de la grille de référence"}</b>
         <p>Tes prix enregistrés ici l'emportent sur la grille de l'application : tant qu'ils sont là, une mise à jour du code ne change rien à ce que voient tes clients.</p>
-        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur(x.enregistre) + " enregistré, " + eur(x.reference) + " dans la grille de référence"}</li>`)}</ul>
+        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur2(x.enregistre) + " enregistré, " + eur2(x.reference) + " dans la grille de référence"}</li>`)}</ul>
         <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setOffers(tarInit(null))}>Remettre la grille de référence</${Btn}></div>
-        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer.</p></div></div>` : null; })()}
+        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
       <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
         <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
     <${Card} title="Partenariat commercial" sub="Affiché à tes clients sur l'écran Nutrition et sur la page d'accueil. Jamais montré à un client mineur.">

@@ -54,7 +54,7 @@ function payLiensManquants(settings) {
   const liens = (settings && settings.pay && settings.pay.links) || {};
   const vendues = OFFERS.filter((o) => !o.retired);
   const attendus = [];
-  vendues.forEach((o) => DURS.forEach((d, i) => attendus.push({ cle: o.id + "_" + d.w, n: o.n, dur: d.n, prix: o.prix ? o.prix[i] : null })));
+  vendues.forEach((o) => DURS.forEach((d) => attendus.push({ cle: o.id + "_" + d.w, n: o.n, dur: d.n, prix: offerPrice(settings, o.id, d.w) })));
   const remplis = attendus.filter((x) => /^https:\/\//.test(String(liens[x.cle] || "").trim()));
   if (!remplis.length) return [];
   return attendus.filter((x) => !/^https:\/\//.test(String(liens[x.cle] || "").trim()));
@@ -65,6 +65,17 @@ function payLiensOrphelins(settings) {
   const connus = new Set();
   OFFERS.filter((o) => !o.retired).forEach((o) => DURS.forEach((d) => connus.add(o.id + "_" + d.w)));
   return Object.keys(liens).filter((k) => !connus.has(k) && !k.startsWith("lite_") && /^https:\/\//.test(String(liens[k] || "").trim()));
+}
+/* Un même lien Stripe collé dans deux cases : un lien n'a qu'un montant, donc au moins une des deux formules
+   se paierait au mauvais prix. Les restes d'anciennes grilles ne comptent pas (payLiensOrphelins les signale). */
+function payLiensDoublons(settings) {
+  const liens = (settings && settings.pay && settings.pay.links) || {};
+  const par = new Map();
+  OFFERS.filter((o) => !o.retired).forEach((o) => DURS.forEach((d) => {
+    const l = String(liens[o.id + "_" + d.w] || "").trim();
+    if (/^https:\/\//.test(l)) par.set(l, [...(par.get(l) || []), o.n + " · " + d.n]);
+  }));
+  return [...par.values()].filter((x) => x.length > 1);
 }
 function payMode(settings) { return (settings && settings.pay && settings.pay.mode) || "manuel"; }
 function stripeUrl(link, uid, order, email) {

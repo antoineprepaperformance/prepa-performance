@@ -270,7 +270,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const active = rows.filter((r) => r.info.plan && r.info.plan.status === "active" && (r.info.lite ? r.info.liteOk : r.info.dated ? r.info.datedOk : r.info.ps && r.info.ps.phase !== "fini"));
   const alerts = rows.flatMap((r) => r.info.alerts.map((a) => ({ ...a, r })));
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
-  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings);
+  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
   const aFaire = [
     ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client", cid: a.r.cid,
@@ -283,6 +283,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
        grille, et un lien de paiement absent qui bascule le client en « Antoine te contacte ». */
     ...(ecarts.length ? [{ tone: "warn", n: plural(ecarts.length, "prix différent de la grille", "prix différents de la grille"), qui: "Offres & réglages", sous: "", at: null, go: goReglages }] : []),
     ...(liensKo.length ? [{ tone: "warn", n: plural(liensKo.length, "lien de paiement manquant", "liens de paiement manquants"), qui: "Offres & réglages", sous: "", at: null, go: goReglages }] : []),
+    ...(liensX2.length ? [{ tone: "bad", n: "Même lien de paiement pour deux formules", qui: "Offres & réglages", sous: "", at: null, go: goReglages }] : []),
   ];
   const jours = (at) => { try { return at ? diffDays(String(at).slice(0, 10), todayISO()) : null; } catch (e) { return null; } };
   /* du plus grave au moins grave, puis du plus ancien au plus récent : ce qui attend depuis longtemps

@@ -103,8 +103,8 @@ async def run():
         # bloc « Questions fréquentes » : réponses alignées sur les conditions de vente, aucun prix écrit en dur
         faq = home.locator(".l-sec", has=home.get_by_role("heading", name="Questions fréquentes")).first
         ftxt = (await faq.inner_text()) if await faq.count() else ""
-        ok(await faq.locator("details").count() >= 5 and all(x in ftxt for x in ("Est-ce un abonnement", "changer d'avis", "matériel", "débutant", "langue")),
-           "accueil : bloc « Questions fréquentes » (abonnement, rétractation, matériel, niveau, langues)", ftxt[:300])
+        ok(await faq.locator("details").count() >= 5 and all(x in ftxt for x in ("Est-ce un abonnement", "changer d'avis", "matériel", "débutant", "blessure", "langue")),
+           "accueil : bloc « Questions fréquentes » (abonnement, rétractation, matériel, niveau, blessure, langues)", ftxt[:300])
         await faq.evaluate("el => el.querySelectorAll('details').forEach(d => { d.open = true; })"); await home.wait_for_timeout(150)
         fopen = await faq.inner_text()
         ok("14 jours" in fopen and "sans renouvellement automatique" in fopen and "€" not in fopen,

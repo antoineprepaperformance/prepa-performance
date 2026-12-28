@@ -106,6 +106,15 @@ async def run():
         ok(st and st["tarifs"]["auto"]["52"] == 109 and st["tarifs"]["suivi2"]["4"] == 125 and st["surmesure"] == {"on": True, "places": 3} and st["lite"]["nmois"] == 14.9 and st["pay"]["links"]["lite_mois_avance_n"].endswith("test_liten_mois_avance") and "offers" not in st,
            "réglages : grille « tarifs », places Sur mesure, prix et lien Lite + Nutrition", st and [st.get("tarifs"), st.get("surmesure"), st.get("lite")])
         await co.fill("#pr-suivi20", "89"); await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(500)
+        # contrôles des liens (28 décembre 2026) : montants au centime, même lien collé deux fois, anciens prix enregistrés
+        ctl = await co.evaluate("""() => { const L = (o) => ({ pay: { links: o } }), u = "https://buy.stripe.com/";
+          const m = payLiensManquants(L({ auto_12: u + "a" })), t = payLiensManquants({ tarifs: { ia: { 4: 29 } }, pay: { links: { auto_4: u + "a" } } });
+          return { auto: (m.find((x) => x.cle === "auto_4") || {}).prix, ia: (t.find((x) => x.cle === "ia_4") || {}).prix,
+            x2: payLiensDoublons(L({ ia_4: u + "a", ia_52: u + "a", auto_4: u + "b" })), ok: payLiensDoublons(L({ ia_52: u + "a", essentiel_4: u + "a" })), vide: payLiensDoublons(null),
+            ec: tarifEcarts({ tarifs: { ia: { 4: 29, 12: 79, 26: 149, 52: 279 } } }).length }; }""")
+        ok(ctl["auto"] == 12.9 and ctl["ia"] == 29, "liens manquants : le montant exact à créer dans Stripe, celui que voit le client", ctl)
+        ok(ctl["x2"] == [["Autonomie + coach IA · 1 mois", "Autonomie + coach IA · 12 mois"]] and ctl["ok"] == [] and ctl["vide"] == [], "liens Stripe : le même lien collé pour deux formules en vente est signalé", ctl)
+        ok(ctl["ec"] == 4, "anciens prix enregistrés : les 4 écarts sont signalés", ctl)
         # le Lite n'est plus vendu depuis le 17 novembre 2026 : « lite.vente » le remet en vente pour tester ses codes et ses paiements
         await co.evaluate("(() => { const B = window.__fakefs.load(); const s = B['settings/app'] || {}; B['settings/app'] = { ...s, lite: { ...(s.lite || {}), vente: true } }; window.__fakefs.save(B); })()")
         await co.reload(); await co.wait_for_timeout(1500)
@@ -127,7 +136,8 @@ async def run():
         # même base côté serveur : les réglages du coach (autre navigateur) arrivent sur la page d'accueil
         await ev(vis, "(d => { const s = window.__fakefs.load(); s['settings/app'] = d; window.__fakefs.save(s); })(" + json.dumps(await db(co, "settings/app")) + ")")
         await vis.reload(); await vis.wait_for_timeout(1500)
-        ok(await has(vis, "3 places seulement") and await has(vis, "soit 71 €/mois") and await has(vis, "Recommandé") and await has(vis, "Programme + nutrition") and await has(vis, "Avec le coach IA") and await has(vis, "12,90 €"), "accueil : places Sur mesure, prix mensuel des 12 mois, Autonomie en deux niveaux au centime")
+        ok(await has(vis, "3 places seulement") and await has(vis, "soit 70,75 €/mois") and await has(vis, "soit 9,08 €/mois") and await has(vis, "Recommandé") and await has(vis, "Programme + nutrition") and await has(vis, "Avec le coach IA") and await has(vis, "12,90 €"), "accueil : places Sur mesure, prix mensuel exact au centime, Autonomie en deux niveaux")
+        ok(not await has(vis, "Le plus pris", 500), "accueil : aucune popularité annoncée sans ventes (offre club « Recommandé »)")
         ok(not await has(vis, "Essayer 7 jours gratuitement", 1000), "accueil : pas de bouton d'essai tant que l'essai n'est pas en ligne")
         await vis.locator(".l-sec:not(#clubs) .l-offers").scroll_into_view_if_needed(); await shot(vis, "accueil_formules")
         await vis.goto(URL + "?v=2#cgv"); await vis.wait_for_timeout(1500)

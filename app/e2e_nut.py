@@ -100,7 +100,7 @@ async def run():
         card = vis.locator(".l-auto")
         subs = await card.locator(".l-sub > b").all_inner_texts()
         ok(subs == ["Programme + nutrition", "Avec le coach IA", "Nutrition seule"], "accueil : carte Autonomie à trois niveaux, la Nutrition seule en dernier", subs)
-        ok(await card.get_by_text("5,90 €").count() > 0 and await card.get_by_text("soit 4 €/mois").count() > 0, "accueil : Nutrition seule à 5,90 €, 49 € les 12 mois (soit 4 €/mois)")
+        ok(await card.get_by_text("5,90 €").count() > 0 and await card.get_by_text("soit 4,08 €/mois").count() > 0, "accueil : Nutrition seule à 5,90 €, 49 € les 12 mois (soit 4,08 €/mois)")
         hero = await vis.locator(".l-hero").inner_text()
         ok("Dès 12,90 €" in hero and "5,90" not in hero, "accueil : « Dès 12,90 € » reste le prix d'un programme", hero[-200:])
         await card.scroll_into_view_if_needed(); await shot(vis, "accueil_autonomie")

@@ -157,6 +157,7 @@ Un petit relais gratuit (Cloudflare Workers : 100 000 requêtes par jour sans fr
 
 1. **Compte du relais** : Firebase › Authentication › Utilisateurs › **Ajouter un utilisateur** : une adresse (par exemple `relais@ton-domaine.fr`, elle n'a pas besoin d'exister) et un long mot de passe. Copie l'**UID** affiché dans la liste.
 2. **Règles** : Firestore › Règles › remplace `RELAIS_UID` par cet UID › **Publier**.
+   **À chaque fois que tu recolles les règles en entier, cet UID est effacé** : remets-le avant de publier, sinon les paiements Stripe n'ouvrent plus l'accès tout seuls.
 3. **Cloudflare** : crée un compte gratuit sur **dash.cloudflare.com** › **Workers & Pages › Créer › Worker** › nom `relais-paiement` › **Déployer**, puis **Modifier le code** › remplace tout par le contenu du fichier `relais/worker.js` › **Déployer**. Note l'adresse du relais (`https://relais-paiement.….workers.dev`).
 4. **Stripe** › Développeurs › **Webhooks** › **Ajouter une destination** : l'adresse du relais, événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `customer.subscription.updated` et `customer.subscription.deleted` (les trois derniers servent au forfait Lite). Copie le **secret de signature** (`whsec_…`).
 5. **Cloudflare** › ton relais › **Settings › Variables and Secrets** › ajoute, en type **Secret** :
@@ -331,7 +332,7 @@ Une fois l'étape 12 faite, les nouvelles versions arrivent en pull request : tu
 | « Ce site n'est pas encore autorisé dans Firebase » | Ajoute ton domaine `ton-pseudo.github.io` (étape 1.6). |
 | Espace coach qui ne s'ouvre pas | L'adresse doit être identique, en minuscules, dans `config.js` **et** dans les règles Firestore, et confirmée par e-mail. |
 | « Lecture de ton espace impossible » | Les règles Firestore ne sont pas publiées (étape 1.10). |
-| Encadré rouge « Ta base refuse ton accès coach » (réglages, codes et plans refusés) | Les règles Firestore ne contiennent pas ton adresse de coach ou n'ont pas été publiées : clique sur **Copier les règles prêtes**, puis **Ouvrir les règles dans Firebase**, sélectionne tout le texte, colle, **Publier**, et reviens cliquer sur **Revérifier**. |
+| Encadré rouge « Ta base refuse ton accès coach » (réglages, codes et plans refusés) | Les règles Firestore ne contiennent pas ton adresse de coach ou n'ont pas été publiées : clique sur **Copier les règles prêtes**, puis **Ouvrir les règles dans Firebase**, sélectionne tout le texte, colle, **remets l'UID de ton relais à la place de `RELAIS_UID`** si tu as fait l'étape 6 (Authentication › Utilisateurs, ligne du compte du relais), **Publier**, et reviens cliquer sur **Revérifier**. |
 | « Enregistrement impossible » ou « Création impossible » | Le message dit maintenant pourquoi. Pour vérifier en un clic : Offres & réglages › **Connexion à la base › Tester**. |
 | « La connexion à la base s'est interrompue » | Arrive surtout avec Safari après une mise en veille, ou avec plusieurs onglets du site ouverts : ferme les autres onglets du site et recharge la page. Rien n'est perdu. |
 | Le client a payé mais rien ne s'ouvre | Mode manuel : confirme dans « À traiter ». Mode automatique : Stripe › Webhooks › événements en échec ; vérifie les 5 secrets et `RELAIS_UID` dans les règles. |

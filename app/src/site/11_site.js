@@ -184,7 +184,7 @@ function ClubSection({ settings, onDevis }) {
     <h2>Pour les clubs</h2>
     <p className="muted">${CLUB.desc}</p>
     <div className="l-offers">
-      <div className="card l-offer top"><span className="l-badge">Le plus pris</span><h3>La saison</h3>
+      <div className="card l-offer top"><span className="l-badge">Recommandé</span><h3>La saison</h3>
         <p className="small">${"Toute la programmation de la saison, découpée en cycles de " + plural(CLUB.semCycle || 6, "semaine") + " : l'entraîneur ouvre la séance du jour et la déroule au minuteur."}</p>
         <div className="l-prices"><div><b>${eur(clubPrice(settings, "saison"))}</b><small>la saison, par équipe</small></div></div></div>
       <div className="card l-offer"><h3>Un cycle</h3>
@@ -258,7 +258,7 @@ function Landing() {
   const AUTO_IDS = ["auto", "ia", "nut"];
   const autoOffers = AUTO_IDS.map((id) => offers.find((o) => o.id === id)).filter(Boolean), otherOffers = offers.filter((o) => !AUTO_IDS.includes(o.id));
   const subN = { ia: "Avec le coach IA", nut: "Nutrition seule" }, subD = (o) => (o.id === "ia" ? "Il répond à tes questions, estime tes repas en photo, analyse ton bilan et ajuste ton programme. " + aiLimitTxt(settings, o.id) : o.id === "nut" ? "Objectif calculé, journal des repas, plats types, scan des produits et recettes, sans programme d'entraînement ni coach IA." : "Sans coach IA.");
-  const prices = (o) => html`<div className="l-prices">${DURS.map((d) => { const v = offerPrice(settings, o.id, d.w); return html`<div key=${d.w}><b>${eur2(v)}</b><small>${d.n}</small>${isLongW(d.w) && v ? html`<small>${"soit " + eur(Math.round(v / monthsOfW(d.w))) + "/mois"}</small>` : null}</div>`; })}</div>`;
+  const prices = (o) => html`<div className="l-prices">${DURS.map((d) => { const v = offerPrice(settings, o.id, d.w); return html`<div key=${d.w}><b>${eur2(v)}</b><small>${d.n}</small>${isLongW(d.w) && v ? html`<small>${"soit " + eur2(Math.round(v / monthsOfW(d.w) * 100) / 100) + "/mois"}</small>` : null}</div>`; })}</div>`;
   const coach = (settings && settings.coach) || {};
   /* Questions fréquentes : réponses tirées des conditions de vente (articles 2, 6, 7 bis et 8 de src/13_acces.js) et de
      l'application. Aucun prix écrit ici : la ligne de réassurance du haut s'en charge. La question de l'essai
@@ -274,6 +274,8 @@ function Landing() {
       "Non. Tu indiques ce que tu as (rien du tout, quelques haltères, une salle complète) et chaque exercice impossible est remplacé par un équivalent qui travaille la même chose. Les séances à la maison sans matériel sont prévues."],
     ["Et si je suis débutant, ou déjà très entraîné ?",
       "Le questionnaire d'inscription te place sur l'un des quatre profils — Reprise, Sportif, Performance ou Haut niveau — qui règlent les charges, le volume et la récupération. Les mots suivent aussi : explications simples pour un débutant, langage de préparateur pour un athlète confirmé."],
+    ["Je reviens d'une blessure, c'est pour moi ?",
+      "Oui, si ta rééducation est terminée et que ton médecin ou ton kiné t'a donné son accord pour reprendre. Le programme « Retour à la course après blessure » avance par étapes : marche et course en alternance, course continue, puis retour aux appuis. Une douleur inhabituelle pendant une séance : tu t'arrêtes et tu en parles à ton médecin ou à ton kiné. L'application ne remplace pas ta rééducation et ne pose aucun diagnostic."],
     ["En quelle langue ?",
       "Français, anglais ou espagnol, au choix en haut de la page et modifiable à tout moment. Pour les textes juridiques, seule la version française fait foi."],
   ].filter(Boolean);

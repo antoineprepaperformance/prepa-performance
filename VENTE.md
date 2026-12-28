@@ -7,6 +7,7 @@ sont exactement ceux que le code applique. À regénérer par `python3 app/tools
 
 | Formule | 1 mois | 3 mois | 6 mois | 12 mois |
 |---|---|---|---|---|
+| **Nutrition seule** (`nut`) | 5,90 € | 15 € | 27 € | 49 € |
 | **Autonomie** (`auto`) | 12,90 € | 33 € | 59 € | 109 € |
 | **Autonomie + coach IA** (`ia`) | 19 € | 49 € | 89 € | 159 € |
 | **Suivi** (`suivi2`) | 89 € | 239 € | 449 € | 849 € |
@@ -14,13 +15,17 @@ sont exactement ceux que le code applique. À regénérer par `python3 app/tools
 
 Paiement unique, sans abonnement ni reconduction. Plus vendues, gardées pour les clients en cours : Essentiel, Suivi (grille d'octobre), Hybride.
 
-## 2. Les 16 liens Stripe à créer
+## 2. Les 20 liens Stripe à créer
 
 Dans Stripe › **Catalogue de produits**, un lien de paiement par ligne. Puis colle chaque lien dans
 l'espace coach › **Offres & réglages** › *Paiement*, dans le champ indiqué.
 
 | À créer dans Stripe | Montant | Champ où coller le lien |
 |---|---|---|
+| Nutrition seule — 1 mois | 5,90 € | `nut_4` |
+| Nutrition seule — 3 mois | 15 € | `nut_12` |
+| Nutrition seule — 6 mois | 27 € | `nut_26` |
+| Nutrition seule — 12 mois | 49 € | `nut_52` |
 | Autonomie — 1 mois | 12,90 € | `auto_4` |
 | Autonomie — 3 mois | 33 € | `auto_12` |
 | Autonomie — 6 mois | 59 € | `auto_26` |
@@ -67,4 +72,4 @@ référence » : il remplit le tableau, et rien n'est enregistré avant ton clic
    et l'article 2 des CGV — sinon l'écart réapparaîtra au prochain contrôle.
 3. Les clients déjà engagés gardent leur prix : le paiement est unique, sans reconduction.
 
-_Document généré le 08/12/2026._
+_Document généré le 28/12/2026._

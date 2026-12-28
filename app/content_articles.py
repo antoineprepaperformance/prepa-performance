@@ -68,6 +68,21 @@ ARTICLES = [
                "gras."),
      "refs": ["Yanovski JA, Yanovski SZ, Sovik KN, Nguyen TT, O'Neil PM, Sebring NG. A prospective "
               "study of holiday weight gain. N Engl J Med. 2000;342(12):861-867."]},
+    {"id": "reprise-apres-fetes", "semaine": "2026-12-28",
+     "titre": "Reprise de janvier : tu n'as pas tout perdu",
+     "texte": ("Deux ou trois semaines sans vraie séance, et l'impression de repartir de zéro. C'est surtout une "
+               "impression : ce que tu as construit revient vite.\n\n"
+               "Ce que montre la science : 14 jeunes hommes ont fait du développé couché pendant six mois. La moitié "
+               "s'est entraînée sans arrêt. L'autre moitié a alterné six semaines d'entraînement et trois semaines "
+               "d'arrêt complet. Au bout du compte, les gains de muscle et de force étaient comparables : après "
+               "chaque pause, le groupe qui s'était arrêté progressait plus vite. C'est une petite étude, sur un "
+               "seul exercice, mais elle dit l'essentiel : une pause courte n'efface pas ton travail.\n\n"
+               "Pour ta reprise : la première semaine, garde tes exercices habituels et arrête chaque série avec 2 à "
+               "3 répétitions en réserve. La deuxième, reviens vers tes charges d'avant si tout va bien. Côté course "
+               "et sauts, remonte le volume petit à petit. Et pas de séance de rattrapage : une semaine normale vaut mieux que trois séances en "
+               "deux jours. Une douleur qui ne passe pas se montre à un médecin ou à un kiné."),
+     "refs": ["Ogasawara R, Yasuda T, Ishii N, Abe T. Comparison of muscle hypertrophy following 6-month of "
+              "continuous and periodic strength training. Eur J Appl Physiol. 2013;113(4):975-985."]},
 ]
 for _a in ARTICLES:
     assert _a.get("id") and _a.get("semaine") and _a.get("titre") and _a.get("texte") and _a.get("refs"), _a.get("id")

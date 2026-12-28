@@ -3,6 +3,20 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 28 décembre 2026 (soir) · vérification complète de ce que voient les clients, et des chiffres de l'espace coach
+
+- **Demande d'Antoine** : vérifier l'application, toutes les formules et la comptabilité avant de poser les liens Stripe. Contrôle de la page publiée, des conditions de vente, des réglages publics (`settings/app`) et des calculs de l'onglet Finances. La grille du code, les conditions de vente, le relais et la page d'accueil sont alignés. Ce qui suit est corrigé ici.
+- **Cotisations : 25,6 % et non 26,1 %.** L'onglet Finances estimait trop haut : le palier de 26,1 % prévu en 2024 pour 2026 n'a pas été appliqué ([service-public.gouv.fr, F36232](https://entreprendre.service-public.gouv.fr/vosdroits/F36232), inchangé en 2027). Avec la formation (0,2 %) : 25,8 %. Un réglage déjà enregistré à 26,1 est corrigé tout seul, un autre taux choisi est gardé. Aucune facture n'est concernée.
+- **« Le plus pris » retiré de l'offre club**, remplacé par « Recommandé » : aucune saison n'a encore été vendue, et annoncer une popularité qui n'existe pas est une pratique trompeuse (code de la consommation, art. L121-2).
+- **Prix par mois au centime** : 109 € pour 12 mois s'affichait « soit 9 €/mois », c'est 9,08 €. L'arrondi donnait parfois un prix plus bas que le vrai.
+- **Liens Stripe, trois pièges fermés** dans Offres & réglages : la liste des liens à créer écrivait « 13 € » pour 12,90 € (elle donne maintenant le montant exact que voit le client) ; un même lien collé pour deux formules est signalé, aussi dans « À traiter » ; et un rappel dit de refaire le lien quand un prix change, puisqu'un lien garde le montant de sa création.
+- **Questions fréquentes** : « Je reviens d'une blessure, c'est pour moi ? » (demande du commercial). Le texte a été recalé sur le vrai programme, « Retour à la course après blessure », et sur ses vraies étapes.
+- **Article de la semaine du 28 décembre** (il manquait) : la reprise après une pause courte. Source : Ogasawara R, Yasuda T, Ishii N, Abe T. Eur J Appl Physiol 2013;113(4):975-985 (14 hommes, développé couché, 24 semaines ; trois semaines d'arrêt entre des cycles de six semaines, gains comparables à un entraînement continu).
+- **Pas changé, exprès** : la mention « article 293 B du CGI » des factures. La référence passe au code des impositions sur les biens et services au 1er janvier 2027, mais l'ancienne reste valable jusqu'au 30 juin 2028, et service-public.gouv.fr ne donne pas encore la nouvelle formule.
+- **Piège écrit noir sur blanc dans `MISE_EN_LIGNE.md`** : recoller `firestore.rules` en entier dans Firebase efface l'UID du relais (le fichier contient `RELAIS_UID`), et les paiements Stripe n'ouvrent plus l'accès tout seuls. Toute pull request qui change les règles doit le rappeler, ou donner seulement les mots à ajouter.
+- Tests ajoutés : `e2e_tarifs.py` (montants, liens en double, anciens prix), `e2e_factures.py` (taux), `e2e_site.py`, `e2e_contenu.py`.
+- **Recalé le soir même sur la n° 58**, fusionnée pendant les tests : la formule Nutrition seule profite des mêmes corrections, et `VENTE.md` donne maintenant les 20 liens Stripe.
+
 ## 28 décembre 2026 (soir) · la n° 58 (Nutrition seule) remise à jour par-dessus la n° 62
 
 - Après la fusion de la n° 62 sur `main`, la branche `maj/2026-12-07` (Nutrition seule) a été remise à jour par-dessus : `main` fusionné, conflits uniquement sur des fichiers construits (`docs/index.html`, `docs/sw.js`, `docs/i18n_en.json`, `docs/i18n_es.json`) et sur `app/i18n/_textes.json` (métadonnées de position, sans conséquence).

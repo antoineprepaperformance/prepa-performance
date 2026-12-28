@@ -27,7 +27,7 @@ NEW_SK_FOOT = ["sk_foot_controle", "sk_foot_frappe", "sk_foot_une_deux"]
 NEW_SK_FOOT2 = ["sk_foot_protection", "sk_foot_defense_1v1", "sk_foot_centre_reprise", "sk_foot_passe_longue", "sk_foot_interception", "sk_foot_remise_pression"]
 NEW_SK_HAND = ["sk_hand_tir", "sk_hand_reception"]
 NEW_SK_HAND2 = ["sk_hand_tir_appui", "sk_hand_duel", "sk_hand_repli", "sk_hand_passe_course", "sk_hand_feinte_passe", "sk_hand_genou"]
-NEW_ARTICLES = ["rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance"]
+NEW_ARTICLES = ["rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "reprise-apres-fetes"]
 NEW_SK_BASKET = ["sk_basket_tir", "sk_basket_closeout", "sk_basket_crossover"]
 NEW_EX = ["sdt_sumo", "trap_bar", "trap_bar_dyn", "good_morning", "floor_press", "dc_incline_barre", "rowing_pendlay", "rowing_tbar", "tractions_neutre",
           "tractions_serviette", "pompes_plio", "box_jump_assis", "mb_arriere", "mb_melee"]
@@ -97,9 +97,9 @@ async def run():
             # ---------- article de la semaine ----------
             r5 = await co.evaluate("""(ids) => { const A = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
               return { all: ids.map((i) => [i, !!A[i], A[i] ? !!(A[i].refs || []).length : false]),
-                sem: ["2026-12-06", "2026-12-07", "2026-12-14", "2026-12-21", "2027-02-01"].map((d) => [d, (articleOfWeek(d) || {}).id]) }; }""", NEW_ARTICLES)
-            ok(all(x[1] and x[2] for x in r5["all"]), "3 articles de décembre 2026, chacun avec sa source", r5["all"])
-            ok([x[1] for x in r5["sem"]] == ["foot-muscu", "rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "fetes-balance"],
+                sem: ["2026-12-06", "2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28", "2027-02-01"].map((d) => [d, (articleOfWeek(d) || {}).id]) }; }""", NEW_ARTICLES)
+            ok(all(x[1] and x[2] for x in r5["all"]), "4 articles de décembre 2026, chacun avec sa source", r5["all"])
+            ok([x[1] for x in r5["sem"]] == ["foot-muscu", "rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "reprise-apres-fetes", "reprise-apres-fetes"],
                "article de la semaine : le plus récent déjà commencé, jamais de trou", r5["sem"])
             # L'article des fêtes citait Helander/Wansink (N Engl J Med 2016) : Wansink a une faute scientifique
             # établie et 17 articles rétractés. Celui-ci ne l'est pas, mais la source a été remplacée par

@@ -3,9 +3,13 @@
    déclaré chaque mois avant la fin du mois suivant. Factures : numérotation continue (AAAA-NNNN), jamais modifiées ni
    supprimées (une erreur ou un remboursement se corrige par un avoir) ; une note est obligatoire dès 25 € pour un
    particulier (arrêté du 3 octobre 1983). Les autres encaissements (séances, clubs, stages) restent dans le classeur de pilotage. */
-const FIN_DEF = { taux: 26.1, cfp: 0.2, vl: 0, auto: true };
+/* 25,6 % (BNC, Sécurité sociale des indépendants) depuis le 1er janvier 2026, inchangé en 2027 : service-public.gouv.fr, F36232.
+   Le palier de 26,1 % prévu en 2024 n'a jamais été appliqué : il était ici par erreur jusqu'au 28 décembre 2026, d'où FIN_TAUX_FAUX,
+   qui corrige aussi un réglage enregistré avec cette valeur. */
+const FIN_DEF = { taux: 25.6, cfp: 0.2, vl: 0, auto: true };
+const FIN_TAUX_FAUX = 26.1;
 const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-function finParams(p) { const x = { ...FIN_DEF, ...(p || {}) }; const n = (v, d) => (Number.isFinite(Number(v)) && v !== "" && v !== null ? Number(v) : d); return { ...x, taux: n(x.taux, FIN_DEF.taux), cfp: n(x.cfp, FIN_DEF.cfp), vl: n(x.vl, 0) }; }
+function finParams(p) { const x = { ...FIN_DEF, ...(p || {}) }; const n = (v, d) => (Number.isFinite(Number(v)) && v !== "" && v !== null ? Number(v) : d); const t = n(x.taux, FIN_DEF.taux); return { ...x, taux: t === FIN_TAUX_FAUX ? FIN_DEF.taux : t, cfp: n(x.cfp, FIN_DEF.cfp), vl: n(x.vl, 0) }; }
 function finRate(p) { const f = finParams(p); return (f.taux + f.cfp + f.vl) / 100; }
 function moisNom(ym) { const [y, m] = String(ym).split("-").map(Number); return MOIS_LONG[m - 1] + " " + y; }
 function moisSuivantFin(ym) { const [y, m] = String(ym).split("-").map(Number); return isoOf(new Date(y, m + 1, 0)); } // dernier jour du mois suivant
@@ -266,7 +270,7 @@ function FinancesView({ db, fin, settings, rows }) {
         : html`<p className="muted small">Aucune facture pour l'instant.</p>`}
     </${Card}>
     <${Card} title="Taux et réglages" sub="Micro-entreprise, prestations de services libérales (BNC, Sécurité sociale des indépendants). Vérifie tes options sur autoentrepreneur.urssaf.fr › Mon compte.">
-      <div className="row2"><${Field} label="Cotisations sociales (%)" id="fin-taux" hint="26,1 % depuis le 1er janvier 2026 (décret n° 2024-484)."><input id="fin-taux" inputMode="decimal" value=${pf.taux} onChange=${(e) => setPf({ ...pf, taux: e.target.value.replace(",", ".") })} /></${Field}>
+      <div className="row2"><${Field} label="Cotisations sociales (%)" id="fin-taux" hint="25,6 % en 2026 et en 2027 pour une activité libérale non réglementée (service-public.gouv.fr)."><input id="fin-taux" inputMode="decimal" value=${pf.taux} onChange=${(e) => setPf({ ...pf, taux: e.target.value.replace(",", ".") })} /></${Field}>
         <${Field} label="Formation professionnelle (%)" id="fin-cfp" hint="0,2 % pour une activité libérale."><input id="fin-cfp" inputMode="decimal" value=${pf.cfp} onChange=${(e) => setPf({ ...pf, cfp: e.target.value.replace(",", ".") })} /></${Field}></div>
       <div className="row2"><${Field} label="Versement libératoire de l'impôt"><${Seg} options=${[{ v: 0, n: "Non" }, { v: 2.2, n: "Oui (2,2 %)" }]} value=${Number(pf.vl) || 0} onChange=${(v) => setPf({ ...pf, vl: v })} /></${Field}>
         <${Field} label="Factures"><${Seg} options=${[{ v: true, n: "Automatiques" }, { v: false, n: "Sur demande" }]} value=${pf.auto !== false} onChange=${(v) => setPf({ ...pf, auto: v })} /></${Field}></div>

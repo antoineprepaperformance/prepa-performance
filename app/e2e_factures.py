@@ -116,6 +116,9 @@ async def run():
            and f1["periode"]["du"] == iso(TODAY) and odB.get("facture", {}).get("num") == f"{Y}-0001", "facture n° 1 établie automatiquement (montant, moyen, période, vendeur), copiée dans la commande", f1)
         cpt = await db(co, "factures/compteur")
         ok(cpt and cpt["dernier"] == 1 and cpt["annee"] == TODAY.year, "compteur des factures à 1", cpt)
+        # taux de cotisations (service-public.gouv.fr, F36232) : 25,6 % + 0,2 % de formation ; l'ancien 26,1 % enregistré est corrigé, un taux choisi est gardé
+        tx = await co.evaluate("() => [finRate({}), finRate({ taux: 26.1, cfp: 0.2 }), finRate({ taux: 21.2, cfp: 0.3 }), finRate({ vl: 2.2 })].map((x) => Math.round(x * 1000) / 10)")
+        ok(tx == [25.8, 25.8, 21.5, 28], "cotisations estimées : 25,8 % formation comprise, 28 % avec le versement libératoire", tx)
         # facture côté client
         await cb.bring_to_front(); await cb.get_by_role("button", name="Mon profil").click(); await cb.wait_for_timeout(500)
         async with cb.expect_download(timeout=8000) as dl:

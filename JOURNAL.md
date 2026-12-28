@@ -3,6 +3,16 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 28 décembre 2026 (nuit) · « À traiter » : trois cases, Vu, À gérer, Géré
+
+- **Demande d'Antoine** : « des petites cases pour pouvoir dire si c'est géré ou pas, parce que là ça fait que rester ». Un point restait affiché tant que sa cause durait (une douleur, par exemple, pendant trois séances), même une fois traité.
+- **Trois cases par point** (`app/src/40_atraiter.js`, tableau de bord). « Vu » et « Géré » rangent le point dans leur onglet, d'où il peut revenir en recliquant ; « À gérer » le garde dans la liste, coché et compté. Un point par ligne, au lieu de pastilles côte à côte.
+- **Un point rangé revient seulement s'il y a du nouveau** : chaque alerte porte un type et une version (la séance douloureuse, le message, la commande, le bilan en cause). Une séance de plus sans douleur ne fait rien revenir ; une nouvelle séance douloureuse, si. Pour les liens, les prix et les demandes du site, en régler une partie ne fait rien revenir, en recevoir une de plus si. Les apports bas reviennent chaque semaine tant qu'ils durent, la régularité faible à chaque bloc de 4 semaines.
+- **Garde-fou** : un point rouge (douleur, alerte du coach IA, remboursement, résiliation) marqué « Vu » reste affiché, estompé, jusqu'à « Géré ». Et « Géré » sur une commande, un remboursement ou un avis médical rappelle ce qu'il reste à noter dans la fiche : la case range l'alerte, elle n'ouvre pas un accès et n'établit pas un avoir.
+- Le tableau des clients ne compte plus une alerte rangée. La fiche du client, elle, montre toujours tout.
+- **Données** : dans `coachnotes/_atraiter`, lisible et modifiable par le coach seul : **`firestore.rules` ne change pas**. On n'y écrit qu'un type et une empreinte, jamais une valeur de santé ni un texte ; effacées avec le client, ou au bout de six mois. Le résumé du client gagne quatre dates (dernière séance douloureuse, dernière alerte, dernier ajustement, dernière vidéo en attente).
+- Tests : `e2e_atraiter.py`, 21 contrôles de plus.
+
 ## 28 décembre 2026 (soir) · vérification complète de ce que voient les clients, et des chiffres de l'espace coach
 
 - **Demande d'Antoine** : vérifier l'application, toutes les formules et la comptabilité avant de poser les liens Stripe. Contrôle de la page publiée, des conditions de vente, des réglages publics (`settings/app`) et des calculs de l'onglet Finances. La grille du code, les conditions de vente, le relais et la page d'accueil sont alignés. Ce qui suit est corrigé ici.

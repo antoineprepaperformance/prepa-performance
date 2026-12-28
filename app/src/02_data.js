@@ -311,6 +311,11 @@ async function deleteClient(db, cid) {
     try { const s = await db.collection(base + "/" + sub).get(); for (const doc of s.docs) await dbDel(db, base + "/" + sub + "/" + doc.id); } catch (e) {}
   }
   for (const p of ["plans/" + cid, "replies/" + cid, "coachnotes/" + cid, base]) { try { await dbDel(db, p); } catch (e) {} }
+  /* ses coches de « À traiter » (40_atraiter.js) partent avec lui */
+  try {
+    const s = await db.doc("coachnotes/_atraiter").get(), d = s.exists ? s.data() : null;
+    if (d && d.items && Object.keys(d.items).some((k) => k.startsWith(cid + "|"))) await dbSet(db, "coachnotes/_atraiter", { ...d, items: Object.fromEntries(Object.entries(d.items).filter(([k]) => !k.startsWith(cid + "|"))) });
+  } catch (e) {}
 }
 
 /* ---------- import d'un envoi client (côté coach) ---------- */

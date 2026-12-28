@@ -31867,322 +31867,322 @@
   "h": "93146ef535",
   "k": "Genou gauche",
   "kind": "string",
-  "where": "src/02_data.js:390",
+  "where": "src/02_data.js:395",
   "n": 2
  },
  {
   "h": "dfdbed3f4d",
   "k": "Porridge, banane et skyr",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 1
  },
  {
   "h": "895d2a7a6c",
   "k": "Flocons d'avoine",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 5
  },
  {
   "h": "a093248f8e",
   "k": "Lait demi-écrémé",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 6
  },
  {
   "h": "2da2aaf8e0",
   "k": "Banane",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 7
  },
  {
   "h": "b68670adf1",
   "k": "Skyr nature",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 5
  },
  {
   "h": "d5fb0728a8",
   "k": "Bon départ : des glucides pour l'énergie et des protéines.",
   "kind": "string",
-  "where": "src/02_data.js:407",
+  "where": "src/02_data.js:412",
   "n": 1
  },
  {
   "h": "29a7eccfaa",
   "k": "Poulet, riz et haricots verts",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 1
  },
  {
   "h": "332a446ed0",
   "k": "Blanc de poulet",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 2
  },
  {
   "h": "9c9fcbb686",
   "k": "Riz basmati cuit",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 1
  },
  {
   "h": "9e121639a8",
   "k": "Haricots verts",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 2
  },
  {
   "h": "7e67d87d1b",
   "k": "Huile d'olive",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 8
  },
  {
   "h": "09edd63e2f",
   "k": "Assiette complète, idéale pour ta récupération.",
   "kind": "string",
-  "where": "src/02_data.js:408",
+  "where": "src/02_data.js:413",
   "n": 1
  },
  {
   "h": "cc9da337be",
   "k": "Pomme et amandes",
   "kind": "string",
-  "where": "src/02_data.js:409",
+  "where": "src/02_data.js:414",
   "n": 1
  },
  {
   "h": "94234c2dfe",
   "k": "Pomme",
   "kind": "string",
-  "where": "src/02_data.js:409",
+  "where": "src/02_data.js:414",
   "n": 5
  },
  {
   "h": "8ae4afa43a",
   "k": "Amandes",
   "kind": "string",
-  "where": "src/02_data.js:409",
+  "where": "src/02_data.js:414",
   "n": 4
  },
  {
   "h": "17bf35776e",
   "k": "Pâtes bolognaise",
   "kind": "string",
-  "where": "src/02_data.js:410",
+  "where": "src/02_data.js:415",
   "n": 3
  },
  {
   "h": "ccc6b65a7c",
   "k": "Pâtes cuites",
   "kind": "string",
-  "where": "src/02_data.js:410",
+  "where": "src/02_data.js:415",
   "n": 3
  },
  {
   "h": "8becb9effc",
   "k": "Sauce bolognaise",
   "kind": "string",
-  "where": "src/02_data.js:410",
+  "where": "src/02_data.js:415",
   "n": 1
  },
  {
   "h": "09216e2978",
   "k": "Parmesan",
   "kind": "string",
-  "where": "src/02_data.js:410",
+  "where": "src/02_data.js:415",
   "n": 2
  },
  {
   "h": "98e1b3f317",
   "k": "Ajoute des légumes à côté pour plus de volume.",
   "kind": "string",
-  "where": "src/02_data.js:410",
+  "where": "src/02_data.js:415",
   "n": 1
  },
  {
   "h": "474ea703e7",
   "k": "Salade de lentilles et œufs",
   "kind": "string",
-  "where": "src/02_data.js:411",
+  "where": "src/02_data.js:416",
   "n": 1
  },
  {
   "h": "c8b35a405c",
   "k": "Lentilles cuites",
   "kind": "string",
-  "where": "src/02_data.js:411",
+  "where": "src/02_data.js:416",
   "n": 3
  },
  {
   "h": "1d339b8e7d",
   "k": "Œufs durs",
   "kind": "string",
-  "where": "src/02_data.js:411",
+  "where": "src/02_data.js:416",
   "n": 1
  },
  {
   "h": "2ed662e5d6",
   "k": "Vinaigrette",
   "kind": "string",
-  "where": "src/02_data.js:411",
+  "where": "src/02_data.js:416",
   "n": 1
  },
  {
   "h": "1297b60a2d",
   "k": "Super régularité Lucas. Cette semaine on travaille le sprint résisté : pousse fort sur les 10 premiers mètres.",
   "kind": "string",
-  "where": "src/02_data.js:418",
+  "where": "src/02_data.js:423",
   "n": 1
  },
  {
   "h": "5e1557b178",
   "k": "Record sur le 20 m en séance !",
   "kind": "string",
-  "where": "src/02_data.js:420",
+  "where": "src/02_data.js:425",
   "n": 1
  },
  {
   "h": "3559d8aaa7",
   "k": "Je peux ajouter une séance de foot le samedi ?",
   "kind": "string",
-  "where": "src/02_data.js:420",
+  "where": "src/02_data.js:425",
   "n": 2
  },
  {
   "h": "290fa0fbe4",
   "k": "Très bien, on continue comme ça. Garde la même routine d'échauffement.",
   "kind": "string",
-  "where": "src/02_data.js:421",
+  "where": "src/02_data.js:426",
   "n": 1
  },
  {
   "h": "5b629ae70c",
   "k": "Confirmé",
   "kind": "string",
-  "where": "src/02_data.js:423",
+  "where": "src/02_data.js:428",
   "n": 3
  },
  {
   "h": "0f4c550ce1",
   "k": "Garde 55 kg : priorité à la vitesse de barre",
   "kind": "string",
-  "where": "src/02_data.js:427",
+  "where": "src/02_data.js:432",
   "n": 1
  },
  {
   "h": "8f294b21a1",
   "k": "Effort 8/10 à 55 kg en semaine 5 et sprint 10 m stable",
   "kind": "string",
-  "where": "src/02_data.js:427",
+  "where": "src/02_data.js:432",
   "n": 1
  },
  {
   "h": "29eecdcdcc",
   "k": "Oui, à condition de garder ta séance C (vitesse maximale) au moins 48 h avant le match du samedi : décale-la au mercredi. Ta charge de la semaine passe d'environ 1 900 à 2 300 UA, soit +20 % : c'est acceptable, mais pas plus. Sur l'épaulé, garde 55 kg cette semaine et vise la vitesse de barre : je l'ai noté dans ta séance B.",
   "kind": "string",
-  "where": "src/02_data.js:430",
+  "where": "src/02_data.js:435",
   "n": 1
  },
  {
   "h": "0075b4a3ce",
   "k": "Consigne de charge : Épaulé en suspension — garde 55 kg, priorité à la vitesse de barre (S6)",
   "kind": "string",
-  "where": "src/02_data.js:430",
+  "where": "src/02_data.js:435",
   "n": 1
  },
  {
   "h": "de8514e8f8",
   "k": "J'ai remis mon jean d'avant !",
   "kind": "string",
-  "where": "src/02_data.js:439",
+  "where": "src/02_data.js:444",
   "n": 1
  },
  {
   "h": "9f3f7f39ab",
   "k": "Bravo pour ta constance.",
   "kind": "string",
-  "where": "src/02_data.js:440",
+  "where": "src/02_data.js:445",
   "n": 1
  },
  {
   "h": "8ead102997",
   "k": "Débutant",
   "kind": "string",
-  "where": "src/02_data.js:444",
+  "where": "src/02_data.js:449",
   "n": 2
  },
  {
   "h": "728d7cb93a",
   "k": "Pas de poisson",
   "kind": "string",
-  "where": "src/02_data.js:445",
+  "where": "src/02_data.js:450",
   "n": 1
  },
  {
   "h": "a94bc4a942",
   "k": "Poids stable deux semaines de suite malgré une bonne régularité",
   "kind": "string",
-  "where": "src/02_data.js:448",
+  "where": "src/02_data.js:453",
   "n": 1
  },
  {
   "h": "81e6ac6894",
   "k": "Je mange au restaurant ce soir, qu'est-ce que je choisis ?",
   "kind": "string",
-  "where": "src/02_data.js:453",
+  "where": "src/02_data.js:458",
   "n": 1
  },
  {
   "h": "c11b8a375a",
   "k": "Il te reste environ 900 kcal ce soir : de quoi bien manger. Choisis une viande grillée ou une volaille avec des légumes, et le féculent à part pour doser. Entre l'entrée frite et le dessert, prends l'un ou l'autre selon ton envie. L'eau en priorité ; un verre de vin reste possible.",
   "kind": "string",
-  "where": "src/02_data.js:454",
+  "where": "src/02_data.js:459",
   "n": 1
  },
  {
   "h": "2d83c4da45",
   "k": "Respecte bien la règle des 3/10 de douleur.",
   "kind": "string",
-  "where": "src/02_data.js:461",
+  "where": "src/02_data.js:466",
   "n": 1
  },
  {
   "h": "9a72de8907",
   "k": "Bon démarrage, on garde le même volume.",
   "kind": "string",
-  "where": "src/02_data.js:464",
+  "where": "src/02_data.js:469",
   "n": 1
  },
  {
   "h": "614ecb579c",
   "k": "Intermédiaire",
   "kind": "string",
-  "where": "src/02_data.js:466",
+  "where": "src/02_data.js:471",
   "n": 4
  },
  {
   "h": "8544b6f4ae",
   "k": "Douleur au genou gauche à 5/10 sur la séance d'hier : pogo jumps remplacés, avis du kiné conseillé si ça persiste 48 h.",
   "kind": "string",
-  "where": "src/02_data.js:467",
+  "where": "src/02_data.js:472",
   "n": 1
  },
  {
   "h": "6229c06b12",
   "k": "Douleur 5/10 au genou gauche après les sauts",
   "kind": "string",
-  "where": "src/02_data.js:468",
+  "where": "src/02_data.js:473",
   "n": 1
  },
  {

@@ -227,7 +227,15 @@ function summarize(data) {
      appellent déjà summarize (séance, bilan), ce qui suffit largement pour un signal à fenêtre de 21 jours.
      Jamais la raison intime (règles) ici : seulement l'écart et le fait qu'il y a un signalement. */
   const en = typeof energieBasse === "function" ? energieBasse(data, data.plan, todayISO()) : null;
+  /* de quoi reconnaître un signal déjà géré par Antoine d'un nouveau (40_atraiter.js) : la séance ou le bilan de la dernière
+     douleur, la dernière alerte, le dernier ajustement et la dernière vidéo en attente */
+  const dern = (l) => l.map((x) => String(x.at || "")).sort().pop() || null;
+  const aiW = Object.values(data.ai || {}).filter((x) => x && !x.seen && x.status !== "annule");
+  const painLog = sorted.slice(0, 3).find((l) => (Number(l.douleur) || 0) >= 4);
+  const painAt = [painLog ? painLog.date + " " + (painLog.key || painLog.w || "") : "", lastC && (Number(lastC.douleur) || 0) >= 4 ? String(lastC.at || "S" + lastC.w) : ""].filter(Boolean).join(" · ") || null;
   return {
+    painAt, aiAt: dern(aiW), aiAlertAt: dern(aiW.filter((x) => x.kind === "alerte" && x.urgence === "haute")),
+    videoAt: dern(Object.values(data.videos || {}).filter((v) => v && v.toCoach && !v.reply)),
     energieBasse: en && en.alerte ? { manquePct: en.manquePct, charge: en.charge, nSignaux: en.signaux.length, at: todayISO() } : null,
     nLogs: logs.length, lastLogAt: last ? last.date : null, lastLogTitle: last ? last.title : null, weeksDone,
     lastPain: recentPain, lastCheckinW: lastC ? lastC.w : null, lastCheckinAt: lastC ? lastC.at : null,

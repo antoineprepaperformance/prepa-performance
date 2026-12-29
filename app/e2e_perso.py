@@ -44,7 +44,7 @@ async def run():
             ok((r["hand28"] or "").startswith("hand28"), "compétition de 2028 : grand rendez-vous européen du handball, du 13 au 30 janvier", r)
             ok(r["hand"].startswith("hand27") and r["tournoi"].startswith("tournoi27") and r["pq"].startswith("paques") and r["cdm"].startswith("cdm27"), "compétitions de 2027 (handball, rugby d'hiver, rugby mondial) et Pâques", r)
             interdits = ["Six Nations", "Top 14", "Tour de France", "Grande Boucle", "Coupe du monde", "Coupe d'Europe", "Champions Cup", "Mondial", "Mondiaux", "Bleus", "équipe de France",
-                         "Allemagne", "Australie", "Pékin", "Édimbourg", "Lyon", "Stade de France", "Grand Chelem", "Bouclier", "Brennus", "maillot jaune", "EHF", "EURO", "Espagne", "Suisse", "Madrid", "Valence", "Lisbonne", "Zurich"]
+                         "Allemagne", "Australie", "Pékin", "Édimbourg", "Lyon", "Stade de France", "Grand Chelem", "Bouclier", "Brennus", "maillot jaune", "EHF", "EURO", "Espagne", "Portugal", "Suisse", "Madrid", "Valence", "Lisbonne", "Zurich"]
             txt = await co.evaluate("JSON.stringify(SAISONS.filter((e) => e.kind === 'sport'))")
             vus = [w for w in interdits if w in txt]  # majuscules comprises : « mondial » reste un mot courant
             ok(not vus, "compétitions annoncées sans nom officiel, équipe, pays ni ville", vus)

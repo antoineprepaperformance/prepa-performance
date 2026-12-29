@@ -1796,7 +1796,7 @@
   "k": "Tous",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 26
+  "n": 27
  },
  {
   "h": "3ca04d4e22",
@@ -2104,7 +2104,7 @@
   "k": "Partenaire",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 5
+  "n": 6
  },
  {
   "h": "c49f7bea26",
@@ -4575,7 +4575,7 @@
   "k": "Passe",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 6
+  "n": 8
  },
  {
   "h": "0f2118fa06",
@@ -4589,7 +4589,7 @@
   "k": "Tir",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 2
+  "n": 3
  },
  {
   "h": "f9ebc66eac",
@@ -4771,7 +4771,7 @@
   "k": "Tireur",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 1
+  "n": 2
  },
  {
   "h": "66eecfacb7",
@@ -10035,7 +10035,7 @@
   "k": "Ligne",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 2
+  "n": 3
  },
  {
   "h": "98833f3aa6",
@@ -10616,7 +10616,7 @@
   "k": "3 séries de 6, défenseur actif au toucher",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 1
+  "n": 2
  },
  {
   "h": "f0ec9a012e",
@@ -10700,7 +10700,7 @@
   "k": "Défenseur qui part de côté (angle fermé)",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 1
+  "n": 2
  },
  {
   "h": "bb71331ba9",
@@ -12072,7 +12072,7 @@
   "k": "Adversaire",
   "kind": "content",
   "where": "content:DRILLS",
-  "n": 2
+  "n": 3
  },
  {
   "h": "9a6786b8fd",
@@ -15493,6 +15493,1252 @@
  {
   "h": "62a30cff47",
   "k": "Ballon reçu en l'air avant l'atterrissage",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "31ec7c4991",
+  "k": "Attaquer la ligne : recevoir lancé, à deux longueurs",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "4fc6d74c00",
+  "k": "4 plots, un ballon, un passeur, un défenseur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1e531fd287",
+  "k": "Recevoir le ballon déjà lancé, assez loin de la défense pour garder le choix, puis redresser sa course pour franchir.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "22add5d157",
+  "k": "Couloir de 15 m de large. Un passeur sur le côté, toi 5 m en retrait et décalé, un défenseur 10 m devant.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b019cd600b",
+  "k": "Pars avant la passe : tu dois recevoir le ballon à pleine vitesse, à au moins deux longueurs de corps (3 à 4 m) du défenseur.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3da243837c",
+  "k": "Juste après la réception, un appui de décalage vers l'extérieur (un angle modéré, pas un virage), puis redresse aussitôt ta course vers l'en-but.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1a7a4721ba",
+  "k": "Franchis la ligne des plots et sprinte 5 m. Le défenseur touche à deux mains.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c731900db1",
+  "k": "Ton départ se règle sur le passeur : si tu attends le ballon à l'arrêt, le duel est déjà perdu",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "ed236db7ee",
+  "k": "Deux longueurs de corps entre toi et le défenseur à la réception : plus près, tu n'as plus le choix",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5e03b5db45",
+  "k": "Décale puis redresse : on gagne la ligne en courant vers l'en-but, pas vers la touche",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f4b59cce0e",
+  "k": "2 séries de 4 à 70 %, défenseur qui marche sans toucher",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "d51d7ffdc7",
+  "k": "1 attaque à 70 %, défenseur passif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3eab555f48",
+  "k": "3 séries de 5 à vitesse réelle, défenseur semi-actif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b6e2b7cb77",
+  "k": "1 attaque, défenseur semi-actif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "37302074d4",
+  "k": "1 attaque, défenseur actif au toucher",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "fba11e5253",
+  "k": "4 séries de 6, deux défenseurs : celui qui monte est désigné au dernier moment",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "d53fbe2a0c",
+  "k": "Attaque, choix au dernier moment",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "27e6ace10e",
+  "k": "Sur des matchs professionnels analysés image par image, les plaquages cassés — un facteur clé des essais et des victoires — venaient surtout de ballons reçus à haute vitesse, à au moins deux longueurs de corps de la défense, face à un défenseur isolé, et d'un décalage de 20 à 60° à une ou deux longueurs du défenseur suivi d'une course redressée (Wheeler, Askew et Sayers, 2010). Sur une saison professionnelle complète (125 matchs, 362 franchissements), 61 % des franchissements venaient d'un porteur lancé à grande vitesse, et 39 % finissaient en essai (den Hollander, 2016).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "86465350f7",
+  "k": "Départ avant la passe",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "02d106d917",
+  "k": "Décale puis redresse",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2d794d710b",
+  "k": "Vitesse de course et appui de décalage",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9898f60bc6",
+  "k": "Départ réglé sur le passeur, réception lancée, décalage puis course redressée",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5c53790d3b",
+  "k": "Franchir la ligne face à un défenseur isolé",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "838de7f457",
+  "k": "Couloir 15 m × 20 m, 4 plots. Par trois : passeur, attaquant, défenseur ; on tourne à chaque série. Le défenseur touche à deux mains, jamais plus.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3f59cac79f",
+  "k": "Deux attaquants : celui qui ne reçoit pas devient le soutien intérieur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3f50faefa1",
+  "k": "Passe sautée : départ encore plus tôt",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9068be279a",
+  "k": "Trois-quarts, troisièmes lignes, et tous les joueurs",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "7eb54c4091",
+  "k": "Ligne défensive à trois : monter ensemble, freiner avant l'impact",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5509d2aec5",
+  "k": "6 plots, 3 défenseurs, 3 attaquants",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "09b447f93c",
+  "k": "Réduire le temps et l'espace de l'attaque en montant en ligne, sans ouvrir de trou entre soi et ses voisins.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2498a0cebc",
+  "k": "Trois défenseurs alignés sur une ligne de plots, 4 à 5 m entre chacun ; trois attaquants 10 m devant.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1f9559f7eb",
+  "k": "Au signal (ballon passé), montez ensemble : le défenseur intérieur donne le rythme et parle (« monte ! »), les deux autres restent à sa hauteur, jamais devant.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "7854bfee4d",
+  "k": "À 3 m de ton attaquant, raccourcis les appuis et baisse ton centre de gravité : on arrive équilibré, pas lancé.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "7ccab73723",
+  "k": "Le défenseur face au porteur touche à deux mains ; les deux autres restent sur leur attaquant et ferment l'intérieur.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f9923440e8",
+  "k": "Monter vite ne suffit pas : une ligne qui monte en ordre dispersé ouvre des trous",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "06958f33f0",
+  "k": "Personne ne dépasse son voisin intérieur : on monte épaule à épaule, en se parlant",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f916d08c93",
+  "k": "Petits appuis à l'approche : un défenseur lancé se fait éliminer d'un seul crochet",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0838ff7a0c",
+  "k": "2 séries de 4 montées à 60 %, attaquants passifs, sans toucher",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "43b2f8f376",
+  "k": "1 montée à 60 %, sans toucher",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c2801680ef",
+  "k": "3 séries de 5 montées à 80 %, toucher à deux mains",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e925dc7a33",
+  "k": "1 montée à 80 %, toucher",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "13e0bf8db8",
+  "k": "3 séries de 6 : les attaquants choisissent où passer",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "83af6c4f08",
+  "k": "1 montée, l'attaque choisit",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3918e03abd",
+  "k": "4 séries de 6 : montée, puis replacement immédiat sur une deuxième attaque",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e3139c2397",
+  "k": "Montée puis replacement",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "968bc43d86",
+  "k": "Sur une saison professionnelle complète (125 matchs, 362 franchissements), une ligne défensive qui montait plus vite a laissé passer davantage de franchissements, pas moins (den Hollander, 2016) : la vitesse seule ne protège pas, d'où cette fiche, qui fait monter la ligne ensemble et arriver équilibré. Dans un grand tournoi international européen (58 matchs, 2003 à 2006), les équipes gagnantes réussissaient 94 % de leurs plaquages et récupéraient plus de ballons que les équipes battues (Ortega, Villarejo et Palao, 2009).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "45e3d72ba9",
+  "k": "Défenseurs",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "ea143ec2ee",
+  "k": "Attaque",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5ffb48fead",
+  "k": "Montez ensemble",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3b73fe8e1c",
+  "k": "Petits appuis",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c1a3172ef7",
+  "k": "À hauteur, jamais devant",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "6b5cde6ea2",
+  "k": "Accélération puis freinage contrôlé",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "368378812b",
+  "k": "Montée en ligne, communication, approche en petits appuis",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9c250f0c26",
+  "k": "Prendre du temps et de l'espace à l'attaque sans ouvrir de trou",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "837c6e4161",
+  "k": "Couloir de 15 m de large, une ligne de plots pour les défenseurs. Six joueurs : trois défenseurs, trois attaquants, on inverse à chaque série. Toucher à deux mains seulement.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "774ad77fb9",
+  "k": "Quatre contre trois : la ligne doit glisser au lieu de monter",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b92c3d19a8",
+  "k": "Départ de la ligne au signal du coach, ballon passé au hasard",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e734a4572a",
+  "k": "Montée puis replacement : deuxième attaque lancée tout de suite",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "504681fa1d",
+  "k": "Réception du ballon haut : se placer tôt, serrer le ballon",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "eec6c020d6",
+  "k": "Ballons, un botteur, 2 plots",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2fbe6aed91",
+  "k": "Capter une chandelle sans la relâcher et retomber équilibré, prêt à relancer tout de suite.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0a8cf5856a",
+  "k": "Un botteur à 20-25 m envoie des chandelles ; toi entre deux plots espacés de 10 m.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "78e1f4d6f5",
+  "k": "Lis la trajectoire et cours tôt sous le point de chute : tu dois attendre le ballon, pas le rattraper à la dernière seconde. Annonce « à moi ! ».",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b7e55ca537",
+  "k": "Bras tendus vers le ballon, mains en corbeille, coudes serrés ; ramène le ballon contre la poitrine dès qu'il touche tes mains.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "bff201b21c",
+  "k": "Si tu dois sauter : impulsion sur une jambe, l'autre genou monte légèrement devant toi pour l'équilibre (jamais tendu vers un adversaire), retombée sur les deux pieds, puis relance aussitôt.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f8d9eff2a4",
+  "k": "Placé tôt et immobile sous le point de chute : le ballon vient à toi",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1de680b77a",
+  "k": "Annonce « à moi ! » : deux joueurs sous le même ballon, c'est un ballon perdu",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "cd2ae734c6",
+  "k": "Ballon serré contre la poitrine avant de retomber, pas tenu au bout des bras",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2f51cef31d",
+  "k": "Retombée silencieuse sur deux pieds, genoux au-dessus des pieds",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e57d80e694",
+  "k": "2 séries de 5 réceptions sans sauter, chandelles courtes",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "87d6c6e5d4",
+  "k": "1 réception au sol, chandelle courte",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c72eb68a7e",
+  "k": "3 séries de 6, point de chute qui varie de 5 m",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "a8c56f4940",
+  "k": "1 réception, saut si besoin",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b67d3c2d05",
+  "k": "3 séries de 8, départ à 10 m du point de chute",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "7cbe0a40d4",
+  "k": "1 réception en course",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f9bc0a047f",
+  "k": "4 séries de 8 : un poursuivant passif arrive au moment de la réception, relance immédiate",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "239509fe90",
+  "k": "Réception + relance, poursuivant passif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "61e3f8c817",
+  "k": "Dans un grand tournoi international européen (58 matchs, 2003 à 2006), les équipes gagnantes jouaient davantage au pied et récupéraient plus de ballons que les équipes battues (Ortega, Villarejo et Palao, 2009) : quand l'adversaire tape haut, chaque ballon capté ou relâché change la possession. La retombée se travaille comme toute réception de saut, chevilles, genoux et hanches qui plient ensemble : ce type d'exercice, fait régulièrement à l'échauffement, a réduit d'environ moitié les blessures du genou et de la cheville chez de jeunes sportifs (Olsen, 2005).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3d28f062c6",
+  "k": "Botteur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "702f505123",
+  "k": "Chandelle",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2d72db889d",
+  "k": "Sous le point de chute",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1b0d4e355d",
+  "k": "Relance",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "4e2adc6891",
+  "k": "Détente et réception de saut",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "30dcc1c745",
+  "k": "Lecture de trajectoire, placement, mains en corbeille, ballon serré",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "8df022f3e0",
+  "k": "Garder la possession sur le jeu au pied adverse",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2366336ae0",
+  "k": "Une zone de 10 m entre deux plots, un botteur à 20-25 m (ou un partenaire qui lance haut à la main). On tourne toutes les séries. Sans poursuivant avant le niveau Performance.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "8b1b45bf25",
+  "k": "Ballon lancé dans le soleil ou le vent (côté changé à chaque série)",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f809a265c7",
+  "k": "Deux réceptionneurs : celui qui annonce prend, l'autre se place en soutien",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "64cb87a8c4",
+  "k": "Réception puis jeu au pied de dégagement immédiat",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "dc2d574c32",
+  "k": "Arrières, ailiers, et tous les joueurs",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "d461de752c",
+  "k": "Rebond défensif : bloquer avant de sauter (box-out)",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "77b32be19f",
+  "k": "Un ballon, un panier, 2 partenaires",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "38dbda3cb3",
+  "k": "Prendre le rebond défensif en coupant d'abord la route de son adversaire, puis en sautant au bon moment.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0b836c7337",
+  "k": "Ton adversaire direct à 4-5 m du panier, toi entre lui et le panier ; un partenaire tire depuis l'extérieur.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "13c56cb548",
+  "k": "Au tir, regarde d'abord ton adversaire, pas le ballon : avance vers lui, pivote et pose ton dos contre lui, fesses basses, coudes écartés à hauteur d'épaules.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "bdf0b99aea",
+  "k": "Tiens-le derrière toi en petits pas glissés, sans le pousser avec les mains, le temps que le ballon touche le cercle.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0781052246",
+  "k": "Saute vers le ballon à deux mains, ramène-le sous le menton, coudes sortis, et fais aussitôt la première passe vers l'extérieur.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5b57234fa5",
+  "k": "Le contact d'abord, le ballon ensuite : celui qui regarde le ballon se fait passer devant",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "cc01135cb3",
+  "k": "Position basse, appuis larges : c'est le bas du corps qui tient, pas les bras",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2149a24742",
+  "k": "Deux mains sur le ballon, ramené sous le menton : un rebond à une main se perd",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2dafb7633d",
+  "k": "2 séries de 5, adversaire passif, sans saut",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "cdde39dbc3",
+  "k": "1 box-out sans saut, adversaire passif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "48c27ed29f",
+  "k": "3 séries de 6, adversaire qui essaie de passer à 60 %",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e980afc2a2",
+  "k": "1 box-out + rebond",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "14ef8bcf82",
+  "k": "3 séries de 8, adversaire actif, première passe vers l'extérieur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "4dd82c7da2",
+  "k": "1 box-out + rebond + passe",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f018079166",
+  "k": "4 séries de 8 à deux contre deux : la série compte si ton adversaire ne touche pas le ballon",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b0b71d8a4e",
+  "k": "Rebond à 2 contre 2",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "25c1ffe002",
+  "k": "Sur 306 matchs d'un championnat professionnel espagnol (saison 2004-2005), le rebond défensif est la seule statistique qui a distingué les équipes gagnantes des équipes battues dans toutes les analyses, et la première dans les matchs serrés, à 12 points d'écart ou moins (Gómez, Lorenzo, Sampaio, Ibáñez et Ortega, 2008). Sauter et lutter pour la place sous le panier fait partie des efforts les plus fréquents du basketteur en match (Stojanović, 2018).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "8a015a1fa8",
+  "k": "Dos contre lui",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "4d36dc9f4d",
+  "k": "Saut à deux mains",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "031e1d4e63",
+  "k": "Force du bas du corps en position basse, détente",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9749266e85",
+  "k": "Pivot, dos au contact, saut à deux mains, ballon protégé",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "a1c37b08f2",
+  "k": "Finir la défense par la possession du ballon",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2bb7c28520",
+  "k": "Sous un panier, par trois : un tireur, un attaquant, un défenseur ; on tourne toutes les séries. Contact du dos seulement : pas de poussée des mains, pas de coude vers l'adversaire.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b86e37445e",
+  "k": "Tir pris des deux côtés du panier",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5bb5b2c41a",
+  "k": "Adversaire qui part de plus loin, avec élan",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "ccc3b54ca2",
+  "k": "Rebond suivi d'une passe de contre-attaque",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "fce886d046",
+  "k": "Tous, surtout les intérieurs",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "70ad1973d5",
+  "k": "Arrêt sur deux appuis et pivot : genou dans l'axe",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f971f6f945",
+  "k": "Un ballon, 3 plots, un partenaire",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3516cb6617",
+  "k": "S'arrêter net en dribble sans marcher, genou solide, puis pivoter pour protéger le ballon et passer.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "859d46efa5",
+  "k": "Dribble à vitesse moyenne vers un plot à 6 m.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "749d602b5a",
+  "k": "Au plot, arrêt en un temps : petit saut, les deux pieds se posent ensemble, largeur d'épaules, hanches en arrière, genoux au-dessus des pieds.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "eb747a489e",
+  "k": "Tiens 1 s, ballon protégé sous le menton, puis pivote d'un quart de tour sur un pied pour te mettre dos au défenseur.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0834d59b95",
+  "k": "Passe à un partenaire et repars vers le plot suivant ; alterne pivot avant et pivot arrière.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c98306099c",
+  "k": "Les deux pieds se posent ensemble : tu gardes le choix du pied de pivot",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1970b3f702",
+  "k": "Hanches en arrière pour freiner, genou jamais rentré vers l'intérieur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "45dceae05b",
+  "k": "Le pied de pivot reste au sol : il tourne sur l'avant du pied, il ne glisse pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9d9f389950",
+  "k": "2 séries de 6 arrêts au trot, ballon en main, sans dribble",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3a8e21af55",
+  "k": "1 arrêt + pivot au trot",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "7cb862055d",
+  "k": "3 séries de 6 à vitesse moyenne",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5e9c101231",
+  "k": "1 arrêt en dribble + pivot + passe",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "ed90da7e5f",
+  "k": "3 séries de 8, pivot avant ou arrière annoncé au dernier moment",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "aaf184d9f4",
+  "k": "1 arrêt rapide, pivot annoncé",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "df6e877d8a",
+  "k": "4 séries de 8 : passe reçue en course, arrêt, pivot sous la pression d'un défenseur passif",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "697d5e29ee",
+  "k": "Arrêt après une passe reçue en course",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "eeebd78549",
+  "k": "Dans 25 lycées canadiens (920 joueurs de 12 à 18 ans), ajouter un complément d'échauffement et un programme d'équilibre sur planche, à faire chez soi, a réduit d'environ 30 % les blessures aiguës (risque relatif 0,71) ; la baisse des entorses de cheville allait dans le même sens sans être significative (Emery, Rose, McAllister et Meeuwisse, 2007). Seuls 60 % des joueurs ont suivi le programme à la maison : c'est la régularité qui protège. Et plus l'arrêt est brusque, plus le freinage doit commencer tôt (Dos'Santos, Thomas, Comfort et Jones, 2018).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "102bcc338d",
+  "k": "Arrêt",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "3b394133e9",
+  "k": "Dribble puis arrêt",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "87d13603d8",
+  "k": "Pivot + passe",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "8b68314183",
+  "k": "Force excentrique et contrôle du genou",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "eb3487a1cd",
+  "k": "Arrêt en un temps, pied de pivot, protection du ballon",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "9e1a87b881",
+  "k": "S'arrêter sans marcher ni perdre le ballon, et sans se blesser",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c21f9025e0",
+  "k": "Une ligne de 3 plots espacés de 6 m, un partenaire sur le côté pour la passe (ou un mur). À faire 2 à 3 fois par semaine à l'échauffement.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c1d94f3cd2",
+  "k": "Arrêt sur une passe reçue plutôt qu'en dribble",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "4dd1acf7e9",
+  "k": "Pivot puis tir à mi-distance",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "394e27265f",
+  "k": "Arrêt sur un signal sonore, plot non annoncé",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5bbb5ddbf6",
+  "k": "Tous, et le retour après une entorse de cheville ou un ligament croisé (avec l'accord du kiné)",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2bf0486d90",
+  "k": "Contre-attaque : sprint dans son couloir et double pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "46bb139e1c",
+  "k": "Un ballon, un panier, un passeur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b475495f6e",
+  "k": "Transformer un rebond en panier facile : sprinter dans son couloir et finir en double pas sans ralentir.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e488ccd403",
+  "k": "Départ sous ton panier, comme après un rebond ; un partenaire garde le ballon.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "b1e69083a3",
+  "k": "Sprinte dans ton couloir le long de la ligne de touche, tête levée, en regardant le ballon par-dessus l'épaule.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "da684fcd46",
+  "k": "Reçois la passe vers la ligne médiane ou plus loin, sans ralentir, puis attaque le panier en diagonale.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "da92543bca",
+  "k": "Double pas : deux appuis après la réception (droit puis gauche pour finir main droite), le genou du côté du tir monte, ballon posé contre la planche.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "d6a78a17c0",
+  "k": "Sprinte d'abord, regarde ensuite : on court dans son couloir, pas vers le ballon",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "a19f26403d",
+  "k": "Reçois en courant, mains devant toi : chaque ralentissement laisse le défenseur revenir",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0bb2f8f44e",
+  "k": "Dernier appui plus court pour monter : la vitesse devient de la hauteur",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "d148065e09",
+  "k": "2 séries de 4 à 70 %, finition en double pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "209d0e3bf6",
+  "k": "1 contre-attaque à 70 %",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "f20da953be",
+  "k": "3 séries de 5, alterne main droite et main gauche",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "495cb92f1e",
+  "k": "3 séries de 6, passe reçue après la ligne médiane",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "e2f09b5944",
+  "k": "1 contre-attaque, passe longue",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "03355df3ed",
+  "k": "4 séries de 6 : un défenseur part 2 m derrière toi",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "513e5f7cfc",
+  "k": "Contre-attaque, défenseur qui revient",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "2f74b6b320",
+  "k": "En match, le basketteur alterne sans cesse sprints, sauts et changements de direction, entrecoupés de phases plus calmes (Stojanović, 2018) : la contre-attaque est le moment où ces qualités se paient en points. Finir à pleine vitesse demande de transformer l'élan en saut, et l'extension part d'abord des jambes, comme pour le tir en suspension (Struzik, Pietraszewski et Zawadzki, 2014).",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "6487e166bd",
+  "k": "Départ (rebond)",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "cb25ffe90b",
+  "k": "Sprint dans ton couloir",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "1f30dbcddb",
+  "k": "Double pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "5229d4a40a",
+  "k": "Vitesse de course et détente en mouvement",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "fe1f009c95",
+  "k": "Course dans son couloir, réception en course, double pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "0e3ed2e42f",
+  "k": "Marquer avant que la défense soit replacée",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "be69b05941",
+  "k": "Terrain entier, un passeur (ou un coach) au rebond. Seul ou par deux, un côté puis l'autre ; récupère en marchant le long de la touche.",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "c29b1fb8ad",
+  "k": "Finition main faible",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "36650ffd7f",
+  "k": "Deux attaquants contre un défenseur : passe ou double pas",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "06907f7f98",
+  "k": "Départ sur un rebond réellement pris",
+  "kind": "content",
+  "where": "content:DRILLS",
+  "n": 1
+ },
+ {
+  "h": "6db962f19d",
+  "k": "Tous, surtout arrières et ailiers",
   "kind": "content",
   "where": "content:DRILLS",
   "n": 1
@@ -27171,7 +28417,7 @@
   "k": "Fais chauffer les flocons et le lait 4 à 5 minutes en remuant.",
   "kind": "content",
   "where": "content:RECETTES",
-  "n": 1
+  "n": 2
  },
  {
   "h": "81c3378cfc",
@@ -28357,6 +29603,111 @@
   "n": 1
  },
  {
+  "h": "6a65676d33",
+  "k": "Soupe de lentilles vertes, poireaux et carottes",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "1d2f890014",
+  "k": "Fais revenir l'oignon et le poireau émincés 5 minutes dans l'huile.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "e6071a00bc",
+  "k": "Ajoute les carottes en rondelles, les lentilles rincées, le thym et 700 ml d'eau.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "37ffc1041d",
+  "k": "Laisse cuire 25 minutes à petits bouillons, jusqu'à ce que les lentilles soient tendres. Sale en fin de cuisson.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "d1df986664",
+  "k": "Mixe la moitié pour épaissir, garde le reste en morceaux, et sers avec le pain grillé.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "9adb2fb6c4",
+  "k": "Les lentilles apportent à la fois le féculent et une bonne part des protéines : un repas complet en un bol, qui se garde 3 jours au réfrigérateur.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "3441434488",
+  "k": "Pâtes complètes, brocoli et poulet au parmesan",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "77c774a41a",
+  "k": "Cuis les pâtes ; ajoute les bouquets de brocoli dans la même eau 4 minutes avant la fin.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "f5578900c6",
+  "k": "Pendant ce temps, saisis le poulet en dés 6 à 8 minutes dans l'huile avec l'ail.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "37d36929b0",
+  "k": "Égoutte pâtes et brocoli en gardant un fond d'eau de cuisson, mélange avec le poulet.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "c4a5247e05",
+  "k": "Parsème de parmesan et poivre.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "17fd524529",
+  "k": "Une seule casserole pour les pâtes et le légume : le plat du midi d'un jour d'entraînement, prêt en 20 minutes.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "fa8d0dada7",
+  "k": "Porridge poire, cannelle et noisettes",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "5723dfa5aa",
+  "k": "Ajoute la poire en dés et la cannelle les 2 dernières minutes.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
+  "h": "16d122d7b5",
+  "k": "Hors du feu, incorpore le skyr et parsème de noisettes concassées.",
+  "kind": "content",
+  "where": "content:RECETTES",
+  "n": 1
+ },
+ {
   "h": "c20aca8206",
   "k": "Shake récup banane-whey",
   "kind": "content",
@@ -29187,7 +30538,7 @@
   "k": "Défenseur",
   "kind": "content",
   "where": "content:SPORTS",
-  "n": 8
+  "n": 9
  },
  {
   "h": "fb90fb1713",
@@ -29474,7 +30825,7 @@
   "k": "Passeur",
   "kind": "content",
   "where": "content:SPORTS",
-  "n": 4
+  "n": 6
  },
  {
   "h": "9ec8b0c53d",
@@ -34526,7 +35877,7 @@
   "k": "Départ",
   "kind": "string",
   "where": "src/04_client.js:757",
-  "n": 32
+  "n": 33
  },
  {
   "h": "e42111f68e",
@@ -35480,7 +36831,7 @@
   "k": "Toi",
   "kind": "string",
   "where": "src/04_client.js:962",
-  "n": 18
+  "n": 21
  },
  {
   "h": "058818ff08",
@@ -55296,14 +56647,14 @@
   "k": "la grande finale du handball",
   "kind": "string",
   "where": "src/26_saisons.js:23",
-  "n": 1
+  "n": 2
  },
  {
   "h": "26a13cc3f2",
   "k": "Le handball à l'honneur",
   "kind": "string",
   "where": "src/26_saisons.js:24",
-  "n": 1
+  "n": 2
  },
  {
   "h": "2a96c12508",
@@ -55317,7 +56668,7 @@
   "k": "Défi explosivité",
   "kind": "string",
   "where": "src/26_saisons.js:25",
-  "n": 1
+  "n": 2
  },
  {
   "h": "598c509323",
@@ -55621,297 +56972,325 @@
   "n": 1
  },
  {
+  "h": "c65dc715b2",
+  "k": "Grand rendez-vous européen du handball",
+  "kind": "string",
+  "where": "src/26_saisons.js:44",
+  "n": 1
+ },
+ {
+  "h": "4297c24b8c",
+  "k": "Du 13 au 30 janvier, une grande compétition européenne de handball. Mets-toi au rythme des handballeurs : sauts, sprints, changements de direction.",
+  "kind": "string",
+  "where": "src/26_saisons.js:45",
+  "n": 1
+ },
+ {
+  "h": "72bb47c39b",
+  "k": "6 séances entre le 13 et le 30 janvier.",
+  "kind": "string",
+  "where": "src/26_saisons.js:46",
+  "n": 1
+ },
+ {
+  "h": "9885fdf6ba",
+  "k": "Relance éclair",
+  "kind": "string",
+  "where": "src/26_saisons.js:46",
+  "n": 1
+ },
+ {
   "h": "16b878bab0",
   "k": "Nouvel an",
   "kind": "string",
-  "where": "src/26_saisons.js:45",
+  "where": "src/26_saisons.js:48",
   "n": 1
  },
  {
   "h": "78a5992f32",
   "k": "le Nouvel an",
   "kind": "string",
-  "where": "src/26_saisons.js:45",
+  "where": "src/26_saisons.js:48",
   "n": 1
  },
  {
   "h": "b959b72a27",
   "k": "Bonne année",
   "kind": "string",
-  "where": "src/26_saisons.js:46",
+  "where": "src/26_saisons.js:49",
   "n": 1
  },
  {
   "h": "7f68624705",
   "k": "Une nouvelle année commence : on la lance en force.",
   "kind": "string",
-  "where": "src/26_saisons.js:46",
+  "where": "src/26_saisons.js:49",
   "n": 1
  },
  {
   "h": "2aafd89a3a",
   "k": "Démarrage en trombe",
   "kind": "string",
-  "where": "src/26_saisons.js:47",
+  "where": "src/26_saisons.js:50",
   "n": 1
  },
  {
   "h": "94333029ca",
   "k": "3 séances entre le 27 décembre et le 7 janvier.",
   "kind": "string",
-  "where": "src/26_saisons.js:47",
+  "where": "src/26_saisons.js:50",
   "n": 1
  },
  {
   "h": "8fa9449d94",
   "k": "Départ lancé",
   "kind": "string",
-  "where": "src/26_saisons.js:47",
+  "where": "src/26_saisons.js:50",
   "n": 1
  },
  {
   "h": "2d4262ed28",
   "k": "Pâques",
   "kind": "string",
-  "where": "src/26_saisons.js:48",
+  "where": "src/26_saisons.js:51",
   "n": 2
  },
  {
   "h": "e1f2b61483",
   "k": "La chasse aux œufs",
   "kind": "string",
-  "where": "src/26_saisons.js:49",
+  "where": "src/26_saisons.js:52",
   "n": 1
  },
  {
   "h": "ccab27f31d",
   "k": "Chaque séance te rapporte un œuf : trouve-les tous avant le lundi de Pâques.",
   "kind": "string",
-  "where": "src/26_saisons.js:49",
+  "where": "src/26_saisons.js:52",
   "n": 1
  },
  {
   "h": "3f31cc4633",
   "k": "Chasse aux œufs",
   "kind": "string",
-  "where": "src/26_saisons.js:50",
+  "where": "src/26_saisons.js:53",
   "n": 1
  },
  {
   "h": "5637528109",
   "k": "5 séances dans les deux semaines avant le lundi de Pâques.",
   "kind": "string",
-  "where": "src/26_saisons.js:50",
+  "where": "src/26_saisons.js:53",
   "n": 1
  },
  {
   "h": "54df31d4f0",
   "k": "Œuf en or",
   "kind": "string",
-  "where": "src/26_saisons.js:50",
+  "where": "src/26_saisons.js:53",
   "n": 1
  },
  {
   "h": "8f40a7cc33",
   "k": "Rentrée",
   "kind": "string",
-  "where": "src/26_saisons.js:51",
+  "where": "src/26_saisons.js:54",
   "n": 1
  },
  {
   "h": "62bd590bf5",
   "k": "la rentrée",
   "kind": "string",
-  "where": "src/26_saisons.js:51",
+  "where": "src/26_saisons.js:54",
   "n": 1
  },
  {
   "h": "abf3af6120",
   "k": "C'est la rentrée",
   "kind": "string",
-  "where": "src/26_saisons.js:52",
+  "where": "src/26_saisons.js:55",
   "n": 1
  },
  {
   "h": "afddc359e7",
   "k": "Le bon moment pour reprendre un rythme régulier.",
   "kind": "string",
-  "where": "src/26_saisons.js:52",
+  "where": "src/26_saisons.js:55",
   "n": 1
  },
  {
   "h": "0ed50595bd",
   "k": "Défi de la rentrée",
   "kind": "string",
-  "where": "src/26_saisons.js:53",
+  "where": "src/26_saisons.js:56",
   "n": 1
  },
  {
   "h": "4a377c12b3",
   "k": "5 séances entre le 25 août et le 10 septembre.",
   "kind": "string",
-  "where": "src/26_saisons.js:53",
+  "where": "src/26_saisons.js:56",
   "n": 1
  },
  {
   "h": "3c86696495",
   "k": "Bonne rentrée",
   "kind": "string",
-  "where": "src/26_saisons.js:53",
+  "where": "src/26_saisons.js:56",
   "n": 1
  },
  {
   "h": "d7925e873b",
   "k": "Halloween",
   "kind": "string",
-  "where": "src/26_saisons.js:54",
+  "where": "src/26_saisons.js:57",
   "n": 2
  },
  {
   "h": "306146fe70",
   "k": "Le défi des citrouilles",
   "kind": "string",
-  "where": "src/26_saisons.js:55",
+  "where": "src/26_saisons.js:58",
   "n": 1
  },
  {
   "h": "0d0361036f",
   "k": "Fais peur à tes courbatures avant le 31 octobre.",
   "kind": "string",
-  "where": "src/26_saisons.js:55",
+  "where": "src/26_saisons.js:58",
   "n": 1
  },
  {
   "h": "706318b465",
   "k": "Défi des citrouilles",
   "kind": "string",
-  "where": "src/26_saisons.js:56",
+  "where": "src/26_saisons.js:59",
   "n": 1
  },
  {
   "h": "f829a4c2a6",
   "k": "4 séances entre le 17 et le 31 octobre.",
   "kind": "string",
-  "where": "src/26_saisons.js:56",
+  "where": "src/26_saisons.js:59",
   "n": 1
  },
  {
   "h": "c79e04edaf",
   "k": "Citrouille d'or",
   "kind": "string",
-  "where": "src/26_saisons.js:56",
+  "where": "src/26_saisons.js:59",
   "n": 1
  },
  {
   "h": "f74a492d6b",
   "k": "Noël",
   "kind": "string",
-  "where": "src/26_saisons.js:57",
+  "where": "src/26_saisons.js:60",
   "n": 2
  },
  {
   "h": "15076ea3e2",
   "k": "Le défi de l'Avent",
   "kind": "string",
-  "where": "src/26_saisons.js:58",
+  "where": "src/26_saisons.js:61",
   "n": 1
  },
  {
   "h": "1cc0f0fd15",
   "k": "Une case par jour jusqu'au 24 décembre : chaque jour où tu bouges compte.",
   "kind": "string",
-  "where": "src/26_saisons.js:58",
+  "where": "src/26_saisons.js:61",
   "n": 1
  },
  {
   "h": "9ff1309546",
   "k": "Défi de l'Avent",
   "kind": "string",
-  "where": "src/26_saisons.js:59",
+  "where": "src/26_saisons.js:62",
   "n": 1
  },
  {
   "h": "3e68ac1bf4",
   "k": "Bouge au moins 10 minutes 20 jours sur 24 : séance, séance flash, récup, marche ou case cochée.",
   "kind": "string",
-  "where": "src/26_saisons.js:59",
+  "where": "src/26_saisons.js:62",
   "n": 1
  },
  {
   "h": "06330e9ff3",
   "k": "Étoile de l'Avent",
   "kind": "string",
-  "where": "src/26_saisons.js:59",
+  "where": "src/26_saisons.js:62",
   "n": 1
  },
  {
   "h": "14e95c74f5",
   "k": "J-{} avant {}",
   "kind": "pattern",
-  "where": "src/26_saisons.js:125",
+  "where": "src/26_saisons.js:128",
   "n": 1
  },
  {
   "h": "8892d22143",
   "k": "C'est le jour J",
   "kind": "string",
-  "where": "src/26_saisons.js:126",
+  "where": "src/26_saisons.js:129",
   "n": 1
  },
  {
   "h": "abc59c55f9",
   "k": "C'est aujourd'hui",
   "kind": "string",
-  "where": "src/26_saisons.js:126",
+  "where": "src/26_saisons.js:129",
   "n": 1
  },
  {
   "h": "e6346eab92",
   "k": "La compétition est terminée",
   "kind": "string",
-  "where": "src/26_saisons.js:127",
+  "where": "src/26_saisons.js:130",
   "n": 1
  },
  {
   "h": "8cfff1e427",
   "k": "Bonnes fêtes",
   "kind": "string",
-  "where": "src/26_saisons.js:127",
+  "where": "src/26_saisons.js:130",
   "n": 1
  },
  {
   "h": "b7271f4e4d",
   "k": "Défi réussi : badge «",
   "kind": "string",
-  "where": "src/26_saisons.js:161",
+  "where": "src/26_saisons.js:164",
   "n": 2
  },
  {
   "h": "37a4d5e1c2",
   "k": "» débloqué !",
   "kind": "string",
-  "where": "src/26_saisons.js:161",
+  "where": "src/26_saisons.js:164",
   "n": 1
  },
  {
   "h": "b594eddd47",
   "k": "Défi réussi : badge « {} » débloqué !",
   "kind": "pattern",
-  "where": "src/26_saisons.js:161",
+  "where": "src/26_saisons.js:164",
   "n": 1
  },
  {
   "h": "82a8201886",
   "k": "Aperçu : la case n'est pas enregistrée.",
   "kind": "string",
-  "where": "src/26_saisons.js:164",
+  "where": "src/26_saisons.js:167",
   "n": 1
  },
  {
   "h": "eb94016928",
   "k": "Journée comptée pour le défi.",
   "kind": "string",
-  "where": "src/26_saisons.js:166",
+  "where": "src/26_saisons.js:169",
   "n": 1
  },
  {
@@ -55919,21 +57298,21 @@
   "k": "Voir le défi",
   "kind": "text",
   "ctx": "<section className={} aria-label={}> <div className=\"saison-h\"><span className=\"saison-i\"><{} k={} size={} /></span> <div><div className=\"eyebrow\">{}</div><h3>{}</h3></div></div> <p>{}</p> <div className=\"saison-d\"><div className=\"saison-dh\"><b>{}</b><span>{} / {} {}</span></div> <{} value={} /> <p className=\"small\">{}</p></div> <div className=\"btnrow\"> {} {} <{} small kind=\"ghost\" onClick={}>Voir",
-  "where": "src/26_saisons.js:171",
+  "where": "src/26_saisons.js:174",
   "n": 1
  },
  {
   "h": "ac0868f839",
   "k": "» débloqué. Bravo !",
   "kind": "string",
-  "where": "src/26_saisons.js:177",
+  "where": "src/26_saisons.js:180",
   "n": 1
  },
  {
   "h": "762487b4e9",
   "k": "Défi réussi : badge « {} » débloqué. Bravo !",
   "kind": "pattern",
-  "where": "src/26_saisons.js:177",
+  "where": "src/26_saisons.js:180",
   "n": 1
  },
  {
@@ -55941,7 +57320,7 @@
   "k": "J'ai bougé aujourd'hui",
   "kind": "text",
   "ctx": "<{} small onClick={}>J'ai bougé aujourd'hui</{}>",
-  "where": "src/26_saisons.js:179",
+  "where": "src/26_saisons.js:182",
   "n": 1
  },
  {
@@ -55949,7 +57328,7 @@
   "k": "✓ Aujourd'hui compte",
   "kind": "text",
   "ctx": "<span className=\"saison-ok\">✓ Aujourd'hui compte</span>",
-  "where": "src/26_saisons.js:180",
+  "where": "src/26_saisons.js:183",
   "n": 1
  },
  {
@@ -55957,7 +57336,7 @@
   "k": "Du",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p>{}</p> <p className=\"small muted\">Du {} au {} · objectif {} · {}</p> {} <p className=\"small muted\">Comptent : tes séances du programme et tes séances en plus{}. À la fin, un badge rejoint ta carte athlète.</p> </div>",
-  "where": "src/26_saisons.js:188",
+  "where": "src/26_saisons.js:191",
   "n": 1
  },
  {
@@ -55965,7 +57344,7 @@
   "k": "· objectif",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p>{}</p> <p className=\"small muted\">Du {} au {} · objectif {} · {}</p> {} <p className=\"small muted\">Comptent : tes séances du programme et tes séances en plus{}. À la fin, un badge rejoint ta carte athlète.</p> </div>",
-  "where": "src/26_saisons.js:188",
+  "where": "src/26_saisons.js:191",
   "n": 1
  },
  {
@@ -55973,7 +57352,7 @@
   "k": "Comptent : tes séances du programme et tes séances en plus",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p>{}</p> <p className=\"small muted\">Du {} au {} · objectif {} · {}</p> {} <p className=\"small muted\">Comptent : tes séances du programme et tes séances en plus{}. À la fin, un badge rejoint ta carte athlète.</p> </div>",
-  "where": "src/26_saisons.js:188",
+  "where": "src/26_saisons.js:191",
   "n": 1
  },
  {
@@ -55981,21 +57360,21 @@
   "k": ". À la fin, un badge rejoint ta carte athlète.",
   "kind": "text",
   "ctx": "<div className=\"stack\"> <p>{}</p> <p className=\"small muted\">Du {} au {} · objectif {} · {}</p> {} <p className=\"small muted\">Comptent : tes séances du programme et tes séances en plus{}. À la fin, un badge rejoint ta carte athlète.</p> </div>",
-  "where": "src/26_saisons.js:188",
+  "where": "src/26_saisons.js:191",
   "n": 1
  },
  {
   "h": "974be5a268",
   "k": "réussi",
   "kind": "string",
-  "where": "src/26_saisons.js:190",
+  "where": "src/26_saisons.js:193",
   "n": 1
  },
  {
   "h": "419f78784e",
   "k": ", tes activités importées, les jours à 8 000 pas et les cases cochées",
   "kind": "string",
-  "where": "src/26_saisons.js:192",
+  "where": "src/26_saisons.js:195",
   "n": 1
  },
  {
@@ -56003,7 +57382,7 @@
   "k": "En ce moment ·",
   "kind": "text",
   "ctx": "<section className={} aria-label={}> <div className=\"saison-h\"><span className=\"saison-i\"><{} k={} size={} /></span> <div><div className=\"eyebrow\">En ce moment · {}</div><h3>{}</h3></div></div> <p>{} <b>{}</b> : {}</p> {} </section>",
-  "where": "src/26_saisons.js:216",
+  "where": "src/26_saisons.js:219",
   "n": 1
  },
  {
@@ -56011,7 +57390,7 @@
   "k": "Je relève le défi",
   "kind": "text",
   "ctx": "<div className=\"btnrow\"><{} small onClick={}>Je relève le défi</{}></div>",
-  "where": "src/26_saisons.js:220",
+  "where": "src/26_saisons.js:223",
   "n": 1
  },
  {

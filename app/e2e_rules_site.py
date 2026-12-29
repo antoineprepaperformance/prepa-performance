@@ -4,8 +4,9 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, json, os, urllib.request
 from playwright.async_api import async_playwright
-URL = "http://127.0.0.1:8123/index.html"
-EMU = "http://127.0.0.1:9099"
+import ports
+URL = ports.site()
+EMU = ports.emu()
 OUT = HERE + "/shots/rules_site"; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
 errs, fails, oks = [], [], []

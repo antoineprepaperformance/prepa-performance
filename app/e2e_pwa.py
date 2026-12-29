@@ -3,7 +3,8 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, json, subprocess, sys, time
 from playwright.async_api import async_playwright
-PORT = 8124
+import ports
+PORT = ports.libre(8124)
 async def run():
     # copie du site publié avec la configuration vierge (le vrai config.js peut être rempli)
     import shutil, tempfile, re

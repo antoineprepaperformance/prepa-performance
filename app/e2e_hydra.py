@@ -3,7 +3,8 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, subprocess, sys, time, os, datetime, re
 from playwright.async_api import async_playwright
-PORT = 8767
+import ports
+PORT = ports.libre(8767)
 OUT = HERE + "/shots/hydra"
 os.makedirs(OUT, exist_ok=True)
 URL = f"http://localhost:{PORT}/index.html"

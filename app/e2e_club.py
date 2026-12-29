@@ -10,9 +10,10 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, json, os, subprocess, sys, time, urllib.error, urllib.request
 from playwright.async_api import async_playwright
-PORT = 8833
+import ports
+PORT = ports.libre(8833)
 URL = f"http://127.0.0.1:{PORT}/index.html"
-EMU = "http://127.0.0.1:9099"
+EMU = ports.emu()
 OUT = HERE + "/shots/club"; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
 errs = []

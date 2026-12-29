@@ -15,6 +15,7 @@ TEST = "--test" in sys.argv
 REPO = ROOT.parent if (ROOT.parent / "MISE_EN_LIGNE.md").exists() else ROOT.parent / "repo"   # dépôt GitHub : app/ (sources) et docs/ (site)
 OUT = (ROOT / "site_test") if TEST else (REPO / "docs")
 sys.path.insert(0, str(ROOT))
+import ports
 from content_exercises import LIB
 from content_programs import PROGRAMS, T, TESTS, CHECKIN, SCREENING, OFFERS, CLUB
 from content_niveaux import NIVEAU_CONTENT
@@ -138,7 +139,7 @@ window.SITE_CONFIG = {
 TEST_CONFIG = """window.SITE_CONFIG = {
   firebase: { apiKey: "demo-key", authDomain: "localhost", projectId: "demo-prepa", appId: "demo-app" },
   coachEmails: ["coach@test.fr"],
-  emulators: { auth: "http://127.0.0.1:9099" },
+  emulators: { auth: "__EMU__" },
   authPersistence: "session",
   offline: false,
   legal: { editeur: "Antoine Limousi", siret: "123 456 789 00012", adresse: "Bordeaux", email: "contact@test.fr" }
@@ -146,7 +147,9 @@ TEST_CONFIG = """window.SITE_CONFIG = {
 """
 cfg = OUT / "config.js"
 if TEST:
-    cfg.write_text(TEST_CONFIG)
+    # l'emulateur d'authentification suit PREPA_PORT_EMU (voir ports.py) : deux batteries en parallele
+    # ont chacune le leur, et le site de test doit parler au sien, pas a celui du voisin.
+    cfg.write_text(TEST_CONFIG.replace("__EMU__", ports.emu()))
 elif not cfg.exists():
     cfg.write_text(CONFIG_TEMPLATE)
 

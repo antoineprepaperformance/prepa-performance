@@ -3,10 +3,12 @@ import asyncio, subprocess, sys, time
 import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 from playwright.async_api import async_playwright
+import ports
+PORT = ports.libre(8765)
 OUT = HERE + "/shots/card"
 errs = []
 async def run():
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", "8765"], cwd=HERE + "/test", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], cwd=HERE + "/test", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
     try:
         async with async_playwright() as p:
@@ -16,7 +18,7 @@ async def run():
                 pg = await c.new_page()
                 pg.on("console", lambda m: errs.append(m.type + ": " + m.text) if m.type in ("error", "warning") and "Failed to load" not in m.text else None)
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
-                await pg.goto("http://localhost:8765/index.html?as=owner"); await pg.wait_for_timeout(900)
+                await pg.goto(f"http://localhost:{PORT}/index.html?as=owner"); await pg.wait_for_timeout(900)
                 if name == "d":
                     await pg.locator("ul.alerts button", has_text="Lucas").first.click(); await pg.wait_for_timeout(500)
                     await pg.get_by_role("radio", name="Vue d'ensemble").click(); await pg.wait_for_timeout(400)

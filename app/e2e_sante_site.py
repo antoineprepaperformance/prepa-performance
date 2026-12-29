@@ -5,8 +5,9 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, datetime, json, os, re, urllib.request
 from playwright.async_api import async_playwright
-URL = "http://127.0.0.1:8123/index.html"
-EMU = "http://127.0.0.1:9099"
+import ports
+URL = ports.site()
+EMU = ports.emu()
 RELAY = "https://relais-test.example.workers.dev"
 RACC = "https://www.icloud.com/shortcuts/0a1b2c3d4e5f60718293a4b5c6d7e8f9"
 IPHONE = "Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1' }); window.__openUrl = (u) => { window.__opened = (window.__opened || []).concat([u]); };"

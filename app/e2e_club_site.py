@@ -8,8 +8,9 @@ import asyncio, datetime, json, os, sys, urllib.request
 from playwright.async_api import async_playwright
 sys.path.insert(0, HERE)
 import fixture_saison
-URL = "http://127.0.0.1:8123/index.html"
-EMU = "http://127.0.0.1:9099"
+import ports
+URL = ports.site()
+EMU = ports.emu()
 OUT = HERE + "/shots/club_site"; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
 XLSX = OUT + "/saison_fictive.xlsx"

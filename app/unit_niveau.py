@@ -1,7 +1,9 @@
 """Tests unitaires : profils, cohérence, dosage, forme du jour, affûtage, commandes, codes, cycles (fonctions de l'application exécutées dans le navigateur)."""
 import asyncio, json, pathlib, subprocess, sys, time
 from playwright.async_api import async_playwright
+import ports
 HERE = pathlib.Path(__file__).resolve().parent
+PORT = ports.libre(8767)
 JS = r"""
 (() => {
   const R = [];
@@ -91,14 +93,14 @@ JS = r"""
 })()
 """
 async def run():
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", "8767"], cwd=str(HERE / "test"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], cwd=str(HERE / "test"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(); pg = await b.new_page()
             errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.goto("http://localhost:8767/index.html?as=u_unit"); await pg.wait_for_timeout(800)
+            await pg.goto(f"http://localhost:{PORT}/index.html?as=u_unit"); await pg.wait_for_timeout(800)
             res = await pg.evaluate(JS)
             await b.close()
     finally:

@@ -5,10 +5,11 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, subprocess, sys, time, os, json, datetime, re, urllib.request
 from playwright.async_api import async_playwright
-PORT = 8771
+import ports
+PORT = ports.libre(8771)
 OUT = HERE + "/shots/perso"; os.makedirs(OUT, exist_ok=True)
 URL = f"http://localhost:{PORT}/index.html"
-SITE = "http://127.0.0.1:8123/index.html"
+SITE = ports.site()
 TODAY = datetime.date.today()
 errs, res = [], {"ok": 0, "ko": 0}
 def hook(page, tag):

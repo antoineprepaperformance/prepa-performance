@@ -93,7 +93,7 @@ async def run():
         link = [c for c in emu("/emulator/v1/projects/demo-prepa/oobCodes")["oobCodes"] if c["email"] == "coach@test.fr"][-1]["oobLink"]
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse"); await co.wait_for_timeout(800)
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         ok(await has(co, "Pas encore installé sur le site"), "réglages : coach IA pas encore installé")
         await co.fill("#st-p", "06 12 34 56 78"); await co.fill("#st-e", "antoine@test.fr")
         await co.fill("#pay-relay", RELAY)
@@ -132,7 +132,7 @@ async def run():
         await c.locator(".p-top .back").first.click(); await c.wait_for_timeout(300)
         await co.bring_to_front(); await co.reload(); await co.wait_for_timeout(1800)
         ok(await co.locator(".side-nav .nav-n").count() == 1, "site coach : message non lu dans le menu")
-        await co.locator(".side-nav button", has_text="Messages").click(); await co.wait_for_timeout(400); await co.locator(".inbox-row", has_text="Nina Site").click(); await co.wait_for_timeout(1200)
+        await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Messages").click(); await co.wait_for_timeout(400); await co.locator(".inbox-row", has_text="Nina Site").click(); await co.wait_for_timeout(1200)
         ok(await has(co, "décaler ma séance B") and await co.locator(".msg-img img").count() == 1, "site coach : message et photo")
         await co.fill("#msg-in-coach", "Oui, sans problème : garde 48 h entre B et C.")
         await btn(co, "Envoyer", exact=True); await co.wait_for_timeout(900)

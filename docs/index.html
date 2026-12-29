@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Antoine Prépa Performance">
 <meta property="og:description" content="Programmes de préparation physique en ligne par Antoine Limousi, préparateur physique à Bordeaux : perte de poids, muscle, force, vitesse, sports collectifs, course, retour de blessure. Séances guidées, bilans et suivi chaque semaine.">
-<meta name="app-build" content="b8db4bda37">
+<meta name="app-build" content="9eade6f577">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1153,6 +1153,113 @@ small, .stat-s, .ring-t span, .tile span, .kv span, .scale-l, .pill, .field-h, .
 /* date du test qui a fait franchir le palier : la progression se lit sur la règle elle-même */
 .jg-d { font-size: 10px; color: var(--gold, #d4ad3f); letter-spacing: .02em; }
 
+/* ===== Confort (28 décembre 2026) : séance, page du jour, profil, espace coach au téléphone ===== */
+[hidden] { display: none !important; }
+/* séance : une coche par série, puis la barre du bas (avancement, récupération) */
+.sets.ck .sets-h, .sets.ck .set { grid-template-columns: 42px 1fr 1fr 48px; }
+.sets.ck .sets-h span:last-child { text-align: center; }
+.set-ok { width: 48px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 18px; font-weight: 700; line-height: 1; opacity: 0.75; }
+.set-ok[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: transparent; opacity: 1; }
+.set.ok input { color: var(--muted); }
+.player.avec-barre { padding-bottom: 84px; }
+.player .exc, .player .finish { scroll-margin-top: 14px; }
+.demo-bar ~ .player .exc, .demo-bar ~ .player .finish { scroll-margin-top: 96px; }
+.sbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 580px; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sbar-p { height: 4px; background: var(--track); }
+.sbar-p span { display: block; height: 100%; background: var(--gold); transition: width 0.25s linear; }
+.sbar-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; min-height: 64px; }
+.sbar-t { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sbar-t b { font-family: var(--f-display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sbar-t span { font-size: 14px; color: var(--muted); }
+.sbar.on .sbar-t b { font-size: 34px; line-height: 1; color: var(--gold); }
+.sbar-b { display: flex; gap: 8px; flex: none; }
+.sbar-b button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--gold-soft); background: transparent; color: var(--gold); font-weight: 600; font-size: 15px; white-space: nowrap; }
+:root[data-fs="1"] .sbar { zoom: 0.893; } :root[data-fs="2"] .sbar { zoom: 0.8; }
+
+/* un bouton d'en-tête de carte tient sur une ligne : « Choisir mes jours » en prenait trois */
+.card-h > div:first-child { min-width: 0; }
+.card-h > .btn { flex: none; white-space: nowrap; }
+
+/* partenaire : même place, même mention, deux fois moins haut */
+.part-r { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.part-b { padding-block: 14px; }
+
+/* profil : la liste des réglages est une liste, plus des liens soulignés avec une flèche à la ligne */
+.rg-l { gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.rg-l > li { position: relative; flex-wrap: nowrap; padding: 0 14px 0 0; border: 0; border-radius: 0; background: transparent; }
+.rg-l > li + li { border-top: 1px solid var(--line); }
+.rg-l > li > .linkbtn { flex: 1; min-width: 0; padding: 12px 0 12px 14px; text-decoration: none; color: var(--fg); }
+.rg-l > li > .linkbtn .muted { color: var(--muted); }
+.rg-l > li > :last-child { flex: none; color: var(--gold); font-size: 20px; }
+#rg-liste, [id^="rg-"] { scroll-margin-top: 14px; }
+
+/* cartouches d'un bilan : la première n'est plus décalée de 4 px */
+.kvs .kv + .kv { margin-top: 0; }
+
+/* Offres & réglages : titre, « Enregistrer » et onglets restent à portée pendant qu'on défile */
+.reg-top { position: sticky; top: 0; z-index: 12; background: var(--bg); padding-block: 10px; margin-top: -10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.reg-top .btnrow { align-items: center; }
+.reg-s { display: flex; flex-direction: column; gap: 18px; }
+.linktable td small { margin-top: 3px; }
+
+/* espace coach au téléphone */
+.c-tabs { display: none; }
+.plus-l { display: flex; flex-direction: column; gap: 6px; }
+.plus-l > button { display: flex; justify-content: space-between; align-items: center; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-weight: 600; font-size: 16px; color: var(--fg); }
+.plus-l > button.on { border-color: var(--gold-soft); background: var(--gold-tint); }
+@media (max-width: 900px) {
+  .side { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .side-nav { display: none; }
+  .side-f { position: static; flex: none; }
+  .side .brand-n { font-size: 13.5px; letter-spacing: 0.06em; }
+  .c-content { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .c-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .c-tabs button { position: relative; background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 2px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .c-tabs button.on { color: var(--gold); }
+  .c-tabs .nav-n { position: absolute; top: 5px; left: calc(50% + 6px); margin: 0; }
+  .reg-top { top: calc(59px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 640px) {
+  .reg-top h1 { font-size: 24px; }
+  .reg-top .page-h { flex-wrap: nowrap; align-items: center; }
+  .reg-top .btnrow { flex-wrap: nowrap; justify-content: flex-end; }
+  .reg-top .btnrow .warn-t { font-size: 12px; line-height: 1.2; text-align: right; max-width: 96px; }
+  /* tableau de bord : ce qui attend passe avant les chiffres */
+  .dash > * { order: 2; }
+  .dash > .page-h, .dash > .alert, .dash > .right { order: 0; }
+  .dash > .d-af { order: 1; }
+  .dash .page-h .btn { font-size: 14px; padding: 8px 12px; min-height: 40px; }
+  .af-pt { flex-wrap: wrap; }
+  .af-c { width: 100%; justify-content: flex-start; margin-left: -7px; }
+  /* tableaux du coach : une fiche par ligne, sans défilement de côté */
+  .ctable, .ctable tbody { display: block; }
+  .ctable thead { display: none; }
+  .ctable tbody { display: flex; flex-direction: column; gap: 10px; }
+  .ctable tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .ctable tbody th, .ctable tbody td { display: block; border: 0; padding: 0; min-width: 0; }
+  .ctable tbody th, .ctable tbody .ct-s { grid-column: 1 / -1; }
+  .ctable tbody .ct-s { order: -1; }
+  .ctable tbody th { order: -2; }
+  .ctable tbody td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); }
+  .ctable .mini { min-width: 0; }
+  .linktable, .linktable tbody, .prixtable, .prixtable tbody { display: block; }
+  .linktable thead, .prixtable thead { display: none; }
+  .linktable tbody tr, .prixtable tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .linktable tbody th, .prixtable tbody th { grid-column: 1 / -1; }
+  .linktable tbody th, .linktable tbody td, .prixtable tbody th, .prixtable tbody td { display: block; border: 0; padding: 0; min-width: 0; }
+  .linktable tbody td::before, .prixtable tbody td::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+  .linktable input, .prixtable input { min-width: 0; max-width: none; width: 100%; }
+  .dash > .alert { flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* bibliothèque d'exercices : vignette à gauche, texte à droite */
+  .exitem { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .exitem .exi-anim { grid-row: 1 / span 3; margin: 0; }
+  .exitem > :not(.exi-anim) { grid-column: 2; justify-self: start; }
+}
+
+/* page d'accueil : le nom tient sur deux lignes au téléphone, la carte du moment ne touche plus le trait */
+@media (max-width: 480px) { .l-top .brand { gap: 8px; } .l-top .brand-n { font-size: 12.5px; letter-spacing: 0.03em; } .l-top .btn.sm { padding-inline: 10px; } }
+.l-saison { margin-bottom: 26px; }
+
 </style>
 </head>
 <body>
@@ -1696,6 +1803,8 @@ const I18N_READY = (async () => {
   window.SITE = {
     configured: configured, error: err, auth: auth, fs: fs, config: C, isCoach: isCoach, isCoachEmail: isCoachEmail, persistent: persistent,
     signOut: async function () {
+      /* une séance ou un bilan en cours de saisie ne reste pas sur un appareil partagé (41_confort.js) */
+      try { localStorage.removeItem("brouillons_v1"); } catch (e) {}
       try { if (auth) await auth.signOut(); } catch (e) {}
       /* appareil partagé : on efface le cache local de la base */
       try { if (fs && typeof fs.terminate === "function") { await fs.terminate(); if (typeof fs.clearPersistence === "function") await fs.clearPersistence(); } } catch (e) {}
@@ -2871,7 +2980,7 @@ function listeNoms(noms) { return noms.map((n, i) => html`<${React.Fragment} key
 
 /* ===== Espace client ===== */
 const CLIENT_TABS = [
-  { id: "today", n: "Aujourd'hui", i: "M4 12h16M12 4v16" },
+  { id: "today", n: "Aujourd'hui", i: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6" },
   { id: "programme", n: "Programme", i: "M4 6h16M4 12h16M4 18h10" },
   { id: "bilan", n: "Bilan", i: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" },
   { id: "nutrition", n: "Nutrition", i: "M12 8c-1.2-2.2-3.4-3-5.4-2.2C3.8 7 3.6 11 5.4 14.6 6.6 17 8.4 19 10 19c.9 0 1.3-.4 2-.4s1.1.4 2 .4c1.6 0 3.4-2 4.6-4.4 1.8-3.6 1.6-7.6-1.2-8.8C15.4 5 13.2 5.8 12 8zM12 8c0-2 .8-3.6 2.6-4.4" },
@@ -2958,10 +3067,12 @@ function ClientRoot({ db, uid, settings, lib, exo, retourCoach }) {
     setSt({ phase: "app", src: ls });
   }
   if (st.phase === "detect") return html`<${Splash} text="Chargement de ton espace…" />`;
-  if (st.phase === "error") return html`<div>${retour}<div className="splash"><${Logo} size=${56} /><p>${st.msg}</p><div className="btnrow"><${Btn} onClick=${() => location.reload()}>Réessayer</${Btn}><${SignOutLink} /></div></div></div>`;
   /* le retour vers l'espace coach doit exister AVANT d'avoir un dossier d'athlète : sinon Antoine, qui
-     n'a pas encore rempli son inscription, se retrouve coincé dans l'écran d'accueil */
+     n'a pas encore rempli son inscription, se retrouve coincé dans l'écran d'accueil.
+     Déclaré avant l'écran d'erreur, qui s'en sert : plus bas, une ouverture sans réseau plantait au lieu
+     d'afficher « Pas de connexion internet » */
   const retour = retourCoach ? html`<div className="demo-bar"><span>Ton espace athlète</span><span className="btnrow"><button type="button" className="linkbtn" onClick=${retourCoach}>Revenir à mon espace coach</button></span></div>` : null;
+  if (st.phase === "error") return html`<div>${retour}<div className="splash"><${Logo} size=${56} /><p>${st.msg}</p><div className="btnrow"><${Btn} onClick=${() => location.reload()}>Réessayer</${Btn}><${SignOutLink} /></div></div></div>`;
   if (st.phase === "onboard") return html`<div>${retour}<${Onboarding} settings=${settings} onSubmit=${submit} onCode=${applyAccessCode} /></div>`;
   return html`<${ClientApp} src=${st.src} settings=${settings} lib=${lib} exo=${exo} db=${db} uid=${uid} retourCoach=${retourCoach} />`;
 }
@@ -2983,6 +3094,7 @@ function ClientApp({ src, settings, lib, exo, demo, onExit, onSwitch, db, uid, r
   const [terrain, setTerrain] = useState(null);
   const [msgs, setMsgs] = useState(false);
   useSanteImport(demo ? null : src, data.ready);
+  useEffect(() => { brAll(); }, []); /* efface les saisies de plus de 36 heures (41_confort.js) */
   /* langue de l'application enregistrée dans le profil : Antoine voit dans quelle langue écrire au client */
   useEffect(() => { if (demo || !data.ready || !data.profile || !data.profile.name || !src || !src.setProfile) return; if ((data.profile.lang || "fr") !== LANG) src.setProfile({ ...data.profile, lang: LANG }).catch(() => {}); }, [data.ready, data.profile && data.profile.lang]);
   useSantePull(demo ? null : src, relayOf(settings), !!(data.profile && data.profile.santeSync && data.profile.santeSync.on), data.ready);
@@ -3185,14 +3297,14 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const train = trainOn(prog.mods);
   const hero = !train ? html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Suivi nutrition</div>
-      <h1>${name ? name + " : " : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
+      <h1>${name ? nbTxt(name + " : ") : null}${name ? "ton suivi nutrition de la semaine" : "Ton suivi nutrition de la semaine"}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">${offerNut(plan) ? "Formule Nutrition seule : tes repères, tes repas et tes bilans sont ici. Pour ajouter des séances de musculation ou de cardio, passe à la formule Autonomie." : "Tu as choisi la nutrition seule : tes repères, tes repas et tes bilans sont ici. Tu peux ajouter la musculation ou le cardio dans ton profil."}</p>
       ${dated ? html`<p className="muted small">Formule ${offerName(plan.offer)} · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : null}
     </div>` : html`<div className="hero">
       <div className="eyebrow">Semaine ${w} sur ${ps.weeks} · Bloc ${ps.block} — ${block.n}</div>
-      <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? titreGrille
-        : next ? "prochaine séance : " + next.s.t.toLowerCase() : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
+      <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? nbTxt(titreGrille)
+        : next ? nbTxt("prochaine séance : " + next.s.t.toLowerCase()) : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
       <p className="muted small">${ps.wib === 4 ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
       ${precision}
@@ -3205,10 +3317,12 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
         <${Stat} n=${stats.logs.filter((l) => l.kind !== "presentiel").length} label="Séances au total" />
       </div>
     </div>`;
+  /* séance commencée et pas encore enregistrée (41_confort.js) : le bouton propose de la reprendre */
+  const commencee = !!(next && !data.logs[next.key] && brGet(brKey("seance", src, plan, next.key)));
   const nextB = html`${next ? html`<button type="button" className="next" onClick=${() => openSession(next)}>
       <div><div className="eyebrow">Séance ${next.extra ? "supplémentaire" : next.sid}${next.opt ? " · optionnelle" : ""}${next.s.lieu ? " · " + next.s.lieu : ""}</div>
         <div className="next-t">${next.s.t}</div><div className="muted small">${next.s.focus || ""} · ${plural(next.s.items.length, "exercice")}</div></div>
-      <span className="next-go">Commencer</span></button>` : null}`;
+      <span className="next-go">${commencee ? "Reprendre" : "Commencer"}</span></button>` : null}`;
   /* première semaine d'un client qui débute (35_demarrage.js) : un seul cap, deux séances */
   const demar = demarrageState(data, plan, prog, lib, todayISO());
   /* alertes qui ne sont pas des tâches du jour (accès, avis médical) ; bilan et tests passent dans « À faire aujourd'hui » */
@@ -3267,8 +3381,8 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const bascule = simpleParDefaut ? html`<div className="center">
     <button type="button" className="linkbtn" onClick=${basculer}>${simple ? "Afficher tout ce que l'application sait faire" : "Revenir à l'affichage simple"}</button>
     ${simple ? html`<p className="muted small">Affichage simplifié : l'essentiel d'abord. Tout le reste est là, en un bouton.</p>` : null}</div>` : null;
-  if (wide) return html`<div className="stack">${fenJours}${hero}<div className="cols2"><div className="stack">${ban}${nextB}${alerts}${vnote}${pick(["todo", "partenaire", "coach", "terrain", "week", "extras"])}${bascule}</div><div className="stack">${pick(["stats", "carte", "nutri", "habits"])}</div></div></div>`;
-  return html`<div className="stack today">${hero}${ban}${nextB}${alerts}${vnote}${pick(order)}${bascule}${fenJours}</div>`;
+  if (wide) return html`<div className="stack">${fenJours}${hero}<div className="cols2"><div className="stack">${nextB}${alerts}${vnote}${ban}${pick(["todo", "partenaire", "coach", "terrain", "week", "extras", "article"])}${bascule}</div><div className="stack">${pick(["stats", "carte", "nutri", "habits"])}</div></div></div>`;
+  return html`<div className="stack today">${hero}${nextB}${alerts}${vnote}${ban}${pick(order)}${bascule}${fenJours}</div>`;
 }
 function CoachMsg({ text, coach, title }) {
   return html`<div className="coachmsg"><${Logo} size=${26} /><div><div className="eyebrow">${title || "Message de " + (coach && coach.name || COACH_NAME_DEFAULT)}</div><p data-notr="1">${text}</p></div></div>`;
@@ -3368,7 +3482,14 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
   const items = useMemo(() => [...entry.s.items, ...preventionFor(entry, prog, plan, niv, data.profile && data.profile.sport)].map((it) => matItem(it, prog)), [entry.key, niv]);
   const [drillView, setDrillView] = useState(null);
   const spN = (sportOf(data.profile) || {}).n || "";
-  const [ready, setReady] = useState(existing && existing.readiness ? existing.readiness.values : null);
+  /* saisie gardée sur l'appareil jusqu'à l'enregistrement (41_confort.js). Reprise seulement si la séance est
+     toujours la même : mêmes exercices, dans le même ordre. */
+  const bk = brKey("seance", src, plan, entry.key);
+  const br0 = useMemo(() => { if (existing) return null; const b = brGet(bk); return b && Array.isArray(b.vals) && b.vals.length === items.length && b.vals.every((x, i) => x && x.e === items[i].e) ? b : null; }, [entry.key]);
+  const touche = useRef(!!br0), fini = useRef(false), repris = useRef(!!br0);
+  const parLui = (f) => (x) => { touche.current = true; f(x); };
+  const [ready, setReady] = useState(existing && existing.readiness ? existing.readiness.values : br0 ? br0.ready || null : null);
+  const [rest, setRest] = useState(br0 && br0.rest && br0.rest.end > Date.now() ? br0.rest : null);
   const rd = detailed ? readinessOf(ready, data) : null;
   const taper = detailed ? taperFor(plan, entry.w) : null;
   /* autorégulation (34_autoreg.js) : décision déterministe prise une fois à l'ouverture de la séance, à partir
@@ -3383,41 +3504,61 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
       const prev = prevSets(data, it.e, entry.key);
       const n = Math.max(1, d.sets || 1);
       const target = parseInt(String(d.reps), 10) || "";
+      if (br0 && Array.isArray(br0.vals[i].sets) && br0.vals[i].sets.length) return { e: it.e, sets: clone(br0.vals[i].sets), prev };
       return { e: it.e, sets: Array.from({ length: Math.max(n, ex && ex.sets ? ex.sets.length : 0) }, (_, k) => ex && ex.sets && ex.sets[k] ? { ...ex.sets[k] } : { kg: prev && prev.sets[Math.min(k, prev.sets.length - 1)] ? prev.sets[Math.min(k, prev.sets.length - 1)].kg : "", reps: target }), prev };
     }
-    return { e: it.e, done: ex ? !!ex.done : false };
+    return { e: it.e, done: ex ? !!ex.done : !!(br0 && br0.vals[i].done) };
   }));
   /* la forme du jour, l'affûtage ou l'autorégulation changent le nombre de séries : on ajuste les lignes sans perdre la saisie */
   useEffect(() => {
     if (existing) return;
+    /* saisie reprise : ses lignes sont déjà les bonnes, on ne les recompte pas à l'ouverture */
+    if (repris.current) { repris.current = false; return; }
     setVals((vs) => vs.map((v, i) => {
       if (!v.sets) return v;
       const n = Math.max(1, doses[i].sets || 1);
       if (v.sets.length === n) return v;
       const filled = v.sets.filter((s) => s.kg !== "" && s.kg !== null && s.kg !== undefined && !(v.prev && v.prev.sets.some((p) => p.kg === s.kg))).length;
-      if (v.sets.length > n) return { ...v, sets: v.sets.slice(0, Math.max(n, filled)) };
-      const last = v.sets[v.sets.length - 1] || { kg: "", reps: "" };
+      const cochees = v.sets.reduce((m, s, k) => (s.ok ? k + 1 : m), 0); /* une série cochée est faite : jamais retirée */
+      if (v.sets.length > n) return { ...v, sets: v.sets.slice(0, Math.max(n, filled, cochees)) };
+      const last = { ...(v.sets[v.sets.length - 1] || { kg: "", reps: "" }), ok: undefined };
       return { ...v, sets: [...v.sets, ...Array.from({ length: n - v.sets.length }, () => ({ ...last }))] };
     }));
   }, [doses]);
-  const [rpe, setRpe] = useState(existing ? existing.rpe : null);
-  const [duree, setDuree] = useState(existing ? existing.duree : 60);
-  const [douleur, setDouleur] = useState(existing ? existing.douleur || 0 : 0);
-  const [zone, setZone] = useState(existing ? existing.zone || "" : "");
-  const [comment, setComment] = useState(existing ? existing.comment || "" : "");
-  const [date, setDate] = useState(existing ? existing.date : (isCurrent ? todayISO() : addDays(plan.start, (entry.w - 1) * 7)));
+  const b1 = br0 || {};
+  const [rpe, setRpe] = useState(existing ? existing.rpe : b1.rpe ?? null);
+  const [duree, setDuree] = useState(existing ? existing.duree : b1.duree ?? 60);
+  const [douleur, setDouleur] = useState(existing ? existing.douleur || 0 : b1.douleur || 0);
+  const [zone, setZone] = useState(existing ? existing.zone || "" : b1.zone || "");
+  const [comment, setComment] = useState(existing ? existing.comment || "" : b1.comment || "");
+  const [date, setDate] = useState(existing ? existing.date : b1.date ? b1.date : (isCurrent ? todayISO() : addDays(plan.start, (entry.w - 1) * 7)));
   const [busy, setBusy] = useState(false);
   const [confirmDel, setConfirmDel] = useState(false);
   const [sheet, setSheet] = useState(null);
   const [film, setFilm] = useState(null);
-  const upd = (i, f) => setVals((v) => v.map((x, k) => (k === i ? f(clone(x)) : x)));
+  const upd = (i, f) => { touche.current = true; setVals((v) => v.map((x, k) => (k === i ? f(clone(x)) : x))); };
+  /* rien n'est gardé tant que le client n'a rien touché : ouvrir une séance pour la lire ne crée pas de reprise */
+  useEffect(() => { if (existing || fini.current || !touche.current) return; brSet(bk, { vals: vals.map((v) => ({ e: v.e, sets: v.sets, done: v.done })), ready, rpe, duree, douleur, zone, comment, date, rest }); }, [vals, ready, rpe, duree, douleur, zone, comment, date, rest]);
+  const faitEx = (v) => !!v && (v.sets ? v.sets.length > 0 && v.sets.every((s) => s.ok) : !!v.done);
+  const nFaits = vals.filter(faitEx).length;
+  const lancer = (d) => { const s = restSecs(d && d.rest); bipPret(); if (s) setRest({ end: Date.now() + s * 1000, total: s }); };
+  /* série cochée : la récupération prescrite démarre seule, sauf après la toute dernière de la séance */
+  const cocher = (i, k) => {
+    const on = !vals[i].sets[k].ok;
+    upd(i, (x) => { x.sets[k].ok = on ? true : undefined; return x; });
+    if (!on) return;
+    const reste = vals.some((v, j) => (v.sets ? v.sets.some((s, q) => !s.ok && !(j === i && q === k)) : !v.done));
+    if (reste) lancer(doses[i]); else setRest(null);
+  };
+  const versSuivant = () => { const k = vals.findIndex((v) => !faitEx(v)); try { const el = k < 0 ? document.querySelector(".player .finish") : document.querySelectorAll(".player .exlist > li")[k]; if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
+  const quitter = () => { if (!existing && touche.current && !fini.current) toast("Ta saisie est gardée sur cet appareil : reprends ta séance quand tu veux.", "ok"); onClose(); };
   const save = async () => {
     if (rpe === null || rpe === undefined) { toast("Indique ton effort ressenti (0 à 10) avant d'enregistrer.", "warn"); return; }
     setBusy(true);
     const log = { key: entry.key, w: entry.w, sid: entry.sid, date, title: entry.s.t, items: vals.map((v, i) => ({ e: v.e, done: v.sets ? true : !!v.done, sets: v.sets ? v.sets.map((s) => ({ kg: num(s.kg), reps: num(s.reps) })) : undefined, prev: items[i] && items[i].prev ? true : undefined })),
       rpe, duree: num(duree) || 0, load: (rpe || 0) * (num(duree) || 0), douleur, zone: douleur > 0 ? zone : "", comment, savedAt: nowISO(), niveau: niv,
       readiness: rd ? { values: ready, score: rd.score, lvl: rd.lvl } : undefined, opt: entry.opt ? true : undefined };
-    try { await src.saveLog(entry.key, log); toast("Séance enregistrée.", "ok"); onClose(); }
+    try { await src.saveLog(entry.key, log); fini.current = true; brDel(bk); toast("Séance enregistrée.", "ok"); onClose(); }
     catch (e) { toast("Enregistrement impossible. Réessaie dans un instant.", "bad"); }
     finally { setBusy(false); }
   };
@@ -3425,16 +3566,17 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
   const wu = simple && detailed && entry.s.wu && !(CONTENT.RAMP || {})[entry.s.wu] ? entry.s.wu : warmupFor(entry, prog, plan, niv);
   const nPrev = items.filter((x) => x.prev).length;
   const nSpec = items.filter((x) => x.spec).length;
-  return html`<div className="player">
-    <header className="p-top"><button type="button" className="back" onClick=${onClose} aria-label="Retour">‹</button>
+  return html`<div className=${"player" + (existing ? "" : " avec-barre")}>
+    <header className="p-top"><button type="button" className="back" onClick=${quitter} aria-label="Retour">‹</button>
       <div><div className="eyebrow">Semaine ${entry.w} · séance ${entry.extra ? "supplémentaire" : entry.sid}${entry.opt ? " (optionnelle)" : ""}${entry.s.lieu ? " · " + entry.s.lieu : ""} · profil ${nivName(niv)}</div><h2>${entry.s.t}</h2>
         ${!simple ? html`<button type="button" className="linkbtn sm" onClick=${() => setGloss(true)}>Comprendre les consignes</button>` : null}</div></header>
+    ${br0 ? html`<p className="note">Séance reprise là où tu l'avais laissée.</p>` : null}
     ${entry.s.focus ? html`<p className="muted">${entry.s.focus}</p>` : null}
     ${entry.s.modCut ? html`<p className="note">${entry.s.modCut === "cardio" ? "Version musculation : la partie cardio est retirée, comme tu l'as choisi dans ton suivi." : "Version cardio : la partie musculation est retirée, comme tu l'as choisi dans ton suivi."}</p>` : null}
     ${plan.medicalHold ? html`<div className="alert warn"><div><b>Mode Reprise</b><p>En attendant l'avis de ton médecin, les charges et les intensités sont réduites.</p></div></div>` : null}
     ${taper ? html`<div className="alert gold"><div><b>Affûtage</b><p>${taper.n}</p></div></div>` : null}
     <${AutoregNote} a=${auto} rep=${entry.rep} />
-    ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${setReady} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${setReady} data=${data} />`) : null}
+    ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${parLui(setReady)} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${parLui(setReady)} data=${data} />`) : null}
     ${wu ? html`<div className="wu"><b>${detailed && !simple ? "Échauffement RAMP" : "Échauffement"}</b><p>${wu}</p></div>` : null}
     <ol className="exlist">${items.map((it, i) => {
       const ex = exOf(it.e, plan.equipment, prog, exo);
@@ -3458,27 +3600,29 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
           <div className="btnrow"><button type="button" className="linkbtn" onClick=${() => setSheet(ex)}>Voir le mouvement</button>${ex.video ? html`<a href=${ex.video} target="_blank" rel="noopener">Voir la vidéo d'Antoine</a>` : null}
             <button type="button" className="linkbtn" onClick=${() => setFilm(ex)}>Me filmer et vérifier</button></div>
         </details>
-        ${v && v.sets ? html`<div className="sets">
-          <div className="sets-h"><span>Série</span><span>Charge (kg)</span><span>Rép.</span></div>
-          ${v.sets.map((s, k) => html`<div className="set" key=${k}><span className="set-n">${k + 1}</span>
+        ${v && v.sets ? html`<div className=${"sets" + (existing ? "" : " ck")}>
+          <div className="sets-h"><span>Série</span><span>Charge (kg)</span><span>Rép.</span>${existing ? null : html`<span>Fait</span>`}</div>
+          ${v.sets.map((s, k) => html`<div className=${"set" + (s.ok ? " ok" : "")} key=${k}><span className="set-n">${k + 1}</span>
             <input id=${"kg-" + i + "-" + k} inputMode="decimal" aria-label=${"Charge série " + (k + 1)} value=${s.kg ?? ""} placeholder=${d.kg ? fmtN(d.kg[0], 1) : ""} onChange=${(e) => upd(i, (x) => { x.sets[k].kg = e.target.value; return x; })} />
-            <input id=${"rp-" + i + "-" + k} inputMode="numeric" aria-label=${"Répétitions série " + (k + 1)} value=${s.reps ?? ""} onChange=${(e) => upd(i, (x) => { x.sets[k].reps = e.target.value; return x; })} /></div>`)}
+            <input id=${"rp-" + i + "-" + k} inputMode="numeric" aria-label=${"Répétitions série " + (k + 1)} value=${s.reps ?? ""} onChange=${(e) => upd(i, (x) => { x.sets[k].reps = e.target.value; return x; })} />
+            ${existing ? null : html`<button type="button" className="set-ok" aria-pressed=${!!s.ok} aria-label=${"Série " + (k + 1) + " faite"} onClick=${() => cocher(i, k)}>✓</button>`}</div>`)}
           <div className="sets-f">${v.prev ? html`<span className="muted small">Dernière fois (${fmtD(v.prev.date)}) : ${v.prev.sets.map((s) => (s.kg ?? "—") + " kg × " + (s.reps ?? "—")).join(" · ")}</span>` : html`<span className="muted small">Note la charge utilisée à chaque série.</span>`}
-            <button type="button" className="linkbtn" onClick=${() => upd(i, (x) => { x.sets.push({ ...(x.sets[x.sets.length - 1] || { kg: "", reps: "" }) }); return x; })}>+ série</button></div>
-        </div>` : v ? html`<button type="button" className=${"donebtn" + (v.done ? " on" : "")} aria-pressed=${!!v.done} onClick=${() => upd(i, (x) => { x.done = !x.done; return x; })}>${v.done ? "✓ Fait" : "Marquer comme fait"}</button>` : null}
+            <button type="button" className="linkbtn" onClick=${() => upd(i, (x) => { x.sets.push({ ...(x.sets[x.sets.length - 1] || { kg: "", reps: "" }), ok: undefined }); return x; })}>+ série</button></div>
+        </div>` : v ? html`<button type="button" className=${"donebtn" + (v.done ? " on" : "")} aria-pressed=${!!v.done} onClick=${() => upd(i, (x) => { x.done = !x.done; return x; })}>${v.done ? "✓ Fait" : "Marquer comme fait"}</button>
+          ${!existing && !v.done && d.sets > 1 && restSecs(d.rest) ? html`<button type="button" className="linkbtn" onClick=${() => lancer(d)}>Lancer la récupération</button>` : null}` : null}
       </li>`;
     })}</ol>
     <section className="card finish">
       <h3>Fin de séance</h3>
-      <${Field} label="Effort ressenti (0 à 10)" hint=${rpe !== null && rpe !== undefined ? RPE_LABELS[rpe] : "0 = repos, 10 = maximal"}><${Scale} id="rpe" min=${0} max=${10} value=${rpe} onChange=${setRpe} /></${Field}>
+      <${Field} label="Effort ressenti (0 à 10)" hint=${rpe !== null && rpe !== undefined ? RPE_LABELS[rpe] : "0 = repos, 10 = maximal"}><${Scale} id="rpe" min=${0} max=${10} value=${rpe} onChange=${parLui(setRpe)} /></${Field}>
       <div className="row2">
-        <${Field} label="Durée (minutes)" id="duree"><input id="duree" inputMode="numeric" value=${duree} onChange=${(e) => setDuree(e.target.value)} /></${Field}>
-        <${Field} label="Date" id="date"><input id="date" type="date" value=${date} onChange=${(e) => setDate(e.target.value)} /></${Field}>
+        <${Field} label="Durée (minutes)" id="duree"><input id="duree" inputMode="numeric" value=${duree} onChange=${(e) => parLui(setDuree)(e.target.value)} /></${Field}>
+        <${Field} label="Date" id="date"><input id="date" type="date" value=${date} onChange=${(e) => parLui(setDate)(e.target.value)} /></${Field}>
       </div>
       ${detailed && !simple ? html`<p className="muted small">Charge de la séance (effort × durée, Foster 2001) : ${rpe !== null && rpe !== undefined ? fmtN(rpe * (num(duree) || 0), 0) + " UA" : "—"}.</p>` : null}
-      <${Field} label="Douleur pendant ou après (0 à 10)" hint="Au-dessus de 3 : allège et préviens ton coach."><${Scale} id="douleur" min=${0} max=${10} value=${douleur} onChange=${setDouleur} /></${Field}>
-      ${douleur > 0 ? html`<${Field} label="Où ?" id="zone"><input id="zone" value=${zone} onChange=${(e) => setZone(e.target.value)} placeholder="Ex. genou gauche" /></${Field}>` : null}
-      <${Field} label="Commentaire (facultatif)" id="comment"><textarea id="comment" rows="3" value=${comment} onChange=${(e) => setComment(e.target.value)}></textarea></${Field}>
+      <${Field} label="Douleur pendant ou après (0 à 10)" hint="Au-dessus de 3 : allège et préviens ton coach."><${Scale} id="douleur" min=${0} max=${10} value=${douleur} onChange=${parLui(setDouleur)} /></${Field}>
+      ${douleur > 0 ? html`<${Field} label="Où ?" id="zone"><input id="zone" value=${zone} onChange=${(e) => parLui(setZone)(e.target.value)} placeholder="Ex. genou gauche" /></${Field}>` : null}
+      <${Field} label="Commentaire (facultatif)" id="comment"><textarea id="comment" rows="3" value=${comment} onChange=${(e) => parLui(setComment)(e.target.value)}></textarea></${Field}>
       <div className="actions"><${Btn} block onClick=${save} disabled=${busy}>${existing ? "Mettre à jour la séance" : "Enregistrer la séance"}</${Btn}></div>
       ${existing ? html`<div className="actions">${confirmDel ? html`<span className="small">Supprimer cette séance ?</span><${Btn} kind="danger" small onClick=${del} disabled=${busy}>Oui, supprimer</${Btn}><${Btn} kind="quiet" small onClick=${() => setConfirmDel(false)}>Annuler</${Btn}>`
         : html`<button type="button" className="linkbtn" onClick=${() => setConfirmDel(true)}>Supprimer cette séance</button>`}</div>` : null}
@@ -3487,6 +3631,7 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
     <${Modal} open=${!!sheet} wide title=${sheet ? sheet.n : ""} onClose=${() => setSheet(null)}>${sheet ? html`<${ExerciseSheet} e=${sheet.id} ex=${sheet} onFilm=${() => { setFilm(sheet); setSheet(null); }} />` : null}</${Modal}>
     <${Modal} open=${!!drillView} wide title=${drillView ? drillView.n : ""} onClose=${() => setDrillView(null)}>${drillView ? html`<${DrillSheet} d=${drillView} niveau=${niv} data=${data} profile=${data.profile} />` : null}</${Modal}>
     <${Modal} open=${!!film} wide title=${film ? "Correction vidéo · " + film.n : ""} onClose=${() => setFilm(null)}>${film ? html`<${VideoCheck} e=${film.id} ex=${film} data=${data} src=${src} plan=${plan} settings=${settings} ai=${ai} onClose=${() => setFilm(null)} />` : null}</${Modal}>
+    ${existing ? null : html`<${SeanceBar} fait=${nFaits} total=${vals.length} rest=${rest} setRest=${setRest} suivant=${versSuivant} />`}
   </div>`;
 }
 
@@ -3518,7 +3663,7 @@ function Bilans({ data, plan, prog, stats, src, lib, settings, ai, openChat }) {
       ${plan.offer === "auto" ? html`<p className="muted small">Formule Autonomie : tes bilans suivent ta forme et ta progression (carte athlète, tendances) ; ils ne reçoivent pas de réponse personnelle.</p>` : null}
       ${offerAuto(plan.offer) && !noAI(plan) ? html`<p className="muted small">Formule Autonomie + coach IA : ton bilan est analysé par le coach IA (une intelligence artificielle), qui ajuste ton programme dans des limites de sécurité. ${COACH_NAME_DEFAULT} ne répond pas personnellement aux bilans ; il est prévenu en cas de douleur ou d'alerte.</p>` : null}</div>
     <div className="weeks">${Array.from({ length: maxW }, (_, i) => i + 1).map((k) => html`<button key=${k} type="button" className=${"wk" + (k === w ? " on" : "") + (data.checkins["w" + k] ? " full" : "")} onClick=${() => setW(k)}><span>${WK}${k}</span><small>${data.checkins["w" + k] ? "✓" : "à faire"}</small></button>`)}</div>
-    <${CheckinForm} key=${"ck" + w} w=${w} prog=${prog} existing=${data.checkins["w" + w]} reply=${data.replies["w" + w]} src=${src} onSaved=${(wk) => { setSent(wk); if (ai) review(wk); }} />
+    <${CheckinForm} key=${"ck" + w} w=${w} prog=${prog} existing=${data.checkins["w" + w]} reply=${data.replies["w" + w]} src=${src} plan=${plan} onSaved=${(wk) => { setSent(wk); if (ai) review(wk); }} />
     ${sent === w ? html`<${Card} title="Ta carte athlète cette semaine" sub="Mise à jour avec ton bilan"><${CardEvo} data=${data} plan=${plan} prog=${prog} lib=${lib} /></${Card}>` : null}
     ${rev && rev.w === w ? html`<div className="coachmsg ai"><span className="ai-dot">✦</span><div className="stack-s"><div className="eyebrow">Analyse de ta semaine par le coach IA</div>
         ${rev.text ? String(rev.text).split(/\n{2,}/).map((p, k) => html`<p key=${k}>${p}</p>`) : html`<p className="muted">Le coach IA relit ta semaine (séances, charges, bilan, repas)…</p>`}
@@ -3534,19 +3679,21 @@ function Bilans({ data, plan, prog, stats, src, lib, settings, ai, openChat }) {
       ${data.replies["w" + c.w] ? html`<div className="reply"><b>Réponse :</b> <span data-notr="1">${data.replies["w" + c.w].text}</span></div>` : null}</div>`)}</${Card}>` : null}
   </div>`;
 }
-function CheckinForm({ w, prog, existing, reply, src, onSaved }) {
+function CheckinForm({ w, prog, existing, reply, src, plan, onSaved }) {
   const toast = useToast();
   const fields = CHECKIN.filter((f) => !(f.k === "pas" && !(prog.habits || []).length) && !(f.k === "nutrition" && !(prog.habits || []).length));
-  const [v, setV] = useState(() => ({ ...(existing || {}) }));
+  const bk = brKey("bilan", src, plan, "w" + w);
+  const [v, setV] = useState(() => ({ ...(existing || (brGet(bk) || {}).v || {}) }));
   const [busy, setBusy] = useState(false);
-  const set = (k, x) => setV((o) => ({ ...o, [k]: x }));
+  /* changer d'onglet au milieu du bilan ne l'efface plus (41_confort.js) */
+  const set = (k, x) => { const n = { ...v, [k]: x }; setV(n); if (!existing) brSet(bk, { v: n }); };
   const save = async () => {
     setBusy(true);
     const out = { ...v, w, at: (existing && existing.at) || nowISO(), editedAt: existing ? nowISO() : undefined };
     ["poids", "taille", "pas"].forEach((k) => { if (out[k] !== undefined) out[k] = num(out[k]); });
     Object.keys(out).forEach((k) => out[k] === undefined && delete out[k]);
     let ok = false;
-    try { await src.saveCheckin(w, out); ok = true; toast("Bilan envoyé.", "ok"); } catch (e) { toast("Envoi impossible. Réessaie dans un instant.", "bad"); } finally { setBusy(false); }
+    try { await src.saveCheckin(w, out); ok = true; brDel(bk); toast("Bilan envoyé.", "ok"); } catch (e) { toast("Envoi impossible. Réessaie dans un instant.", "bad"); } finally { setBusy(false); }
     if (ok && onSaved && !existing) onSaved(w);
   };
   return html`<${Card} title=${"Semaine " + w} sub=${existing ? "Envoyé le " + fmtD(existing.at) + " · tu peux le modifier" : "Réponds à ce qui te concerne"}>
@@ -3639,7 +3786,7 @@ function Progress({ data, plan, prog, stats, openTests, src, coach, openSante })
   const tp = testPoints(plan);
   const nextPoint = tp.find((p) => !data.tests["t" + p]);
   return html`<div className="stack">
-    <div className="hero"><div className="eyebrow">Mes progrès</div><h1>${stats.logs.filter((l) => l.kind !== "presentiel").length} séances · ${stats.adherence === null ? "régularité calculée dès la semaine 2" : Math.round(stats.adherence * 100) + " % de régularité"}</h1></div>
+    <div className="hero"><div className="eyebrow">Mes progrès</div><h1>${stats.logs.filter((l) => l.kind !== "presentiel").length} séances · ${stats.adherence === null ? "régularité calculée dès la semaine 2" : nbTxt(Math.round(stats.adherence * 100) + " % de régularité")}</h1></div>
     ${openSante ? html`<${SanteMini} data=${data} open=${openSante} />` : null}
     ${objectifs(data.profile, plan, plan && plan.programId).recomp ? html`<${RecompMesures} data=${data} stats=${stats} />` : null}
     <${Card} title="Mes tests" sub="Départ puis toutes les 4 semaines" action=${html`<${Btn} small kind="ghost" onClick=${() => openTests(nextPoint ?? 0)}>Saisir</${Btn}>`}>
@@ -3663,14 +3810,16 @@ function ClientProfile({ data, plan, prog, src, settings, coach, lib, openMsgs }
   const [code, setCode] = useState("");
   const [confirm, setConfirm] = useState(false);
   const apply = () => { try { src.applyCode(readCode(code)); setCode(""); toast("Programme mis à jour.", "ok"); } catch (e) { toast(e.message, "bad"); } };
+  const allerA = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} };
   return html`<div className="stack">
     <div className="prof-h"><button type="button" className="avbtn big" aria-label="Changer ma photo ou mon avatar" onClick=${() => setEdit(true)}><${Avatar} profile=${p} photo=${data.media && data.media.photo && data.media.photo.data} size=${72} ring=${true} /><span className="av-edit">✎</span></button>
       <div><div className="eyebrow">Mon profil</div><h1>${p.name || "Mon espace"}</h1>
       <p className="muted">${prog ? prog.n : ""} · formule ${offerName(plan && plan.offer)} · ${plan && plan.untilMs ? "accès jusqu'au " + fmtD(liteEnd(plan)) : durName(plan && plan.weeks)}</p>
-      <button type="button" className="linkbtn" onClick=${() => setEdit(true)}>Changer ma photo ou mon avatar</button></div></div>
+      <button type="button" className="linkbtn" onClick=${() => setEdit(true)}>Changer ma photo ou mon avatar</button>
+      <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => allerA("rg-liste")}>Mes réglages</${Btn}></div></div></div>
     <div className="cols2 prof"><${Card} title="Ma carte athlète" sub="Elle évolue avec tes séances, tes bilans et tes tests"><${CardPanel} data=${data} plan=${plan} prog=${prog} lib=${lib} /></${Card}>
       <${Badges} data=${data} plan=${plan} prog=${prog} lib=${lib} /></div>
-    <${Card} title="Mes réglages" sub="Tout ce que tu peux changer, au même endroit. Touche une ligne pour y aller.">
+    <div id="rg-liste"><${Card} title="Mes réglages" sub="Tout ce que tu peux changer, au même endroit. Touche une ligne pour y aller.">
       <ul className="rlist rg-l">${[
         ["rg-programme", "Mon programme", "Mes jours d'entraînement, ce que je travaille, mon matériel"],
         ["rg-objectifs", "Mes objectifs", "Ce que je cherche à obtenir"],
@@ -3679,9 +3828,9 @@ function ClientProfile({ data, plan, prog, src, settings, coach, lib, openMsgs }
         ["rg-langue", "La langue", "Français, anglais, espagnol"],
         ["rg-affichage", "L'affichage", "L'essentiel ou tout, le thème, la taille du texte"],
         ["rg-commandes", "Mes commandes", "Ma formule, mes factures, la résiliation"],
-      ].map(([id, n, d]) => html`<li key=${id}><button type="button" className="linkbtn" onClick=${() => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} }}>
+      ].map(([id, n, d]) => html`<li key=${id}><button type="button" className="linkbtn" onClick=${() => allerA(id)}>
         <b>${n}</b><span className="muted small">${d}</span></button><span aria-hidden="true">›</span></li>`)}</ul>
-    </${Card}>
+    </${Card}></div>
     <${Modal} open=${edit} title="Ma photo et mon avatar" onClose=${() => setEdit(false)}>${edit ? html`<${AvatarPicker} data=${data} src=${src} onDone=${() => setEdit(false)} />` : null}</${Modal}>
     <${Modal} open=${suivi} title="Mon programme" onClose=${() => setSuivi(false)}>${suivi ? html`<${PersoEditor} data=${data} src=${src} plan=${plan} lib=${lib} onDone=${() => setSuivi(false)} />` : null}</${Modal}>
     <div id="rg-programme"><${Card} title="Mon programme" sub=${offerNut(plan) ? "Formule Nutrition seule : pour ajouter des séances, passe à la formule Autonomie." : "Ce que tu travailles, ton matériel et tes jours d'entraînement : tout se change ici."}
@@ -3898,6 +4047,11 @@ const COACH_NAV = [
   { id: "dash", n: "Tableau de bord" }, { id: "clients", n: "Clients" }, { id: "messages", n: "Messages" }, { id: "programmes", n: "Programmes" },
   { id: "equipe", n: "Clubs" }, { id: "exos", n: "Exercices" }, { id: "codes", n: "Codes & essais" }, { id: "finances", n: "Finances" }, { id: "reglages", n: "Offres & réglages" },
 ];
+/* au téléphone : quatre écrans sous le pouce, les autres dans « Plus » (la rangée qui défilait cachait cinq onglets sur neuf) */
+const COACH_TABS = [
+  { id: "dash", n: "Accueil", i: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6" }, { id: "clients", n: "Clients", i: "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.6 3.2-5 6.5-5s5.7 1.4 6.5 5M16 4.5a3.5 3.5 0 010 6.3M18 15.2c2 .6 3.1 2.2 3.5 4.8" },
+  { id: "messages", n: "Messages", i: "M4 5h16v11H9l-5 4z" }, { id: "equipe", n: "Clubs", i: "M12 3l8 3v6c0 4.5-3.3 7.7-8 9-4.7-1.3-8-4.5-8-9V6z" },
+];
 
 function rowInfo(row, lib, today, settings) {
   const p = row.profile || {}, plan = row.plan, sum = p.sum || {};
@@ -4017,8 +4171,15 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   useLaunchSync(db, codes.items, settings);
   useLiteSync(db, rows);
   const fin = useAutoInvoices(db, rows, settings);
-  const go = (v) => { setView(v); setSel(null); setProgSel(null); setEditDoc(null); try { window.scrollTo(0, 0); } catch (e) {} };
-  const openClient = (cid, tab) => { setSel({ cid, tab: tab || "vue" }); setView("client"); try { window.scrollTo(0, 0); } catch (e) {} };
+  /* réglages modifiés mais pas enregistrés : on le demande avant de quitter la page, au lieu de les perdre en silence */
+  const garde = useRef(null);
+  const [quitte, setQuitte] = useState(null);
+  const [regSec, setRegSec] = useState("paiement");
+  const [plus, setPlus] = useState(false);
+  const partir = (f) => { setPlus(false); if (view === "reglages" && garde.current) setQuitte({ f }); else f(); };
+  const go = (v, s) => partir(() => { if (v === "reglages" && s) setRegSec(s); setView(v); setSel(null); setProgSel(null); setEditDoc(null); try { window.scrollTo(0, 0); } catch (e) {} });
+  const openClient = (cid, tab) => partir(() => { setSel({ cid, tab: tab || "vue" }); setView("client"); try { window.scrollTo(0, 0); } catch (e) {} });
+  const actif = (id) => view === id || (view === "client" && id === "clients") || (["prog", "edit"].includes(view) && id === "programmes");
 
   const previewSrc = useMemo(() => (preview ? memSource(demo[preview === true ? "demo_lucas" : preview], "demo") : null), [preview]);
   if (preview && previewSrc) {
@@ -4029,7 +4190,7 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
   return html`<div className="coach">
     <aside className="side">
       <${Brand} sub="Espace coach" />
-      <nav className="side-nav" aria-label="Navigation coach">${COACH_NAV.map((n) => html`<button key=${n.id} type="button" className=${view === n.id || (view === "client" && n.id === "clients") || (["prog", "edit"].includes(view) && n.id === "programmes") ? "on" : ""} onClick=${() => go(n.id)}>${n.n}${n.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}</nav>
+      <nav className="side-nav" aria-label="Navigation coach">${COACH_NAV.map((n) => html`<button key=${n.id} type="button" className=${actif(n.id) ? "on" : ""} onClick=${() => go(n.id)}>${n.n}${n.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}</nav>
       <div className="side-f"><${Btn} kind="ghost" small onClick=${() => setPreview(true)}>Aperçu côté client</${Btn}>${window.IS_SITE ? html`<div className="side-out"><${SignOutLink} /></div>` : null}</div>
     </aside>
     <main className="c-content">
@@ -4038,7 +4199,7 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
       ${view === "messages" ? html`<${CoachInbox} rows=${rows} seen=${msgSeen} openClient=${openClient} />` : null}
       ${view === "dash" ? html`<${Dashboard} rows=${rows} demoOn=${demoOn} realCount=${realIds.length} setShowDemo=${setShowDemo} openClient=${openClient}
           onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} onPreview=${() => setPreview(true)} settings=${settings} db=${db} versAthlete=${versAthlete}
-          msgUnread=${msgUnread} goMessages=${() => go("messages")} goReglages=${() => go("reglages")} etats=${etats} marquer=${marquer} />` : null}
+          msgUnread=${msgUnread} goMessages=${() => go("messages")} goReglages=${(s) => go("reglages", s)} fin=${fin} go=${go} etats=${etats} marquer=${marquer} />` : null}
       ${view === "equipe" ? html`<${EquipeScreen} db=${db} rows=${rows} openClient=${openClient} />` : null}
       ${view === "clients" ? html`<${ClientsList} rows=${rows} openClient=${openClient} onAdd=${() => setAddOpen(true)} onImport=${() => setImportOpen(true)} db=${db} settings=${settings} />` : null}
       ${view === "client" && selRow ? html`<${ClientDetail} key=${selRow.cid} row=${selRow} demoData=${selRow.demo ? demo[selRow.cid] : null} db=${db} lib=${lib} exo=${exo}
@@ -4050,10 +4211,19 @@ function CoachApp({ db, settings, lib, exo, dl, versAthlete, monUid }) {
       ${view === "edit" && editDoc ? html`<${DocEditor} doc=${editDoc} db=${db} lib=${lib} exo=${exo} onDone=${() => go("programmes")} />` : null}
       ${view === "exos" ? html`<${ExercisesView} exo=${exo} db=${db} />` : null}
       ${view === "codes" ? html`<${CodesView} db=${db} codes=${codes.items} rows=${rows} lib=${lib} settings=${settings} />` : null}
-      ${view === "dash" && db ? html`<${FinAlert} fin=${fin} go=${go} />` : null}
       ${view === "finances" ? html`<${FinancesView} db=${db} fin=${fin} settings=${settings} rows=${rows} />` : null}
-      ${view === "reglages" ? html`<${SettingsView} settings=${settings} db=${db} dl=${dl} rows=${rows} onPreview=${(d) => { try { sessionStorage.setItem("saison_preview", d); } catch (e) {} setPreview(true); }} />` : null}
+      ${view === "reglages" ? html`<${SettingsView} settings=${settings} db=${db} dl=${dl} rows=${rows} sec0=${regSec} onSec=${setRegSec} garde=${garde} onPreview=${(d) => { try { sessionStorage.setItem("saison_preview", d); } catch (e) {} setPreview(true); }} />` : null}
     </main>
+    <nav className="c-tabs" aria-label="Navigation du téléphone">
+      ${COACH_TABS.map((t) => html`<button key=${t.id} type="button" className=${actif(t.id) ? "on" : ""} aria-current=${actif(t.id) ? "page" : undefined} onClick=${() => go(t.id)}><${Icon} d=${t.i} /><span>${t.n}</span>${t.id === "messages" && msgUnread.length ? html`<span className="nav-n">${msgUnread.length}</span>` : null}</button>`)}
+      <button type="button" className=${COACH_TABS.some((t) => actif(t.id)) ? "" : "on"} aria-expanded=${plus} onClick=${() => setPlus(true)}><${Icon} d="M4 7h16M4 12h16M4 17h16" /><span>Plus</span></button></nav>
+    <${Modal} open=${plus} title="Plus" onClose=${() => setPlus(false)}><div className="plus-l">
+      ${COACH_NAV.filter((n) => !COACH_TABS.some((t) => t.id === n.id)).map((n) => html`<button key=${n.id} type="button" className=${actif(n.id) ? "on" : ""} onClick=${() => go(n.id)}><span>${n.n}</span><span aria-hidden="true">›</span></button>`)}
+      <button type="button" onClick=${() => { setPlus(false); setPreview(true); }}><span>Aperçu côté client</span><span aria-hidden="true">›</span></button>
+      ${window.IS_SITE ? html`<${SignOutLink} />` : null}</div></${Modal}>
+    <${Modal} open=${!!quitte} title="Réglages non enregistrés" onClose=${() => setQuitte(null)}>${quitte ? html`<div className="stack-s"><p>Tu as modifié tes réglages sans les enregistrer.</p>
+      <div className="btnrow"><${Btn} onClick=${async () => { const f = quitte.f; const ok = garde.current ? await garde.current.save() : true; setQuitte(null); if (ok) f(); }}>Enregistrer et continuer</${Btn}>
+        <${Btn} kind="quiet" onClick=${() => { const f = quitte.f; garde.current = null; setQuitte(null); f(); }}>Quitter sans enregistrer</${Btn}></div></div>` : null}</${Modal}>
     <${Modal} open=${addOpen} title="Ajouter un client" onClose=${() => setAddOpen(false)}>${addOpen ? html`<${AddClient} db=${db} lib=${lib} settings=${settings} onDone=${(cid) => { setAddOpen(false); if (cid) openClient(cid, "plan"); }} />` : null}</${Modal}>
     <${Modal} open=${importOpen} title="Importer un envoi client" onClose=${() => setImportOpen(false)}>${importOpen ? html`<${ImportBox} db=${db} onDone=${(cid) => { setImportOpen(false); if (cid) openClient(cid, "vue"); }} />` : null}</${Modal}>
   </div>`;
@@ -4165,7 +4335,7 @@ function ClubDemandes({ db, settings, onListe }) {
    carte des résiliations, une carte des demandes de club, et une liste qui ne voyait que les alertes
    clients. Le compteur, lui, ne comptait pas la même chose que la liste juste en dessous. On réunit
    tout : chaque ligne dit qui, quoi, depuis quand, et un clic mène là où l'on agit. */
-function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages, goReglages, etats, marquer }) {
+function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, onImport, onPreview, settings, db, versAthlete, msgUnread, goMessages, goReglages, etats, marquer, fin, go }) {
   const [cancels, setCancels] = useState([]);
   const [devis, setDevis] = useState([]);
   const nCancel = cancels.length, nDevis = devis.length;
@@ -4176,7 +4346,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
   const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
-  const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: goReglages }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
+  const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: () => goReglages("paiement") }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
   const tous = [
     ...alerts.map((a) => ({ tone: a.tone, n: a.n, qui: (a.r.profile && a.r.profile.name) || "Client", cle: a.r.cid, cid: a.r.cid, id: a.id, v: a.v, fait: a.fait,
       sous: a.r.info.prog ? a.r.info.prog.n : "", at: a.at || null,
@@ -4223,12 +4393,16 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const mrr = active.reduce((s, r) => s + (r.info.mrr || 0), 0);
   const now = new Date();
   const name = (settings && settings.coach && settings.coach.name) || COACH_NAME_DEFAULT;
-  return html`<div className="stack">
+  /* échéance URSSAF : en haut dans les dix derniers jours, en bas de page le reste du mois */
+  const urg = db && fin ? diffDays(todayISO(), declDue(fin.params).avant) <= 10 : false;
+  const finA = db ? html`<${FinAlert} fin=${fin} go=${go} />` : null;
+  return html`<div className="stack dash">
     <header className="page-h"><div><div className="eyebrow">${JOURS[now.getDay()]} ${fmtD(todayISO())}</div><h1>Bonjour ${name}</h1></div>
       <div className="btnrow"><${Btn} onClick=${onAdd}>Ajouter un client</${Btn}>${window.IS_SITE ? null : html`<${Btn} kind="ghost" onClick=${onImport}>Importer un envoi</${Btn}>`}
         ${versAthlete ? html`<${Btn} kind="quiet" onClick=${versAthlete}>Mon espace athlète</${Btn}>` : null}</div></header>
     ${window.IS_SITE && db ? html`<${PublicCancels} db=${db} rows=${rows} openClient=${openClient} onListe=${setCancels} /><${ClubDemandes} db=${db} settings=${settings} onListe=${setDevis} />` : null}
-    ${legalMissing(settings).length ? html`<div className="alert warn"><div><b>Informations légales à compléter</b><p>${legalMissing(settings).join(", ")} : elles s'affichent dans tes conditions de vente et tes mentions légales.</p></div></div>` : null}
+    ${urg ? finA : null}
+    ${legalMissing(settings).length ? html`<div className="alert warn"><div><b>Informations légales à compléter</b><p>${legalMissing(settings).join(", ")} : elles s'affichent dans tes conditions de vente et tes mentions légales.</p></div><${Btn} small kind="ghost" onClick=${() => goReglages("legal")}>Compléter</${Btn}></div>` : null}
     ${demoOn ? html`<div className="alert gold"><div><b>${realCount ? "Exemples affichés" : "Exemples affichés en attendant tes premiers clients"}</b><p>Les clients marqués EXEMPLE ne sont pas enregistrés : ils montrent ce que tu verras.</p></div><${Btn} small kind="ghost" onClick=${() => setShowDemo(false)}>Masquer</${Btn}></div>`
       : html`<div className="right"><button type="button" className="linkbtn" onClick=${() => setShowDemo(true)}>Afficher les exemples</button></div>`}
     <div className="stats4">
@@ -4237,7 +4411,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
       <${Stat} n=${wkPl ? wkDone + "/" + wkPl : "—"} label="Séances cette semaine" sub=${wkPl ? Math.round((wkDone / wkPl) * 100) + " % réalisées" : null} />
       <${Stat} n=${eur(mrr)} label="Revenu mensuel estimé" sub="formules actives" />
     </div>
-    <${Card} title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") + " · " + plural(new Set(aFaire.map((x) => x.cle)).size, "personne") + (nAGerer ? " · " + nAGerer + " à gérer" : "") : "Rien d'urgent"}>
+    <${Card} className="d-af" title="À traiter" sub=${aFaire.length ? plural(aFaire.length, "point") + " · " + plural(new Set(aFaire.map((x) => x.cle)).size, "personne") + (nAGerer ? " · " + nAGerer + " à gérer" : "") : "Rien d'urgent"}>
       ${listeVus.length || listeGeres.length ? html`<${Seg} id="af-onglets" options=${[{ v: "ouverts", n: "À traiter (" + aFaire.length + ")" }, ...(listeVus.length ? [{ v: "vus", n: "Vus (" + listeVus.length + ")" }] : []), ...(listeGeres.length ? [{ v: "geres", n: "Gérés (" + listeGeres.length + ")" }] : [])]} value=${onglet} onChange=${(v) => { setVue(v); setTout(false); }} />` : null}
       ${liste.length ? html`<ul className="alerts">${vus.map((g) => html`<li key=${g.cle}>
         <div className="af-qui">${g.items[0] && g.items[0].go ? html`<button type="button" className="af-n" onClick=${g.items[0].go}><b>${g.qui}</b></button>` : html`<b>${g.qui}</b>`}${g.sous ? html`<span className="muted small">${g.sous}</span>` : null}
@@ -4255,6 +4429,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
         <li><b>Sans compte.</b> Crée le client avec « Ajouter un client », copie son code d'accès et envoie-le-lui avec le lien de la page. Ses données restent sur son téléphone : il t'envoie ses données (un texte à copier) et tu les importes avec « Importer un envoi ».</li>
         <li>Pour voir l'expérience du client, ouvre l'<button type="button" className="linkbtn" onClick=${onPreview}>aperçu côté client</button>.</li>
       </ol></${Card}>` : null}
+    ${urg ? null : finA}
   </div>`;
 }
 function ClientTable({ rows, openClient, gestion, clubs, onSupprimer }) {
@@ -4269,11 +4444,11 @@ function ClientTable({ rows, openClient, gestion, clubs, onSupprimer }) {
       const i = r.info;
       return html`<tr key=${r.cid} onClick=${() => openClient(r.cid)} tabIndex="0" onKeyDown=${(e) => e.key === "Enter" && openClient(r.cid)}>
         <th><span className="who"><${Avatar} profile=${r.profile} size=${30} /><span><b>${r.profile.name || "Client"}</b><span className="chips">${clubName(r) ? html`<${Pill} tone="gold">${clubName(r)}</${Pill}>` : null}${r.demo ? html`<${Pill}>EXEMPLE</${Pill}>` : null}${r.profile.local ? html`<${Pill}>sans compte</${Pill}>` : null}</span><small>${sportLabel(r.profile) || r.profile.sport || ""}</small></span></span></th>
-        <td>${i.prog ? i.prog.n : "—"}<small>${i.plan ? offerName(i.plan.offer) + " · " + planDur(i.plan) : (i.p.request ? "demandé : " + (i.p.request.offer === "lite" ? "Lite" : durName(i.p.request.weeks)) : "")}</small></td>
-        <td>${i.ps && i.ps.phase === "en_cours" ? html`<div className="mini"><${Bar} value=${i.ps.week / i.ps.weeks} /><small>S${i.ps.week}/${i.ps.weeks} · ${i.weekDone}/${i.weekPlanned} cette semaine</small></div>` : "—"}</td>
-        <td>${i.adherence === null ? "—" : html`<span className=${i.adherence >= 0.8 ? "ok-t" : i.adherence >= 0.6 ? "warn-t" : "bad-t"}>${Math.round(i.adherence * 100)} %</span>`}</td>
-        <td>${i.sum.lastLogAt ? fmtD(i.sum.lastLogAt) : "—"}</td>
-        <td><${Pill} tone=${i.status.tone}>${i.status.n}</${Pill}>${graves(r) ? html` <${Pill} tone="bad">${plural(graves(r), "alerte")}</${Pill}>` : null}</td>
+        <td data-l="Programme">${i.prog ? i.prog.n : "—"}<small>${i.plan ? offerName(i.plan.offer) + " · " + planDur(i.plan) : (i.p.request ? "demandé : " + (i.p.request.offer === "lite" ? "Lite" : durName(i.p.request.weeks)) : "")}</small></td>
+        <td data-l="Avancement">${i.ps && i.ps.phase === "en_cours" ? html`<div className="mini"><${Bar} value=${i.ps.week / i.ps.weeks} /><small>S${i.ps.week}/${i.ps.weeks} · ${i.weekDone}/${i.weekPlanned} cette semaine</small></div>` : "—"}</td>
+        <td data-l="Régularité">${i.adherence === null ? "—" : html`<span className=${i.adherence >= 0.8 ? "ok-t" : i.adherence >= 0.6 ? "warn-t" : "bad-t"}>${Math.round(i.adherence * 100)} %</span>`}</td>
+        <td data-l="Dernière séance">${i.sum.lastLogAt ? fmtD(i.sum.lastLogAt) : "—"}</td>
+        <td className="ct-s"><${Pill} tone=${i.status.tone}>${i.status.n}</${Pill}>${graves(r) ? html` <${Pill} tone="bad">${plural(graves(r), "alerte")}</${Pill}>` : null}</td>
       ${gestion ? html`<td>${r.demo ? html`<span className="muted small">exemple</span>` : html`<button type="button" className="linkbtn bad-t" onClick=${(e) => { e.stopPropagation(); onSupprimer(r); }}>Supprimer</button>`}</td>` : null}
       </tr>`;
     })}</tbody></table></div>`;
@@ -4398,6 +4573,8 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
   const toast = useToast();
   const ai = useAI();
   const [t, setT] = useState(reply ? reply.text : "");
+  /* un bilan auquel tu as déjà répondu s'ouvre replié : seuls ceux qui attendent prennent de la place */
+  const [plie, setPlie] = useState(!!reply);
   const [busy, setBusy] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const iaRev = data ? chatMsgs(data).filter((m) => m.kind === "bilan" && m.w === c.w).slice(-1)[0] : null;
@@ -4409,6 +4586,7 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
   useEffect(() => { setT(reply ? reply.text : ""); }, [reply && reply.text]);
   const send = async () => { setBusy(true); try { await src.setReply(c.w, t.trim()); toast("Réponse envoyée.", "ok"); } catch (e) { toast("Envoi impossible" + errWhy(e, true), "bad"); } finally { setBusy(false); } };
   return html`<${Card} title=${"Semaine " + c.w} sub=${"Reçu le " + fmtD(c.at)} action=${reply ? html`<${Pill} tone="ok">Répondu</${Pill}>` : html`<${Pill} tone="gold">À lire</${Pill}>`}>
+    ${plie ? html`<p className="small"><b>Ta réponse :</b> ${t}</p><div><button type="button" className="linkbtn" onClick=${() => setPlie(false)}>Voir le bilan ou modifier ma réponse</button></div>` : html`<${React.Fragment}>
     <${CheckinView} c=${c} />
     ${data && data.profile && data.profile.lang && data.profile.lang !== "fr" ? html`<${TrLink} text=${[c.victoire && "Réussite : " + c.victoire, c.difficulte && "Difficulté : " + c.difficulte, c.question && "Question : " + c.question].filter(Boolean).join("\n")} />` : null}
     ${iaRev ? html`<details><summary>Analyse déjà envoyée au client par le coach IA</summary><p className="small">${iaRev.t}</p>${iaRev.ev && iaRev.ev.length ? html`<div className="evs">${iaRev.ev.map((x, k) => html`<span key=${k} className="ev">✓ ${x}</span>`)}</div>` : null}</details>` : null}
@@ -4416,7 +4594,7 @@ function BilanReply({ c, reply, src, data, plan, prog, lib, settings }) {
     ${data && data.profile ? html`<${TrSend} text=${t} setText=${setT} to=${data.profile.lang} id=${"rep-trad-" + c.w} />` : null}
     <div className="btnrow">${["Très bonne semaine, on continue comme ça.", "Allège les charges de 10 % cette semaine et surveille la douleur.", "Bravo pour ta régularité !"].map((q) => html`<button key=${q} type="button" className="chipbtn" onClick=${() => setT(t ? t + " " + q : q)}>${q}</button>`)}</div>
     <div className="actions"><${Btn} onClick=${send} disabled=${busy || !t.trim()}>${reply ? "Mettre à jour la réponse" : "Envoyer la réponse"}</${Btn}>
-      ${ai.sample && data ? html`<${Btn} kind="ghost" onClick=${draft} disabled=${drafting}>${drafting ? "Rédaction…" : "✦ Rédiger avec l'IA"}</${Btn}>` : null}</div>
+      ${ai.sample && data ? html`<${Btn} kind="ghost" onClick=${draft} disabled=${drafting}>${drafting ? "Rédaction…" : "✦ Rédiger avec l'IA"}</${Btn}>` : null}</div></${React.Fragment}>`}
   </${Card}>`;
 }
 function CoachLogs({ data, src, plan, prog, exo }) {
@@ -5056,14 +5234,18 @@ function ExercisesView({ exo, db }) {
   const all = [...EXLIB, ...custom];
   const cats = ["Toutes", ...new Set(all.map((e) => e.c))];
   const list = all.filter((e) => (cat === "Toutes" || e.c === cat) && (!q || (e.n + " " + e.eq).toLowerCase().includes(q.toLowerCase())));
+  /* les 194 fiches d'un coup faisaient plus de 80 écrans de téléphone : 60, puis à la demande */
+  const [max, setMax] = useState(60);
+  useEffect(() => { setMax(60); }, [q, cat]);
   const nVideo = all.filter((e) => exo && exo[e.id] && exo[e.id].video).length;
   return html`<div className="stack">
     <header className="page-h"><div><h1>Exercices</h1><p className="muted">${all.length} exercices · ${nVideo} avec ta vidéo. Ajoute tes liens de démonstration (YouTube, Instagram) : tes clients les voient dans leurs séances.</p></div>
       <div className="btnrow"><${Btn} onClick=${() => setNewOpen(true)}>Nouvel exercice</${Btn}></div></header>
     <div className="filters"><input id="q-ex" className="search" placeholder="Rechercher" value=${q} onChange=${(e) => setQ(e.target.value)} />
       <select id="cat-ex" value=${cat} onChange=${(e) => setCat(e.target.value)}>${cats.map((c) => html`<option key=${c} value=${c}>${c}</option>`)}</select></div>
-    <div className="exgrid">${list.map((e) => html`<button key=${e.id} type="button" className="exitem" onClick=${() => setSel(e)}>
+    <div className="exgrid">${list.slice(0, max).map((e) => html`<button key=${e.id} type="button" className="exitem" onClick=${() => setSel(e)}>
       ${hasMotion(e.id, e) ? html`<span className="exi-anim"><${MoveAnim} id=${e.id} ex=${e} compact=${true} autoplay=${false} /></span>` : null}<b>${e.n}</b><span className="muted small">${e.c} · ${e.eq}</span>${exo && exo[e.id] && exo[e.id].video ? html`<${Pill} tone="gold">vidéo</${Pill}>` : null}${e.custom ? html`<${Pill}>perso</${Pill}>` : null}</button>`)}</div>
+    ${list.length > max ? html`<div className="center"><${Btn} kind="ghost" onClick=${() => setMax(max + 60)}>${"Afficher la suite (" + (list.length - max) + ")"}</${Btn}></div>` : null}
     <${Modal} open=${!!sel} title=${sel ? sel.n : ""} onClose=${() => setSel(null)}>${sel ? html`<${ExerciseEdit} e=${sel} ov=${exo && exo[sel.id]} db=${db} onDone=${() => setSel(null)} />` : null}</${Modal}>
     <${Modal} open=${newOpen} title="Nouvel exercice" onClose=${() => setNewOpen(false)}>${newOpen ? html`<${ExerciseEdit} e=${{ id: rid("x_"), n: "", c: "Bas du corps", eq: "", cues: [], custom: true, isNew: true }} db=${db} onDone=${() => setNewOpen(false)} />` : null}</${Modal}>
   </div>`;
@@ -5127,7 +5309,16 @@ function SiteIaStatus({ relay }) {
   return html`<div className="alert"><div><b>État sur le site : ${x ? x[1] : "vérification…"}</b>${x ? html`<p>${x[2]}</p>` : null}</div>
     <div className="btnrow">${x ? html`<${Pill} tone=${x[0]}>${x[0] === "ok" ? "OK" : "À faire"}</${Pill}>` : null}<${Btn} small kind="ghost" onClick=${check}>Revérifier</${Btn}></div></div>`;
 }
-function SettingsView({ settings, db, dl, rows, onPreview }) {
+/* Offres & réglages en six onglets : la page d'un seul tenant faisait près de 15 000 px au téléphone, avec le
+   bouton « Enregistrer » tout en haut. Un onglet masque, il ne démonte pas : une saisie en cours reste là
+   quand on passe d'un onglet à l'autre, et « Enregistrer » enregistre toujours tout. */
+const REG_SECS = [{ v: "paiement", n: "Prix et paiement" }, { v: "legal", n: "Infos légales" }, { v: "club", n: "Clubs" }, { v: "suivi", n: "Suivi et IA" },
+  { v: "vitrine", n: "Partenaire et thèmes" }, { v: "compte", n: "Compte" }, { v: "tout", n: "Tout" }];
+function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde }) {
+  const [sec, setSec] = useState(REG_SECS.some((x) => x.v === sec0) ? sec0 : "paiement");
+  useEffect(() => { if (REG_SECS.some((x) => x.v === sec0)) setSec(sec0); }, [sec0]);
+  const allerSec = (v) => { setSec(v); onSec && onSec(v); try { window.scrollTo(0, 0); } catch (e) {} };
+  const cache = (id) => sec !== "tout" && sec !== id;
   const toast = useToast();
   const s0 = settings || {};
   const [coach, setCoach] = useState({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(s0.coach || {}) });
@@ -5156,21 +5347,29 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
   const santeKv = useSanteRelay(window.IS_SITE ? relayOf(settings) : "");
   const [vid, setVid] = useState((s0.video && s0.video.coach) || "suivi");
   const [leg, setLeg] = useState(legInit);
-  useEffect(() => { if (settings) { setCoach({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(settings.coach || {}) }); setOffers(tarInit(settings)); setSmS(smInit()); setAiS(aiInit()); setPay(payInit()); setLeg(legInit()); setLite(liteInit()); setClub({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(settings.club || {}) }); setSanS(sanInit()); setPart(partInit()); setVid((settings.video && settings.video.coach) || "suivi"); } }, [settings && settings.updatedAt]);
+  const [rev, setRev] = useState(0);
+  const [base, setBase] = useState(null);
+  useEffect(() => { if (settings) { setCoach({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(settings.coach || {}) }); setOffers(tarInit(settings)); setSmS(smInit()); setAiS(aiInit()); setPay(payInit()); setLeg(legInit()); setLite(liteInit()); setClub({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(settings.club || {}) }); setSanS(sanInit()); setPart(partInit()); setVid((settings.video && settings.video.coach) || "suivi"); setRev((x) => x + 1); } }, [settings && settings.updatedAt]);
+  /* ce qui est à l'écran diffère-t-il de ce qui est enregistré ? (affiché à côté du bouton, et rappelé si on quitte la page) */
+  const vu = JSON.stringify([coach, offers, smS, aiS, pay, lite, club, part, msgS, sanS, vid, leg]);
+  useEffect(() => { setBase(vu); }, [rev]);
+  const sale = base !== null && base !== vu;
+  useEffect(() => { if (garde) garde.current = sale ? { save } : null; });
+  useEffect(() => () => { if (garde) garde.current = null; }, []);
   const badLinks = Object.entries(pay.links || {}).filter(([, v]) => v && !/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com|[a-z0-9.-]+)\//.test(v.trim()));
   const badUrl = [pay.relay, lite.portail].some((v) => v && !/^https:\/\/[a-z0-9.-]+/i.test(String(v).trim()));
   const LITE_LINKS = [["mois_abo", "Mensuel · abonnement"], ["an_abo", "Annuel · abonnement"], ["mois_avance", "Mensuel · paiement d'avance"], ["an_avance", "Annuel · paiement d'avance"]];
   const LITEN_LINKS = LITE_LINKS.map(([k, n]) => [k + "_n", n]);
   const setLink = (k, v) => setPay({ ...pay, links: { ...(pay.links || {}), [k]: v } });
   const save = async () => {
-    if (!db) { toast("Ouvre l'application depuis claude.ai pour enregistrer.", "warn"); return; }
-    if (badLinks.length) { toast("Lien de paiement invalide : il doit commencer par https://", "warn"); return; }
-    if (badUrl) { toast("Adresse invalide : elle doit commencer par https://", "warn"); return; }
-    if (String(sanS.raccourci || "").trim() && !santeRacc({ sante: { raccourci: sanS.raccourci } })) { toast("Lien du raccourci invalide : il commence par https://www.icloud.com/shortcuts/", "warn"); return; }
+    if (!db) { toast("Ouvre l'application depuis claude.ai pour enregistrer.", "warn"); return false; }
+    if (badLinks.length) { toast("Lien de paiement invalide : il doit commencer par https://", "warn"); return false; }
+    if (badUrl) { toast("Adresse invalide : elle doit commencer par https://", "warn"); return false; }
+    if (String(sanS.raccourci || "").trim() && !santeRacc({ sante: { raccourci: sanS.raccourci } })) { toast("Lien du raccourci invalide : il commence par https://www.icloud.com/shortcuts/", "warn"); return false; }
     const links = Object.fromEntries(Object.entries(pay.links || {}).map(([k, v]) => [k, String(v || "").trim()]).filter(([, v]) => v));
     try { await dbSet(db, "settings/app", { ...(settings || {}), video: { coach: vid }, coach, tarifs: Object.fromEntries(Object.entries(offers).map(([k, v]) => [k, Object.fromEntries(DURS.map((d) => [d.w, num(v[d.w]) || offerPrice(null, k, d.w) || 0]))])), surmesure: { on: smS.on !== false, places: clamp(Math.round(num(smS.places) || 5), 1, 50) }, ai: { on: aiS.on, rules: aiS.rules.trim(), allow: aiS.allow, quota: Object.fromEntries(OFFERS.map((o) => { const x = aiS.quota[o.id] || {}; const n = (v) => clamp(Math.round(num(v) || 0), 0, AI_QUOTA_MAX); return [o.id, { q: n(x.q), ph: n(x.ph) }]; })) },
-      msg: { on: msgS.on, lite: msgS.lite }, sante: { raccourci: String(sanS.raccourci || "").trim() }, partenaire: { on: part.on !== false, nom: String(part.nom || "").trim(), quoi: String(part.quoi || "").trim(), url: String(part.url || "").trim(), code: String(part.code || "").trim().toUpperCase(), remise: clamp(Math.round(num(part.remise) || 0), 0, 100), mention: String(part.mention || "").trim(), note: String(part.note || "").trim() }, pay: { mode: pay.mode, info: String(pay.info || "").trim(), links, relay: String(pay.relay || "").trim() }, lite: { ...((settings && settings.lite && settings.lite.vente === true) ? { vente: true } : {}), on: lite.on !== false, mois: num(lite.mois) || LITE.prix.mois, an: num(lite.an) || LITE.prix.an, nmois: num(lite.nmois) || LITE.prixN.mois, nan: num(lite.nan) || LITE.prixN.an, portail: String(lite.portail || "").trim() }, club: { on: club.on !== false, saison: num(club.saison) || clubPrice(null, "saison"), cycle: num(club.cycle) || clubPrice(null, "cycle"), joueur: num(club.joueur) || clubPrice(null, "joueur"), minJ: clamp(Math.round(num(club.minJ) || clubMinJ(null)), 1, 100), pionnier: club.pionnier !== false }, legal: Object.fromEntries(Object.entries(leg).map(([k, v]) => [k, String(v || "").trim()])), updatedAt: nowISO() }); toast("Réglages enregistrés.", "ok"); }
-    catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); }
+      msg: { on: msgS.on, lite: msgS.lite }, sante: { raccourci: String(sanS.raccourci || "").trim() }, partenaire: { on: part.on !== false, nom: String(part.nom || "").trim(), quoi: String(part.quoi || "").trim(), url: String(part.url || "").trim(), code: String(part.code || "").trim().toUpperCase(), remise: clamp(Math.round(num(part.remise) || 0), 0, 100), mention: String(part.mention || "").trim(), note: String(part.note || "").trim() }, pay: { mode: pay.mode, info: String(pay.info || "").trim(), links, relay: String(pay.relay || "").trim() }, lite: { ...((settings && settings.lite && settings.lite.vente === true) ? { vente: true } : {}), on: lite.on !== false, mois: num(lite.mois) || LITE.prix.mois, an: num(lite.an) || LITE.prix.an, nmois: num(lite.nmois) || LITE.prixN.mois, nan: num(lite.nan) || LITE.prixN.an, portail: String(lite.portail || "").trim() }, club: { on: club.on !== false, saison: num(club.saison) || clubPrice(null, "saison"), cycle: num(club.cycle) || clubPrice(null, "cycle"), joueur: num(club.joueur) || clubPrice(null, "joueur"), minJ: clamp(Math.round(num(club.minJ) || clubMinJ(null)), 1, 100), pionnier: club.pionnier !== false }, legal: Object.fromEntries(Object.entries(leg).map(([k, v]) => [k, String(v || "").trim()])), updatedAt: nowISO() }); toast("Réglages enregistrés.", "ok"); return true; }
+    catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); return false; }
   };
   const lf = (k, n, ph, hint) => html`<${Field} label=${n} id=${"lg-" + k} hint=${hint}><input id=${"lg-" + k} value=${leg[k] || ""} placeholder=${ph || ""} onChange=${(e) => setLeg({ ...leg, [k]: e.target.value })} /></${Field}>`;
   const siteBase = (() => { try { return location.origin + location.pathname.replace(/index\.html$/, ""); } catch (e) { return ""; } })();
@@ -5191,13 +5390,9 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
     } catch (e) { toast("Sauvegarde annulée ou impossible.", "warn"); } finally { setBusy(false); }
   };
   return html`<div className="stack">
-    <header className="page-h"><div><h1>Offres & réglages</h1></div><div className="btnrow"><${Btn} onClick=${save}>Enregistrer</${Btn}></div></header>
-    ${window.IS_SITE ? html`<${DbTestCard} db=${db} />` : null}
-    <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
-      <div className="row2"><${Field} label="Prénom affiché" id="st-n"><input id="st-n" value=${coach.name} onChange=${(e) => setCoach({ ...coach, name: e.target.value })} /></${Field}>
-        <${Field} label="Instagram" id="st-i"><input id="st-i" value=${coach.instagram} onChange=${(e) => setCoach({ ...coach, instagram: e.target.value })} placeholder="@antoine-prepa-performance" /></${Field}></div>
-      <div className="row2"><${Field} label="Téléphone" id="st-p"><input id="st-p" value=${coach.phone} onChange=${(e) => setCoach({ ...coach, phone: e.target.value })} /></${Field}>
-        <${Field} label="E-mail" id="st-e"><input id="st-e" value=${coach.email} onChange=${(e) => setCoach({ ...coach, email: e.target.value })} /></${Field}></div></div></${Card}>
+    <div className="reg-top"><header className="page-h"><div><h1>Offres & réglages</h1></div><div className="btnrow">${sale ? html`<span className="small warn-t" role="status">Modifications non enregistrées</span>` : null}<${Btn} onClick=${save}>Enregistrer</${Btn}></div></header>
+      <div className="tabs-scroll"><${Seg} id="reg-sec" options=${REG_SECS} value=${sec} onChange=${allerSec} /></div></div>
+    <div className="reg-s" data-reg="paiement" hidden=${cache("paiement")}>
     <${Card} title="Paiement en ligne" sub="Le client n'a accès au programme qu'après paiement, ou avec un code que tu lui donnes">
       <div className="form">
         ${(() => { const m = payLiensManquants(settings), orf = payLiensOrphelins(settings), x2 = payLiensDoublons(settings); return (m.length || orf.length || x2.length) ? html`<div className="alert warn"><div>
@@ -5206,31 +5401,30 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
             <ul className="small">${x2.map((g) => html`<li key=${g[0]}>${g.join(" et ")}</li>`)}</ul>` : null}
           ${m.length ? html`<b>${plural(m.length, "lien de paiement manquant", "liens de paiement manquants")}</b>
             <p>Ces formules n'ont pas de lien Stripe : le client qui les choisit lit « Antoine te contacte pour le paiement » au lieu de payer en ligne.</p>
-            <ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul>` : null}
+            <details><summary className="small">Voir la liste</summary><ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul></details>` : null}
           ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à aucune formule en vente (restes d'une grille précédente) : " + orf.join(", ")}.</p>` : null}
         </div></div>` : null; })()}
         <${Field} label="Activation après paiement"><${Seg} options=${[{ v: "manuel", n: "Je confirme moi-même" }, ...(window.IS_SITE ? [{ v: "auto", n: "Automatique (relais installé)" }] : [])]} value=${pay.mode} onChange=${(v) => setPay({ ...pay, mode: v })} /></${Field}>
         <p className="muted small">${pay.mode === "auto" ? "Le relais de paiement confirme chaque paiement Stripe et le site active l'accès tout seul, en quelques secondes." : "Chaque commande apparaît dans « À traiter » : vérifie le paiement dans Stripe puis clique sur « Paiement reçu · activer »."}</p>
+        <p className="small" id="liens-n"><b>${plural(OFFERS.reduce((n, o) => n + DURS.filter((d) => String((pay.links || {})[o.id + "_" + d.w] || "").trim()).length, 0), "lien collé", "liens collés") + " sur " + OFFERS.length * DURS.length}</b> <span className="muted">Sous chaque case, le prix exact à mettre dans Stripe.</span></p>
         <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
-          <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}</th>${DURS.map((d) => html`<td key=${d.w}><input id=${"pl-" + o.id + d.w} aria-label=${"Lien " + o.n + " " + d.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})[o.id + "_" + d.w] || ""} onChange=${(e) => setPay({ ...pay, links: { ...(pay.links || {}), [o.id + "_" + d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
+          <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}</th>${DURS.map((d) => html`<td key=${d.w} data-l=${d.n}><input id=${"pl-" + o.id + d.w} aria-label=${"Lien " + o.n + " " + d.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})[o.id + "_" + d.w] || ""} onChange=${(e) => setPay({ ...pay, links: { ...(pay.links || {}), [o.id + "_" + d.w]: e.target.value } })} /><small className=${(pay.links || {})[o.id + "_" + d.w] ? "ok-t" : ""}>${((pay.links || {})[o.id + "_" + d.w] ? "✓ " : "") + eur2(num((offers[o.id] || {})[d.w]) || offerPrice(settings, o.id, d.w))}</small></td>`)}</tr>`)}</tbody></table></div>
         ${badLinks.length ? html`<p className="small warn-t">Un lien doit commencer par https://</p>` : null}
         <p className="muted small">Dans Stripe, crée un lien de paiement par formule et par durée, au prix de la grille ci-dessous. Dans « Après le paiement », choisis « Rediriger vers votre site » : <span className="mono">${siteBase}?paiement=ok&session_id={CHECKOUT_SESSION_ID}</span>. Sans lien, le client commande et tu encaisses à ta façon.</p>
         ${window.IS_SITE ? html`<${Field} label="Adresse du relais (facultatif)" id="pay-relay" hint="Sert aussi au coach IA du site (carte Coach IA) et à l'envoi automatique des montres et téléphones. Avec la clé Stripe du relais, la résiliation d'un abonnement Lite arrête aussitôt les prélèvements (voir MISE_EN_LIGNE.md)."><input id="pay-relay" value=${pay.relay || ""} placeholder="https://relais-paiement.ton-compte.workers.dev" onChange=${(e) => setPay({ ...pay, relay: e.target.value })} /></${Field}>` : null}
         <${Field} label="Consignes de paiement sans lien Stripe (facultatif)" id="pay-info"><textarea id="pay-info" rows="2" value=${pay.info || ""} onChange=${(e) => setPay({ ...pay, info: e.target.value })} placeholder="Ex. Je t'envoie un lien de paiement ou un RIB par e-mail sous 24 h."></textarea></${Field}>
       </div></${Card}>
-    <${Card} title="Correction vidéo" sub="Le client filme son mouvement, garde 3 images et te les envoie avec ses repères">
-      <${Field} label="Envoi à toi possible pour"><${Seg} options=${[{ v: "suivi", n: "Sur mesure" }, { v: "toutes", n: "Suivi et Sur mesure" }]} value=${vid} onChange=${setVid} /></${Field}>
-      <p className="muted small">Par semaine : deux vidéos en Sur mesure, une en Suivi si tu l'ouvres (les clients des formules d'octobre gardent celle de leur formule). L'Autonomie, avec ou sans coach IA, et le Lite gardent la fiche animée et l'autocontrôle vidéo, sans envoi au coach.</p></${Card}>
-    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
-      <div className="form">
-        <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
-        <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
-          <${Field} label=${"Un cycle de " + plural(CLUB.semCycle || 6, "semaine") + " (€)"} id="cb-c"><input id="cb-c" inputMode="decimal" value=${club.cycle} onChange=${(e) => setClub({ ...club, cycle: e.target.value })} /></${Field}></div>
-        <div className="row2"><${Field} label="Accès joueurs, par joueur et par saison (€)" id="cb-j"><input id="cb-j" inputMode="decimal" value=${club.joueur} onChange=${(e) => setClub({ ...club, joueur: e.target.value })} /></${Field}>
-          <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
-        <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
-        <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
-      </div></${Card}>
+    <${Card} title="Prix des formules" sub="Affichés lors de l'inscription · paiement d'avance, sans reconduction · 3 mois ≈ −10 %, 6 mois ≈ −15 %, 12 mois ≈ −20 %">
+      <div className="tscroll"><table className="ptable prixtable"><thead><tr><th>Formule</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
+        <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}<small>${o.desc}</small></th>${DURS.map((d, i) => html`<td key=${d.w} data-l=${d.n + " (€)"}><input id=${"pr-" + o.id + i} inputMode="numeric" aria-label=${o.n + " " + d.n} value=${(offers[o.id] || {})[d.w] ?? ""} onChange=${(e) => setOffers({ ...offers, [o.id]: { ...(offers[o.id] || {}), [d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
+      ${(() => { const e = tarifEcarts(settings); return e.length ? html`<div className="alert warn"><div>
+        <b>${plural(e.length, "prix enregistré", "prix enregistrés") + " différent de la grille de référence"}</b>
+        <p>Tes prix enregistrés ici l'emportent sur la grille de l'application : tant qu'ils sont là, une mise à jour du code ne change rien à ce que voient tes clients.</p>
+        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur2(x.enregistre) + " enregistré, " + eur2(x.reference) + " dans la grille de référence"}</li>`)}</ul>
+        <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setOffers(tarInit(null))}>Remettre la grille de référence</${Btn}></div>
+        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
+      <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
+        <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
     <${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026 : ces réglages servent seulement aux abonnés en cours. En autonomie : programmes, séances terrain, flash et récup, santé au quotidien, sans réponse aux bilans, sans correction vidéo par toi et sans coach IA. Lite + Nutrition ajoute l'objectif nutrition, le journal, les plats types, le scan et les recettes.">
       <div className="form">
         <${Field} label="Proposé à l'inscription"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${lite.on !== false} onChange=${(v) => setLite({ ...lite, on: v })} /></${Field}>
@@ -5239,12 +5433,19 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
         <div className="row2"><${Field} label="Lite + Nutrition, mensuel (€)" id="lt-nm"><input id="lt-nm" inputMode="decimal" value=${lite.nmois} onChange=${(e) => setLite({ ...lite, nmois: e.target.value })} /></${Field}>
           <${Field} label="Lite + Nutrition, annuel (€)" id="lt-na"><input id="lt-na" inputMode="decimal" value=${lite.nan} onChange=${(e) => setLite({ ...lite, nan: e.target.value })} /></${Field}></div>
         <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th><th>Lite</th><th>Lite + Nutrition</th></tr></thead>
-          <tbody>${LITE_LINKS.map(([k, n]) => html`<tr key=${k}><th>${n}</th><td><input id=${"pl-lite-" + k} aria-label=${"Lien Lite " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k] || ""} onChange=${(e) => setLink("lite_" + k, e.target.value)} /></td>
-            <td><input id=${"pl-liten-" + k} aria-label=${"Lien Lite + Nutrition " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k + "_n"] || ""} onChange=${(e) => setLink("lite_" + k + "_n", e.target.value)} /></td></tr>`)}</tbody></table></div>
+          <tbody>${LITE_LINKS.map(([k, n]) => html`<tr key=${k}><th>${n}</th><td data-l="Lite"><input id=${"pl-lite-" + k} aria-label=${"Lien Lite " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k] || ""} onChange=${(e) => setLink("lite_" + k, e.target.value)} /></td>
+            <td data-l="Lite + Nutrition"><input id=${"pl-liten-" + k} aria-label=${"Lien Lite + Nutrition " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k + "_n"] || ""} onChange=${(e) => setLink("lite_" + k + "_n", e.target.value)} /></td></tr>`)}</tbody></table></div>
         <p className="muted small">Abonnement : dans Stripe, crée un produit « Lite » avec un prix récurrent (mensuel et annuel) puis un lien de paiement pour chacun. Paiement d'avance : un prix unique. Même redirection après paiement que ci-dessus.</p>
         <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : le client y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
         ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
       </div></${Card}>
+    </div>
+    <div className="reg-s" data-reg="legal" hidden=${cache("legal")}>
+    <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
+      <div className="row2"><${Field} label="Prénom affiché" id="st-n"><input id="st-n" value=${coach.name} onChange=${(e) => setCoach({ ...coach, name: e.target.value })} /></${Field}>
+        <${Field} label="Instagram" id="st-i"><input id="st-i" value=${coach.instagram} onChange=${(e) => setCoach({ ...coach, instagram: e.target.value })} placeholder="@antoine-prepa-performance" /></${Field}></div>
+      <div className="row2"><${Field} label="Téléphone" id="st-p"><input id="st-p" value=${coach.phone} onChange=${(e) => setCoach({ ...coach, phone: e.target.value })} /></${Field}>
+        <${Field} label="E-mail" id="st-e"><input id="st-e" value=${coach.email} onChange=${(e) => setCoach({ ...coach, email: e.target.value })} /></${Field}></div></div></${Card}>
     <${Card} title="Informations légales" sub="Obligatoires pour vendre en ligne : elles alimentent les conditions de vente, la confidentialité et les mentions légales">
       <div className="form">
         <div className="row2">${lf("editeur", "Nom de l'entrepreneur")}${lf("marque", "Nom commercial")}</div>
@@ -5258,31 +5459,20 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
           ${leg.tva === "assujetti" ? lf("numTva", "N° de TVA intracommunautaire") : html`<span></span>`}</div>
         ${legalMissing({ legal: leg, coach }).length ? html`<p className="small warn-t">À compléter : ${legalMissing({ legal: leg, coach }).join(", ")}.</p>` : html`<p className="small ok-t">Informations légales complètes.</p>`}
       </div></${Card}>
-    <${Card} title="Prix des formules" sub="Affichés lors de l'inscription · paiement d'avance, sans reconduction · 3 mois ≈ −10 %, 6 mois ≈ −15 %, 12 mois ≈ −20 %">
-      <div className="tscroll"><table className="ptable"><thead><tr><th>Formule</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
-        <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}<small>${o.desc}</small></th>${DURS.map((d, i) => html`<td key=${d.w}><input id=${"pr-" + o.id + i} inputMode="numeric" aria-label=${o.n + " " + d.n} value=${(offers[o.id] || {})[d.w] ?? ""} onChange=${(e) => setOffers({ ...offers, [o.id]: { ...(offers[o.id] || {}), [d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
-      ${(() => { const e = tarifEcarts(settings); return e.length ? html`<div className="alert warn"><div>
-        <b>${plural(e.length, "prix enregistré", "prix enregistrés") + " différent de la grille de référence"}</b>
-        <p>Tes prix enregistrés ici l'emportent sur la grille de l'application : tant qu'ils sont là, une mise à jour du code ne change rien à ce que voient tes clients.</p>
-        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur2(x.enregistre) + " enregistré, " + eur2(x.reference) + " dans la grille de référence"}</li>`)}</ul>
-        <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setOffers(tarInit(null))}>Remettre la grille de référence</${Btn}></div>
-        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
-      <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
-        <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
-    <${Card} title="Partenariat commercial" sub="Affiché à tes clients sur l'écran Nutrition et sur la page d'accueil. Jamais montré à un client mineur.">
+    </div>
+    <div className="reg-s" data-reg="club" hidden=${cache("club")}>
+    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
       <div className="form">
-        <${Field} label="Partenariat"><${Seg} id="pt-on" options=${[{ v: true, n: "Affiché" }, { v: false, n: "Masqué" }]} value=${part.on !== false} onChange=${(v) => setPart({ ...part, on: v })} /></${Field}>
-        <div className="row2">
-          <${Field} label="Marque" id="pt-nom"><input id="pt-nom" value=${part.nom || ""} onChange=${(e) => setPart({ ...part, nom: e.target.value })} /></${Field}>
-          <${Field} label="Code de réduction" id="pt-code"><input id="pt-code" value=${part.code || ""} onChange=${(e) => setPart({ ...part, code: e.target.value.toUpperCase() })} /></${Field}>
-        </div>
-        <${Field} label="Remise (%)" id="pt-remise" hint="Sur la première commande."><input id="pt-remise" inputMode="numeric" value=${part.remise ?? ""} onChange=${(e) => setPart({ ...part, remise: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })} /></${Field}>
-        <${Field} label="Lien d'affiliation" id="pt-url" hint="Le lien qui porte ton code."><input id="pt-url" value=${part.url || ""} placeholder="https://…" onChange=${(e) => setPart({ ...part, url: e.target.value })} /></${Field}>
-        <${Field} label="Ce que vend la marque" id="pt-quoi"><input id="pt-quoi" value=${part.quoi || ""} onChange=${(e) => setPart({ ...part, quoi: e.target.value })} /></${Field}>
-        <${Field} label="Mention obligatoire" id="pt-mention" hint="La loi du 9 juin 2023 et l'article L121-1 du code de la consommation imposent d'annoncer clairement un partenariat rémunéré, au même endroit que l'offre. Ne la vide pas : sans elle, le partenariat n'est pas affiché."><textarea id="pt-mention" rows="2" value=${part.mention || ""} onChange=${(e) => setPart({ ...part, mention: e.target.value })}></textarea></${Field}>
-        <${Field} label="Réserve santé" id="pt-note" hint="Rappelle qu'un complément ne remplace pas l'alimentation."><textarea id="pt-note" rows="2" value=${part.note || ""} onChange=${(e) => setPart({ ...part, note: e.target.value })}></textarea></${Field}>
-        ${part.on !== false && !String(part.mention || "").trim() ? html`<div className="alert warn"><div><b>Mention manquante</b><p>Sans la mention de partenariat, l'affichage est trompeur au sens de l'article L121-1. Remplis-la, ou masque le partenariat.</p></div></div>` : null}
+        <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
+        <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
+          <${Field} label=${"Un cycle de " + plural(CLUB.semCycle || 6, "semaine") + " (€)"} id="cb-c"><input id="cb-c" inputMode="decimal" value=${club.cycle} onChange=${(e) => setClub({ ...club, cycle: e.target.value })} /></${Field}></div>
+        <div className="row2"><${Field} label="Accès joueurs, par joueur et par saison (€)" id="cb-j"><input id="cb-j" inputMode="decimal" value=${club.joueur} onChange=${(e) => setClub({ ...club, joueur: e.target.value })} /></${Field}>
+          <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
+        <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
+        <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
       </div></${Card}>
+    </div>
+    <div className="reg-s" data-reg="suivi" hidden=${cache("suivi")}>
     <${Card} title="Messagerie avec tes clients" sub="Tes clients t'écrivent depuis l'application (bulle en haut à droite) et tu réponds dans Messages ou dans leur fiche. Pas de bouton d'appel ni d'e-mail : le contact passe par écrit. Les visiteurs du site sont invités à créer leur compte gratuit pour t'écrire.">
       <div className="form">
         <${Field} label="Messagerie"><${Seg} options=${[{ v: true, n: "Activée" }, { v: false, n: "Désactivée" }]} value=${msgS.on} onChange=${(v) => setMsgS({ ...msgS, on: v })} /></${Field}>
@@ -5304,21 +5494,44 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
         <${Field} label="Tes consignes (lues par l'IA à chaque réponse)" id="ai-rules" hint="Ta philosophie, tes règles, ce que tu ne veux jamais voir conseillé. Les règles de sécurité restent prioritaires."><textarea id="ai-rules" rows="7" value=${aiS.rules} onChange=${(e) => setAiS({ ...aiS, rules: e.target.value })}></textarea></${Field}>
         <div className="actions"><button type="button" className="linkbtn" onClick=${() => setAiS({ ...aiS, rules: DEFAULT_AI_RULES })}>Rétablir les consignes par défaut</button></div>
       </div></${Card}>`}
+    <${Card} title="Correction vidéo" sub="Le client filme son mouvement, garde 3 images et te les envoie avec ses repères">
+      <${Field} label="Envoi à toi possible pour"><${Seg} options=${[{ v: "suivi", n: "Sur mesure" }, { v: "toutes", n: "Suivi et Sur mesure" }]} value=${vid} onChange=${setVid} /></${Field}>
+      <p className="muted small">Par semaine : deux vidéos en Sur mesure, une en Suivi si tu l'ouvres (les clients des formules d'octobre gardent celle de leur formule). L'Autonomie, avec ou sans coach IA, et le Lite gardent la fiche animée et l'autocontrôle vidéo, sans envoi au coach.</p></${Card}>
     ${window.IS_SITE ? html`<${Card} title="Montres et téléphones" sub="Tes clients envoient tout seuls leurs pas, calories actives, FC au repos, VFC et poids depuis l'app Santé de l'iPhone ou Health Connect sur Android, montres comprises. Leur dépense réelle s'ajoute à leur nutrition. Gratuit, par ton relais.">
       <div className="form">
         <p className=${"small " + (santeKv === "oui" ? "ok-t" : "warn-t")} id="sante-kv">${santeKv === "oui" ? "Envoi automatique prêt : ton relais a son stockage." : !relayOf(settings) ? "Renseigne d'abord l'adresse de ton relais (carte « Paiement en ligne »), puis enregistre." : santeKv === "?" ? "Vérification du relais…" : "Ton relais n'a pas encore le stockage : ajoute la liaison KV « QUOTA » et colle la dernière version du relais (MISE_EN_LIGNE.md, étape 9). En attendant, tes clients notent leurs pas à la main."}</p>
         <${Field} label="Raccourci iPhone tout prêt (facultatif)" id="sante-rac" hint="Crée-le une fois sur ton iPhone (MISE_EN_LIGNE.md, étape 10), puis Partager › Copier le lien iCloud et colle-le ici : tes clients l'installent en un geste au lieu de le construire."><input id="sante-rac" value=${sanS.raccourci || ""} placeholder="https://www.icloud.com/shortcuts/…" onChange=${(e) => setSanS({ ...sanS, raccourci: e.target.value })} /></${Field}>
       </div></${Card}>` : null}
+    </div>
+    <div className="reg-s" data-reg="vitrine" hidden=${cache("vitrine")}>
+    <${Card} title="Partenariat commercial" sub="Affiché à tes clients sur l'écran Nutrition et sur la page d'accueil. Jamais montré à un client mineur.">
+      <div className="form">
+        <${Field} label="Partenariat"><${Seg} id="pt-on" options=${[{ v: true, n: "Affiché" }, { v: false, n: "Masqué" }]} value=${part.on !== false} onChange=${(v) => setPart({ ...part, on: v })} /></${Field}>
+        <div className="row2">
+          <${Field} label="Marque" id="pt-nom"><input id="pt-nom" value=${part.nom || ""} onChange=${(e) => setPart({ ...part, nom: e.target.value })} /></${Field}>
+          <${Field} label="Code de réduction" id="pt-code"><input id="pt-code" value=${part.code || ""} onChange=${(e) => setPart({ ...part, code: e.target.value.toUpperCase() })} /></${Field}>
+        </div>
+        <${Field} label="Remise (%)" id="pt-remise" hint="Sur la première commande."><input id="pt-remise" inputMode="numeric" value=${part.remise ?? ""} onChange=${(e) => setPart({ ...part, remise: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })} /></${Field}>
+        <${Field} label="Lien d'affiliation" id="pt-url" hint="Le lien qui porte ton code."><input id="pt-url" value=${part.url || ""} placeholder="https://…" onChange=${(e) => setPart({ ...part, url: e.target.value })} /></${Field}>
+        <${Field} label="Ce que vend la marque" id="pt-quoi"><input id="pt-quoi" value=${part.quoi || ""} onChange=${(e) => setPart({ ...part, quoi: e.target.value })} /></${Field}>
+        <${Field} label="Mention obligatoire" id="pt-mention" hint="La loi du 9 juin 2023 et l'article L121-1 du code de la consommation imposent d'annoncer clairement un partenariat rémunéré, au même endroit que l'offre. Ne la vide pas : sans elle, le partenariat n'est pas affiché."><textarea id="pt-mention" rows="2" value=${part.mention || ""} onChange=${(e) => setPart({ ...part, mention: e.target.value })}></textarea></${Field}>
+        <${Field} label="Réserve santé" id="pt-note" hint="Rappelle qu'un complément ne remplace pas l'alimentation."><textarea id="pt-note" rows="2" value=${part.note || ""} onChange=${(e) => setPart({ ...part, note: e.target.value })}></textarea></${Field}>
+        ${part.on !== false && !String(part.mention || "").trim() ? html`<div className="alert warn"><div><b>Mention manquante</b><p>Sans la mention de partenariat, l'affichage est trompeur au sens de l'article L121-1. Remplis-la, ou masque le partenariat.</p></div></div>` : null}
+      </div></${Card}>
+    <${SaisonsCard} settings=${settings} db=${db} onPreview=${onPreview} />
+    </div>
+    <div className="reg-s" data-reg="compte" hidden=${cache("compte")}>
+    ${window.IS_SITE ? html`<${DbTestCard} db=${db} />` : null}
     ${window.IS_SITE ? html`<${Card} title="Donner accès à tes clients"><${SiteAccessHowto} /></${Card}>` : html`<${Card} title="Donner accès à tes clients">
       <ol className="howto">
         <li><b>Avec synchronisation :</b> menu Partager de la page › inviter le client par e-mail avec le droit de modification. Il ouvre le lien, crée son compte Claude gratuit et s'inscrit. Ses données privées ne sont visibles que par lui et par toi.</li>
         <li><b>Sans compte :</b> « Ajouter un client » puis envoie-lui le lien de la page et son code d'accès (onglet Plan). Il t'envoie ses données sous forme de texte, que tu importes.</li>
         <li>Les deux modes ne se mélangent pas sur un même lien : si tu partages la page par lien public, les clients invités par e-mail passent eux aussi en mode « sans compte ».</li>
       </ol></${Card}>`}
-    <${SaisonsCard} settings=${settings} db=${db} onPreview=${onPreview} />
     ${window.IS_SITE ? html`<${Card} title="Mon compte"><${SignOutLink} /></${Card}>` : null}
     <${Card} title="Sauvegarde" sub="Télécharge toutes les données (clients, séances, bilans, tests, programmes perso)">
       <${Btn} kind="ghost" onClick=${exportAll} disabled=${busy}>${busy ? "Préparation…" : "Télécharger une sauvegarde"}</${Btn}></${Card}>
+    </div>
   </div>`;
 }
 
@@ -6870,9 +7083,11 @@ function NutritionTab({ data, src, plan, prog, settings, db, onUpgrade }) {
       <${HydraCard} data=${data} src=${src} np=${null} date=${todayISO()} />
     </div>`;
   }
+  /* partenaire : une seule fois par onglet, et jamais devant ce que le client est venu faire. Dans le journal, juste
+     après les repas du jour ; ailleurs, en bas. L'onglet Compléments a déjà la sienne, au bout de sa page. */
+  const partCard = html`<${PartenaireCard} settings=${settings} profile=${data.profile} />`;
   return html`<div className="stack">
     <div className="hero"><div className="eyebrow">Nutrition</div><h1>${np ? (eq ? "Des repas équilibrés, sans compter." : nutriGoalText(np).replace(/^./, (c) => c.toUpperCase()).replace(/, départ.*$/, "") + ".") : "Fixe ton objectif en 1 minute."}</h1></div>
-    <${PartenaireCard} settings=${settings} profile=${data.profile} />
     <div className="tabs-scroll"><${Seg} options=${np ? [{ v: "journal", n: "Mon journal" }, { v: "recettes", n: "Recettes" }, { v: "objectif", n: "Mon objectif" }, { v: "complements", n: "Compléments" }] : [{ v: "objectif", n: "Mon objectif" }, { v: "recettes", n: "Recettes" }, { v: "complements", n: "Compléments" }]} value=${sub} onChange=${(x) => { setSub(x); setEdit(false); }} /></div>
     ${sub === "recettes" ? html`<${RecipesTab} data=${data} src=${src} np=${np} ai=${canAI ? ai : null} cid=${src.cid} settings=${settings} onAddMeal=${async (m) => { const d = todayISO(); const cur = src.get().food[d] || { meals: [] }; try { await src.saveFood(d, { meals: [...(cur.meals || []), m], updatedAt: nowISO() }); toast("Ajouté à ton journal d'aujourd'hui.", "ok"); } catch (e) { toast("Enregistrement impossible.", "bad"); } }} />` : null}
     ${sub === "complements" ? html`<${ComplementsTab} settings=${settings} profile=${data.profile} />` : null}
@@ -6899,10 +7114,12 @@ function NutritionTab({ data, src, plan, prog, settings, db, onUpgrade }) {
           <div className="meal-h"><b>${m.title}</b>${VERDICT[m.verdict] ? html`<${Pill} tone=${VERDICT[m.verdict].t}>${VERDICT[m.verdict].n}</${Pill}>` : null}<button type="button" className="linkbtn" onClick=${() => setEditMeal(m)}>Modifier</button><button type="button" className="linkbtn" onClick=${() => delMeal(m.id)}>Supprimer</button></div>
           <p className="muted small">${(m.items || []).map((x) => x.n + (eq || !x.g ? "" : " " + Math.round(x.g) + " g")).join(" · ")}${eq ? "" : " — " + fmtN(m.kcal, 0) + " kcal · P " + fmtN(m.p, 0) + " g"}</p>
           ${m.comment ? html`<p className="small">${m.comment}</p>` : null}</div>`)}</${Card}>`) : html`<${Empty} title="Aucun repas noté" text=${canAI ? "Prends ton repas en photo, scanne un produit ou décris-le." : "Scanne un produit ou ajoute tes aliments en quelques secondes."} />`}
+      ${partCard}
       <${HydraCard} data=${data} src=${src} np=${np} date=${date} />
       ${eq ? null : html`<${EnergyCard} data=${data} src=${src} np=${np} date=${date} />`}
       ${eq ? null : html`<${Card} title="7 derniers jours" sub="Calories notées par jour ; le trait indique ta cible"><${BarChart} data=${last7} unit="kcal" target=${np.targets.kcal} /></${Card}>`}
     ` : null}
+    ${sub === "recettes" || sub === "objectif" || (sub === "journal" && !np) ? partCard : null}
     <${Modal} open=${!!modal} title=${{ photo: "Photo du repas", scan: "Scanner un produit", texte: "Décrire un repas", manuel: "Saisir un repas" }[modal] || ""} onClose=${() => setModal(null)}>
       ${modal === "scan" ? html`<${ScanProduct} np=${np} tot=${tot} ai=${canAI ? ai : { ...ai, sample: null, images: false }} db=${db} onAdd=${addMeal} onClose=${() => setModal(null)} />` : null}
       ${modal && modal !== "scan" ? html`<${AddMeal} mode=${modal} np=${np} tot=${tot} ai=${ai} onAdd=${addMeal} onClose=${() => setModal(null)} />` : null}
@@ -7957,7 +8174,7 @@ const CGV_VERSION = "2026-12-07";
    Elle change dès qu'un nouveau traitement apparaît, alors que les conditions de vente, elles, ne bougent
    pas pour autant — et la version des CGV sert de preuve d'acceptation dans chaque commande. Les mélanger
    reviendrait à redater le contrat à chaque ajout de fonction. */
-const CONFID_VERSION = "2026-11-17";
+const CONFID_VERSION = "2026-12-28";
 const TRIAL_DURS = [{ w: 1, n: "1 semaine" }, { w: 2, n: "2 semaines" }];
 const CODE_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function normCode(s) { return String(s || "").toUpperCase().replace(/\s+/g, "").replace(/[^A-Z0-9-]/g, "").slice(0, 24); }
@@ -8111,8 +8328,8 @@ function PartenaireCard({ settings, profile }) {
   const remise = Math.round(Number(p.remise) || 0);
   return html`<${Card} title=${"Le partenaire d'Antoine : " + p.nom} sub=${remise ? "−" + remise + " % sur ta première commande" : null}>
     <p className="small">${p.quoi}</p>
-    ${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
-    <div className="btnrow"><a className="btn" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
+    <div className="part-r">${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
+      <a className="btn ghost sm" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
     <p className="muted small">${p.mention}</p>
     ${p.note ? html`<p className="muted small">${p.note}</p>` : null}
   </${Card}>`;
@@ -8125,8 +8342,8 @@ function PartenaireBanner({ settings, profile }) {
   const remise = Math.round(Number(p.remise) || 0);
   return html`<section className="card part-b">
     <div className="part-h"><b>${p.nom}</b>${remise ? html`<${Pill} tone="gold">${"−" + remise + " % sur ta première commande"}</${Pill}>` : null}</div>
-    ${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
-    <div className="btnrow"><a className="btn" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
+    <div className="part-r">${p.code ? html`<p className="small">Ton code : <b className="part-code">${p.code}</b></p>` : null}
+      <a className="btn ghost sm" href=${p.url} target="_blank" rel="noopener sponsored">${"Ouvrir " + p.nom}</a></div>
     <p className="muted small">${p.mention}</p>
   </section>`;
 }
@@ -8817,7 +9034,7 @@ function LegalDocFr({ kind, settings }) {
     <h3>Combien de temps</h3><p>Pendant ton accompagnement, puis 3 ans après ton dernier contact pour le suivi commercial ; les données de santé sont supprimées 3 mois après la fin de ton dernier programme si tu ne reprends pas. Désactiver le suivi du cycle arrête aussitôt l'estimation et le partage ; les dates que tu as notées restent dans ta santé du jour jusqu'à ce que tu les effaces, ce que tu peux faire toi-même et à tout moment par le bouton « Effacer mes dates notées ». Factures : 10 ans (obligation légale).</p>
     <h3>Mineurs</h3><p>Avant 15 ans, l'inscription demande l'accord conjoint de l'enfant et d'un titulaire de l'autorité parentale (article 45 de la loi Informatique et Libertés). Avant 18 ans, la commande est passée par un parent.</p>
     <h3>Tes droits</h3><p>Accès, rectification, effacement, limitation, portabilité, opposition, retrait du consentement et directives après décès : écris à ${v(L.email)}. Tu peux aussi saisir la CNIL (cnil.fr).</p>
-    <h3>Traceurs</h3><p>Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session et tes préférences : il est exempté de consentement.</p>
+    <h3>Traceurs</h3><p>Aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local du navigateur sert uniquement à garder ta session, tes préférences, et la séance ou le bilan que tu es en train de remplir : cette saisie reste sur ton appareil et s'efface à l'enregistrement, à la déconnexion, ou à l'ouverture suivante passé 36 heures. Il est exempté de consentement.</p>
     ${html`<h3>Coach IA</h3><p>${window.IS_SITE ? "S'il est activé, l" : "L"}e coach IA est une intelligence artificielle (${AI_WHO}). Ses réponses sont des repères d'entraînement, pas des avis médicaux ; ${L.editeur} voit vos échanges et peut corriger ses ajustements.</p>`}
   </div>`;
   return html`<div className="legal small">
@@ -12396,13 +12613,15 @@ const FONT_SIZES = [{ v: 0, n: "Normal" }, { v: 1, n: "Grand" }, { v: 2, n: "Tr�
 const THEMES = [{ v: "auto", n: "Automatique" }, { v: "sombre", n: "Sombre" }, { v: "clair", n: "Clair" }];
 const LANG_MODES = [{ v: "auto", n: "Selon mon profil" }, { v: "simple", n: "Simple" }, { v: "expert", n: "Détaillé" }];
 /* l'ordre par defaut de la page du jour. « partenaire » est juste sous la seance du jour : Antoine le
-   veut vraiment visible. Le client peut le deplacer ou le masquer (Profil > Apparence et affichage). */
+   veut vraiment visible. Le client peut le deplacer ou le masquer (Profil > Apparence et affichage).
+   La semaine vient juste apres les messages du coach (elle etait en dernier, a pres de cinq ecrans de
+   telephone) ; l'article, qui se lit au calme, ferme la page. L'ordre choisi par un client est garde. */
 const TODAY_BLOCKS = [
   { id: "todo", n: "À faire aujourd'hui" }, { id: "partenaire", n: "Le partenaire d'Antoine" },
-  { id: "stats", n: "Ma régularité" }, { id: "coach", n: "Messages et conseils" },
-  { id: "article", n: "Article de la semaine" },
+  { id: "coach", n: "Messages et conseils" }, { id: "week", n: "Les séances de la semaine" },
+  { id: "stats", n: "Ma régularité" },
   { id: "nutri", n: "Nutrition et santé" }, { id: "habits", n: "Mes habitudes" }, { id: "terrain", n: "Séance terrain de la semaine" },
-  { id: "extras", n: "Séances en plus" }, { id: "carte", n: "Ma carte athlète" }, { id: "week", n: "Les séances de la semaine" }];
+  { id: "extras", n: "Séances en plus" }, { id: "carte", n: "Ma carte athlète" }, { id: "article", n: "Article de la semaine" }];
 /* Affichage simple : ce qu'un débutant a besoin de voir, et rien d'autre. Les blocs écartés ne sont pas
    perdus — un bouton les ramène tous. Choix d'Antoine (21 novembre) : « l'appli est trop complexe, ça doit
    être plus simple ; si il faut enlever des infos, tu le fais. » Les messages du coach et la nutrition
@@ -13311,14 +13530,18 @@ function articleOfWeek(today) {
 }
 function ArticleCard() {
   const a = useMemo(() => articleOfWeek(), []);
+  const [ouvert, setOuvert] = useState(false);
   if (!a) return null;
+  /* replié sur son premier paragraphe : entier, il occupait plus d'un écran de téléphone au milieu de la page */
+  const debut = String(a.texte || "").split(/\n\s*\n/)[0], long = String(a.texte || "").length > debut.length + 40;
   /* data-notr : le titre et le texte de l'article sont du contenu rédigé (comme un billet de blog), pas de
      l'interface. Ils ne sont jamais traduits automatiquement, par nature — c'était déjà le cas en pratique,
      c'est maintenant écrit dans le balisage, pour que la vérification des langues ne le signale plus comme
      un oubli et reste utile (un test qui échoue toujours s'apprend à ignorer). */
   return html`<${Card} title="Article de la semaine" sub=${html`<span data-notr="1" lang="fr">${a.titre}</span>`}>
-    <p className="small" data-notr="1" lang="fr" style=${{ whiteSpace: "pre-line" }}>${a.texte}</p>
-    ${a.refs && a.refs.length ? html`<details><summary>Source</summary><ul className="refs">${a.refs.map((r, i) => html`<li key=${i}>${r}</li>`)}</ul></details>` : null}
+    <p className="small" data-notr="1" lang="fr" style=${{ whiteSpace: "pre-line" }}>${ouvert || !long ? a.texte : debut}</p>
+    ${long ? html`<div><button type="button" className="linkbtn" aria-expanded=${ouvert} onClick=${() => setOuvert(!ouvert)}>${ouvert ? "Replier l'article" : "Lire l'article"}</button></div>` : null}
+    ${(ouvert || !long) && a.refs && a.refs.length ? html`<details><summary>Source</summary><ul className="refs">${a.refs.map((r, i) => html`<li key=${i}>${r}</li>`)}</ul></details>` : null}
   </${Card}>`;
 }
 
@@ -15526,6 +15749,73 @@ function AfPoint({ x, marquer }) {
       aria-pressed=${x.etat === s.v} onClick=${() => marquer(x, x.etat === s.v ? null : s.v)}><span className="af-x" aria-hidden="true"></span>${s.n}</button>`)}</div></div>`;
 }
 
+/* ===== Confort de séance : saisie gardée, séries cochées, récupération minutée =====
+   Une séance dure une heure, téléphone verrouillé entre les séries : le navigateur peut fermer l'onglet, et un
+   retour en arrière malheureux effaçait tout. Ce qui est saisi est donc gardé SUR L'APPAREIL jusqu'à
+   l'enregistrement, puis effacé. Rien ne part en ligne avant « Enregistrer la séance », et ce qui est
+   enregistré n'a pas changé de forme (les coches ne servent qu'à l'écran). */
+const BR_LS = "brouillons_v1", BR_MS = 36 * 3600 * 1000;
+function brAll() {
+  const o = lsGet(BR_LS), out = {}, now = Date.now();
+  if (!o || typeof o !== "object") return out;
+  let vieux = false;
+  Object.entries(o).forEach(([k, v]) => { if (v && now - (Number(v.at) || 0) < BR_MS) out[k] = v; else vieux = true; });
+  if (vieux) { if (Object.keys(out).length) lsSet(BR_LS, out); else lsDel(BR_LS); }
+  return out;
+}
+/* une clé par personne, par cycle et par séance (ou par bilan) : deux comptes sur un même téléphone ne se mélangent pas */
+function brKey(kind, src, plan, id) { return [kind, (src && src.cid) || "local", (plan && plan.start) || "", (plan && plan.cycle) || 1, id].join("|"); }
+function brGet(k) { return brAll()[k] || null; }
+function brSet(k, v) { const o = brAll(); o[k] = { ...v, at: Date.now() }; lsSet(BR_LS, o); }
+function brDel(k) { const o = brAll(); if (!o[k]) return; delete o[k]; if (Object.keys(o).length) lsSet(BR_LS, o); else lsDel(BR_LS); }
+
+/* « 3 min », « 2-3 min », « 75 à 90 s », « 1 min 30 » : durée de récupération prescrite, borne haute.
+   Ce qui n'est pas une durée (« retour en marchant ») rend null : pas de minuteur, plutôt qu'un minuteur faux. */
+function restSecs(t) {
+  const m = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|à)\s*(\d+(?:[.,]\d+)?))?\s*(min|s)(?![a-zà-ÿ])(?:\s*(\d{1,2})(?!\s*[\d×x%a-zà-ÿ]))?/i.exec(String(t || ""));
+  if (!m) return null;
+  const v = Number(String(m[2] || m[1]).replace(",", "."));
+  const s = Math.round(m[3].toLowerCase() === "min" ? v * 60 + (m[4] ? Number(m[4]) : 0) : v);
+  return s >= 10 && s <= 900 ? s : null;
+}
+
+/* barre du bas pendant la séance : où j'en suis, puis le décompte de la récupération.
+   Le décompte part d'une heure de fin, pas d'un compteur : il reste juste quand le téléphone se verrouille. */
+function SeanceBar({ fait, total, rest, setRest, suivant }) {
+  const [now, setNow] = useState(() => Date.now());
+  const wake = useRef(null), sonne = useRef(null);
+  const end = rest ? rest.end : 0;
+  useEffect(() => {
+    if (!end) return undefined;
+    setNow(Date.now());
+    try { navigator.wakeLock && navigator.wakeLock.request("screen").then((w) => { wake.current = w; }, () => {}); } catch (e) {}
+    const t = setInterval(() => {
+      const n = Date.now(); setNow(n);
+      if (n >= end && sonne.current !== end) {
+        sonne.current = end;
+        /* revenu longtemps après (téléphone verrouillé) : on ne sonne pas pour une récupération déjà oubliée */
+        if (n - end < 4000) { beep(1200, 0.4); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+      }
+      if (n - end > 120000) setRest(null);
+    }, 250);
+    return () => { clearInterval(t); try { wake.current && wake.current.release(); } catch (e) {} wake.current = null; };
+  }, [end]);
+  const left = rest ? Math.max(0, (rest.end - now) / 1000) : 0;
+  const plus = (s) => setRest({ end: Math.max(Date.now(), rest.end) + s * 1000, total: rest.total + s });
+  return html`<div className=${"sbar" + (rest ? " on" : "")} role="region" aria-label="Ma séance en cours">
+    <div className="sbar-p"><span style=${{ width: (rest ? clamp((100 * left) / (rest.total || 1), 0, 100) : total ? (100 * fait) / total : 0) + "%" }}></span></div>
+    ${rest ? html`<div className="sbar-r"><div className="sbar-t"><b role="timer">${left > 0 ? fmtClock(left) : "0:00"}</b><span>${left > 0 ? "Récupération" : "C'est reparti !"}</span></div>
+        <div className="sbar-b">${left > 0 ? html`<button type="button" onClick=${() => plus(30)}>+30 s</button>` : null}<button type="button" onClick=${() => setRest(null)}>${left > 0 ? "Passer" : "Fermer"}</button></div></div>`
+      : html`<div className="sbar-r"><div className="sbar-t"><b>${fait + " / " + total}</b><span>exercices faits</span></div>
+        <div className="sbar-b"><button type="button" onClick=${suivant}>${fait >= total ? "Terminer" : "Exercice suivant"}</button></div></div>`}
+  </div>`;
+}
+
+/* espaces insécables d'un titre français : « : », « ? » et « % » ne passent jamais seuls à la ligne */
+function nbTxt(s) { return s === null || s === undefined ? s : String(s).replace(/ ([:;?!%€»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); }
+/* iPhone : le son n'est permis qu'à partir d'un geste. On le prépare quand le client coche sa série. */
+function bipPret() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === "suspended") _ac.resume(); } catch (e) {} }
+
 /* ===== Version site : accueil public, connexion, installation ===== */
 const AUTH_ERR = {
   "auth/invalid-email": "Adresse e-mail invalide.",
@@ -15768,10 +16058,15 @@ function Landing() {
   const dprog = PB.vitesse;
   const offers = OFFERS;
   /* ligne de réassurance sous les boutons du haut : le plus petit prix à 1 mois parmi les formules en vente, jamais un chiffre écrit en dur */
-  /* « Dès … » : le prix d'entrée d'un programme (la Nutrition seule n'en a pas) */
-  const heroPrices = offers.filter((o) => !o.nut).map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
-  const heroPrice = heroPrices.length ? Math.min(...heroPrices.map(Number)) : null;
-  const heroLine = heroPrice != null ? html`<p className="small muted">${"Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours"}</p>` : null;
+  /* le prix le plus bas d'abord (décision d'Antoine, 28 décembre 2026), en disant ce qu'il achète : la Nutrition seule
+     ne contient aucune séance, et « Dès 5,90 € » tout court sous « Ton programme, tes séances… » tromperait
+     (code de la consommation, art. L121-2). Le prix d'entrée d'un programme reste donc écrit à côté. */
+  const prixMin = (l) => { const v = l.map((o) => offerPrice(settings, o.id, 4)).filter((x) => x !== null && x !== undefined && Number.isFinite(Number(x))).map(Number); return v.length ? Math.min(...v) : null; };
+  const heroPrice = prixMin(offers.filter((o) => !o.nut)), nutPrice = prixMin(offers.filter((o) => o.nut));
+  const heroTxt = heroPrice === null ? null : nutPrice !== null && nutPrice < heroPrice
+    ? "Dès " + eur2(nutPrice) + " la nutrition seule, " + eur2(heroPrice) + " avec le programme · paiement unique, sans abonnement · droit de rétractation de 14 jours"
+    : "Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours";
+  const heroLine = heroTxt ? html`<p className="small muted">${nbTxt(heroTxt)}</p>` : null;
   /* code pionniers : la limite est réelle (date et nombre d'utilisations, conditions de vente, article 6), aucun compte à rebours */
   const pio = pionniersLive(settings);
   const pioLine = pio ? html`<p className="small gold-t l-pio">${"Code " + pio.code + " : −" + Math.round(pio.pct) + " % sur ta première commande" + (Number(pio.max) > 1 ? ", pour les " + Math.round(pio.max) + " premiers clients" : "") + (pio.untilMs ? ", jusqu'au " + fmtDY(isoOf(new Date(pio.untilMs))) : "") + "."}</p>` : null;

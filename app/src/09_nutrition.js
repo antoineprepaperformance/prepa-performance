@@ -968,9 +968,11 @@ function NutritionTab({ data, src, plan, prog, settings, db, onUpgrade }) {
       <${HydraCard} data=${data} src=${src} np=${null} date=${todayISO()} />
     </div>`;
   }
+  /* partenaire : une seule fois par onglet, et jamais devant ce que le client est venu faire. Dans le journal, juste
+     après les repas du jour ; ailleurs, en bas. L'onglet Compléments a déjà la sienne, au bout de sa page. */
+  const partCard = html`<${PartenaireCard} settings=${settings} profile=${data.profile} />`;
   return html`<div className="stack">
     <div className="hero"><div className="eyebrow">Nutrition</div><h1>${np ? (eq ? "Des repas équilibrés, sans compter." : nutriGoalText(np).replace(/^./, (c) => c.toUpperCase()).replace(/, départ.*$/, "") + ".") : "Fixe ton objectif en 1 minute."}</h1></div>
-    <${PartenaireCard} settings=${settings} profile=${data.profile} />
     <div className="tabs-scroll"><${Seg} options=${np ? [{ v: "journal", n: "Mon journal" }, { v: "recettes", n: "Recettes" }, { v: "objectif", n: "Mon objectif" }, { v: "complements", n: "Compléments" }] : [{ v: "objectif", n: "Mon objectif" }, { v: "recettes", n: "Recettes" }, { v: "complements", n: "Compléments" }]} value=${sub} onChange=${(x) => { setSub(x); setEdit(false); }} /></div>
     ${sub === "recettes" ? html`<${RecipesTab} data=${data} src=${src} np=${np} ai=${canAI ? ai : null} cid=${src.cid} settings=${settings} onAddMeal=${async (m) => { const d = todayISO(); const cur = src.get().food[d] || { meals: [] }; try { await src.saveFood(d, { meals: [...(cur.meals || []), m], updatedAt: nowISO() }); toast("Ajouté à ton journal d'aujourd'hui.", "ok"); } catch (e) { toast("Enregistrement impossible.", "bad"); } }} />` : null}
     ${sub === "complements" ? html`<${ComplementsTab} settings=${settings} profile=${data.profile} />` : null}
@@ -997,10 +999,12 @@ function NutritionTab({ data, src, plan, prog, settings, db, onUpgrade }) {
           <div className="meal-h"><b>${m.title}</b>${VERDICT[m.verdict] ? html`<${Pill} tone=${VERDICT[m.verdict].t}>${VERDICT[m.verdict].n}</${Pill}>` : null}<button type="button" className="linkbtn" onClick=${() => setEditMeal(m)}>Modifier</button><button type="button" className="linkbtn" onClick=${() => delMeal(m.id)}>Supprimer</button></div>
           <p className="muted small">${(m.items || []).map((x) => x.n + (eq || !x.g ? "" : " " + Math.round(x.g) + " g")).join(" · ")}${eq ? "" : " — " + fmtN(m.kcal, 0) + " kcal · P " + fmtN(m.p, 0) + " g"}</p>
           ${m.comment ? html`<p className="small">${m.comment}</p>` : null}</div>`)}</${Card}>`) : html`<${Empty} title="Aucun repas noté" text=${canAI ? "Prends ton repas en photo, scanne un produit ou décris-le." : "Scanne un produit ou ajoute tes aliments en quelques secondes."} />`}
+      ${partCard}
       <${HydraCard} data=${data} src=${src} np=${np} date=${date} />
       ${eq ? null : html`<${EnergyCard} data=${data} src=${src} np=${np} date=${date} />`}
       ${eq ? null : html`<${Card} title="7 derniers jours" sub="Calories notées par jour ; le trait indique ta cible"><${BarChart} data=${last7} unit="kcal" target=${np.targets.kcal} /></${Card}>`}
     ` : null}
+    ${sub === "recettes" || sub === "objectif" || (sub === "journal" && !np) ? partCard : null}
     <${Modal} open=${!!modal} title=${{ photo: "Photo du repas", scan: "Scanner un produit", texte: "Décrire un repas", manuel: "Saisir un repas" }[modal] || ""} onClose=${() => setModal(null)}>
       ${modal === "scan" ? html`<${ScanProduct} np=${np} tot=${tot} ai=${canAI ? ai : { ...ai, sample: null, images: false }} db=${db} onAdd=${addMeal} onClose=${() => setModal(null)} />` : null}
       ${modal && modal !== "scan" ? html`<${AddMeal} mode=${modal} np=${np} tot=${tot} ai=${ai} onAdd=${addMeal} onClose=${() => setModal(null)} />` : null}

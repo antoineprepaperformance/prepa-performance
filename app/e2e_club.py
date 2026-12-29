@@ -192,7 +192,7 @@ async def run():
                     await co.get_by_role("button", name="J'ai confirmé mon adresse").click(); await co.wait_for_timeout(2500)
                 except Exception as e:
                     errs.append(f"[coach] connexion impossible : {e}")
-                await co.get_by_role("button", name="Offres & réglages", exact=True).click(); await co.wait_for_timeout(900)
+                await co.get_by_role("button", name="Offres & réglages", exact=True).click(); await co.locator("#reg-sec button", has_text="Tout").click(); await co.wait_for_timeout(900)
                 v = [await co.input_value("#cb-s"), await co.input_value("#cb-c"), await co.input_value("#cb-j"), await co.input_value("#cb-mj")]
                 ok(v == ["590", "149", "25", "15"], "réglages du coach : la carte « Offre club » affiche la grille par défaut", v)
                 await co.get_by_role("button", name="Tableau de bord", exact=True).click(); await co.wait_for_timeout(1200)

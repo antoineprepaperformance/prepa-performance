@@ -130,7 +130,7 @@ async def run():
             # ---------- le coach active l'autoregulation depuis sa fiche client ----------
             co = await A.new_page(); hook(co, "coach")
             await co.goto(URL + "?as=owner"); await co.wait_for_timeout(900)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(600)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(600)
             await co.locator(".ctable tbody tr", has_text="Hugo Haut").first.click(); await co.wait_for_timeout(1100)
             await co.get_by_role("radio", name="Séances", exact=True).click(); await co.wait_for_timeout(500)
             ctxt = await co.inner_text("body")

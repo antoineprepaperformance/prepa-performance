@@ -46,7 +46,7 @@ async def run():
             await A.route("https://buy.stripe.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<h1>Stripe (simulé)</h1>"))
             co = await A.new_page(); hook(co, "coach")
             await co.goto(URL + "?as=owner"); await co.evaluate("localStorage.removeItem('__mockdb')"); await co.reload(); await co.wait_for_timeout(800)
-            await btn(co, "Offres & réglages", exact=True)
+            await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
             ok(await co.locator("#pay-relay").count() == 0, "version Claude : pas d'adresse de relais")
             await co.fill("#lt-m", "12"); await co.fill("#pl-lite-mois_abo", "https://buy.stripe.com/test_lite_mois_abo")
             await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(400)

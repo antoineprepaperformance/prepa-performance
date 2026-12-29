@@ -150,7 +150,7 @@ async def run():
             # ---------- côté coach : les deux axes, la fenêtre et le suivi ----------
             co = await A.new_page(); hook(co, "coach")
             await co.goto(URL + "?as=owner"); await co.wait_for_timeout(900)
-            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(600)
+            await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(600)
             await co.locator(".ctable tbody tr", has_text="Leo Legacy").first.click(); await co.wait_for_timeout(1100)
             ctxt = await co.inner_text("body")
             ok("Objectifs du client" in ctxt, "coach : carte « Objectifs du client » dans la vue d'ensemble", ctxt[:300])

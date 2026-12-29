@@ -37,7 +37,7 @@ async def run():
             await co.goto(URL + "?as=owner"); await co.evaluate("localStorage.removeItem('__mockdb')"); await co.reload(); await co.wait_for_timeout(800)
 
             # ---------- réglages : formules et limites ----------
-            await btn(co, "Offres & réglages", exact=True)
+            await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
             ok(await co.locator("#pr-ia0").count() == 1 and await co.locator("#pr-auto0").count() == 1 and await co.locator("#pr-hybride0").count() == 0 and await co.locator("#pr-essentiel0").count() == 0, "grille des prix : Autonomie et Autonomie + coach IA présentes, Hybride et Essentiel retirées")
             ok(await co.input_value("#pr-auto0") == "12.9" and await co.input_value("#pr-ia0") == "19" and await co.input_value("#pr-suivi20") == "89", "grille du 17 novembre : 12,90 € (Autonomie), 19 € (avec coach IA), 89 € (Suivi)")
             ok(await co.input_value("#aiq-ia") == "10" and await co.input_value("#aiph-ia") == "3" and await co.input_value("#aiq-suivi2") == "20" and await co.locator("#aiq-auto").count() == 0, "limites par défaut : 10 questions et 3 photos (avec coach IA), 20 (Suivi) ; aucune pour l'Autonomie sans IA")
@@ -127,7 +127,7 @@ async def run():
             ok(await has(c, "n'est pas incluse dans ta formule : pose tes questions au coach IA."), "Autonomie + coach IA : messagerie fermée par défaut, le client est orienté vers le coach IA")
 
             # ---------- conditions de vente ----------
-            await co.bring_to_front(); await btn(co, "Offres & réglages", exact=True); await co.wait_for_timeout(300)
+            await co.bring_to_front(); await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click(); await co.wait_for_timeout(300)
             cgv = await co.evaluate("document.body.innerText")
             await co.goto(URL + "?as=f1"); await co.wait_for_timeout(1000)
             await btn(co, "Mon profil"); await co.wait_for_timeout(300)

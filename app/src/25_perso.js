@@ -8,13 +8,15 @@ const FONT_SIZES = [{ v: 0, n: "Normal" }, { v: 1, n: "Grand" }, { v: 2, n: "Tr�
 const THEMES = [{ v: "auto", n: "Automatique" }, { v: "sombre", n: "Sombre" }, { v: "clair", n: "Clair" }];
 const LANG_MODES = [{ v: "auto", n: "Selon mon profil" }, { v: "simple", n: "Simple" }, { v: "expert", n: "Détaillé" }];
 /* l'ordre par defaut de la page du jour. « partenaire » est juste sous la seance du jour : Antoine le
-   veut vraiment visible. Le client peut le deplacer ou le masquer (Profil > Apparence et affichage). */
+   veut vraiment visible. Le client peut le deplacer ou le masquer (Profil > Apparence et affichage).
+   La semaine vient juste apres les messages du coach (elle etait en dernier, a pres de cinq ecrans de
+   telephone) ; l'article, qui se lit au calme, ferme la page. L'ordre choisi par un client est garde. */
 const TODAY_BLOCKS = [
   { id: "todo", n: "À faire aujourd'hui" }, { id: "partenaire", n: "Le partenaire d'Antoine" },
-  { id: "stats", n: "Ma régularité" }, { id: "coach", n: "Messages et conseils" },
-  { id: "article", n: "Article de la semaine" },
+  { id: "coach", n: "Messages et conseils" }, { id: "week", n: "Les séances de la semaine" },
+  { id: "stats", n: "Ma régularité" },
   { id: "nutri", n: "Nutrition et santé" }, { id: "habits", n: "Mes habitudes" }, { id: "terrain", n: "Séance terrain de la semaine" },
-  { id: "extras", n: "Séances en plus" }, { id: "carte", n: "Ma carte athlète" }, { id: "week", n: "Les séances de la semaine" }];
+  { id: "extras", n: "Séances en plus" }, { id: "carte", n: "Ma carte athlète" }, { id: "article", n: "Article de la semaine" }];
 /* Affichage simple : ce qu'un débutant a besoin de voir, et rien d'autre. Les blocs écartés ne sont pas
    perdus — un bouton les ramène tous. Choix d'Antoine (21 novembre) : « l'appli est trop complexe, ça doit
    être plus simple ; si il faut enlever des infos, tu le fais. » Les messages du coach et la nutrition

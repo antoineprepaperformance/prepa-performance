@@ -230,7 +230,7 @@ async def run():
             L = await b.new_context(viewport={"width": 390, "height": 844}, color_scheme="light")
             lp = await L.new_page(); hook(lp, "clair")
             await lp.goto(URL + "?as=owner"); await lp.wait_for_timeout(800)
-            await btn(lp, "Programmes", exact=True); await lp.locator(".tcard").first.click(); await lp.wait_for_timeout(500)
+            await lp.locator(".c-tabs button", has_text="Plus").click(); await lp.locator(".plus-l button", has_text="Programmes").click(); await lp.locator(".tcard").first.click(); await lp.wait_for_timeout(500)
             await shot(lp, "fiche_clair", full=False)
             await b.close()
     finally:

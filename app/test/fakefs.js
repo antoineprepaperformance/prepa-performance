@@ -270,7 +270,7 @@
   function DocRef(path) { validPath(path, "doc"); this.path = path; this.id = path.split("/").pop(); }
   DocRef.prototype.collection = function (c) { return new ColRef(this.path + "/" + c); };
   DocRef.prototype._snap = function () { var all = load(); check("get", this.path, null, all[this.path] !== undefined, all, all); return new DocSnap(this.path, all[this.path]); };
-  DocRef.prototype.get = function () { var me = this; return later(function () { var s = me._snap(); stats.reads++; return s; }); };
+  DocRef.prototype.get = function () { var me = this; if (window.__FS_GET_ERR) return Promise.reject(err(window.__FS_GET_ERR, "lecture impossible (test)")); return later(function () { var s = me._snap(); stats.reads++; return s; }); };
   DocRef.prototype.set = function (data, opts) { var me = this; validate(data, me.path, false); if (window.__FS_HANG) return new Promise(function () {}); if (window.__FS_BROKEN) return Promise.reject(err("internal", "FIRESTORE INTERNAL ASSERTION FAILED: IndexedDB transaction failed: Connection to Indexed Database server lost.")); return later(function () { commit([{ kind: "set", path: me.path, data: data, merge: !!(opts && opts.merge) }]); }); };
   DocRef.prototype.update = function (data) { var me = this; validate(data, me.path, false); return later(function () { commit([{ kind: "update", path: me.path, data: data }]); }); };
   DocRef.prototype.delete = function () { var me = this; return later(function () { commit([{ kind: "delete", path: me.path }]); }); };

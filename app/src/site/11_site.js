@@ -240,10 +240,15 @@ function Landing() {
   const dprog = PB.vitesse;
   const offers = OFFERS;
   /* ligne de réassurance sous les boutons du haut : le plus petit prix à 1 mois parmi les formules en vente, jamais un chiffre écrit en dur */
-  /* « Dès … » : le prix d'entrée d'un programme (la Nutrition seule n'en a pas) */
-  const heroPrices = offers.filter((o) => !o.nut).map((o) => offerPrice(settings, o.id, 4)).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)));
-  const heroPrice = heroPrices.length ? Math.min(...heroPrices.map(Number)) : null;
-  const heroLine = heroPrice != null ? html`<p className="small muted">${"Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours"}</p>` : null;
+  /* le prix le plus bas d'abord (décision d'Antoine, 28 décembre 2026), en disant ce qu'il achète : la Nutrition seule
+     ne contient aucune séance, et « Dès 5,90 € » tout court sous « Ton programme, tes séances… » tromperait
+     (code de la consommation, art. L121-2). Le prix d'entrée d'un programme reste donc écrit à côté. */
+  const prixMin = (l) => { const v = l.map((o) => offerPrice(settings, o.id, 4)).filter((x) => x !== null && x !== undefined && Number.isFinite(Number(x))).map(Number); return v.length ? Math.min(...v) : null; };
+  const heroPrice = prixMin(offers.filter((o) => !o.nut)), nutPrice = prixMin(offers.filter((o) => o.nut));
+  const heroTxt = heroPrice === null ? null : nutPrice !== null && nutPrice < heroPrice
+    ? "Dès " + eur2(nutPrice) + " la nutrition seule, " + eur2(heroPrice) + " avec le programme · paiement unique, sans abonnement · droit de rétractation de 14 jours"
+    : "Dès " + eur2(heroPrice) + " · paiement unique, sans abonnement · droit de rétractation de 14 jours";
+  const heroLine = heroTxt ? html`<p className="small muted">${nbTxt(heroTxt)}</p>` : null;
   /* code pionniers : la limite est réelle (date et nombre d'utilisations, conditions de vente, article 6), aucun compte à rebours */
   const pio = pionniersLive(settings);
   const pioLine = pio ? html`<p className="small gold-t l-pio">${"Code " + pio.code + " : −" + Math.round(pio.pct) + " % sur ta première commande" + (Number(pio.max) > 1 ? ", pour les " + Math.round(pio.max) + " premiers clients" : "") + (pio.untilMs ? ", jusqu'au " + fmtDY(isoOf(new Date(pio.untilMs))) : "") + "."}</p>` : null;

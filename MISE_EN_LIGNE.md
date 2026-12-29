@@ -104,7 +104,7 @@ Sans Stripe, tes clients passent commande et tu confirmes toi-même chaque paiem
 4. **Liens de paiement › Nouveau** : un lien par formule et par durée, au prix de ta grille (exemple : « Suivi — 1 mois », 89 €, paiement unique). Coche **Autoriser les codes promotionnels** dans chaque lien (pour le code pionniers, plus bas).
    - **Après le paiement** › **Ne pas afficher de page de confirmation, rediriger les clients vers votre site** :
      `https://ton-pseudo.github.io/prepa-performance/?paiement=ok&session_id={CHECKOUT_SESSION_ID}`
-5. Copie chaque lien (`https://buy.stripe.com/…`) dans ton espace coach : **Offres & réglages › Paiement en ligne**, case de la formule et de la durée › **Enregistrer**.
+5. Copie chaque lien (`https://buy.stripe.com/…`) dans ton espace coach : **Offres & réglages › Prix et paiement › Paiement en ligne**, case de la formule et de la durée › **Enregistrer**.
    - Grille du 17 novembre 2026, complétée le 7 décembre 2026 par la Nutrition seule, 20 liens (1, 3, 6 et 12 mois, paiement unique) :
 
      | Formule | 1 mois | 3 mois | 6 mois | 12 mois |
@@ -118,7 +118,7 @@ Sans Stripe, tes clients passent commande et tu confirmes toi-même chaque paiem
    - **Désactive les anciens liens** (Liens de paiement › … › Désactiver) : Coach IA à 29 €, Essentiel, Suivi à 119 € et ses durées, tous les liens « 2 mois », la formule Hybride et les liens Lite de **nouvelle souscription** (garde seulement ce qui sert aux abonnements Lite en cours). Un paiement à un ancien prix arrive quand même, mais en « montant à vérifier » : tu l'actives à la main.
    - **Code pionniers** (−20 % sur une première commande, 20 utilisations, jusqu'au 31 janvier 2027) : crée-le d'abord dans l'application (**Codes & essais › Lancement › Mettre le code pionniers en ligne**), puis dans Stripe : **Catalogue de produits › Coupons › Nouveau** (−20 %, durée « une fois ») › **Ajouter un code promotionnel** `PIONNIERS` (première commande seulement, 20 utilisations, date d'expiration 31 janvier 2027). Le client saisit le code dans l'application (prix réduit dans le récapitulatif) puis sur la page Stripe. Un paiement réduit arrive en « montant à vérifier » : compare-le au montant affiché dans « À traiter », puis **Paiement reçu · activer** (l'utilisation du code se compte à ce moment-là).
    - 6 et 12 mois : le client paie une fois ; ses programmes de 12 semaines s'enchaînent jusqu'à la date de fin. En cas de blessure ou de contre-indication médicale avec certificat, il peut demander la pause (tu repousses la date de fin dans sa fiche › Plan) ou le remboursement au prorata (article 7 ter des conditions de vente).
-   - Sur mesure : nombre de places dans **Offres & réglages › Prix des formules** ; passe la formule en « Complète » quand toutes les places sont prises.
+   - Sur mesure : nombre de places dans **Offres & réglages › Prix et paiement › Prix des formules** ; passe la formule en « Complète » quand toutes les places sont prises.
 
 > Factures : l'application les établit et les envoie au client toute seule (onglet **Finances** de ton espace coach, une fois ton SIRET et ton adresse remplis). Dans Stripe, n'active pas l'option de facture après paiement : elle est payante (Stripe Invoicing) et ferait doublon.
 
@@ -138,7 +138,7 @@ Dès qu'un client paie, sa commande apparaît dans « À traiter » : vérifie l
    - 89 € **paiement unique** (un an d'avance).
    Puis un second produit « Lite + Nutrition » avec les mêmes quatre prix à **14,90 €** et **129 €**.
 2. **Liens de paiement › Nouveau** : un lien par prix (8 liens), avec la même redirection qu'au point 4 ci-dessus.
-3. Colle les liens dans **Offres & réglages › Forfait Lite** : colonne « Lite » et colonne « Lite + Nutrition » (Mensuel · abonnement, Annuel · abonnement, Mensuel · paiement d'avance, Annuel · paiement d'avance). Tu y changes aussi les prix et tu peux masquer le forfait. Le Lite simple n'a plus la nutrition ; les clients Lite d'avant le 28 octobre 2026 la gardent.
+3. Colle les liens dans **Offres & réglages › Prix et paiement › Forfait Lite** : colonne « Lite » et colonne « Lite + Nutrition » (Mensuel · abonnement, Annuel · abonnement, Mensuel · paiement d'avance, Annuel · paiement d'avance). Tu y changes aussi les prix et tu peux masquer le forfait. Le Lite simple n'a plus la nutrition ; les clients Lite d'avant le 28 octobre 2026 la gardent.
 4. **Paramètres › Billing › Portail client** : active le lien de connexion, autorise l'annulation **à la fin de la période de facturation** et la mise à jour du moyen de paiement. Copie le lien (`https://billing.stripe.com/p/login/…`) dans **Forfait Lite › Portail client** : le client y gère sa carte et télécharge ses factures.
 5. **Paramètres › Billing › Abonnements et e-mails** : active les relances automatiques des paiements refusés et, à la fin des relances, l'annulation de l'abonnement.
 
@@ -162,7 +162,7 @@ Un petit relais gratuit (Cloudflare Workers : 100 000 requêtes par jour sans fr
 4. **Stripe** › Développeurs › **Webhooks** › **Ajouter une destination** : l'adresse du relais, événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `customer.subscription.updated` et `customer.subscription.deleted` (les trois derniers servent au forfait Lite). Copie le **secret de signature** (`whsec_…`).
 5. **Cloudflare** › ton relais › **Settings › Variables and Secrets** › ajoute, en type **Secret** :
    `STRIPE_WEBHOOK_SECRET` (le `whsec_…`), `FIREBASE_API_KEY` et `FIREBASE_PROJECT_ID` (ceux de `config.js`), `RELAIS_EMAIL` et `RELAIS_PASSWORD` (le compte du point 1) › **Déployer**.
-6. Espace coach › **Offres & réglages › Paiement en ligne** › **Automatique (relais installé)**, et colle l'adresse du relais dans **Adresse du relais** › Enregistrer.
+6. Espace coach › **Offres & réglages › Prix et paiement › Paiement en ligne** › **Automatique (relais installé)**, et colle l'adresse du relais dans **Adresse du relais** › Enregistrer.
 7. **Résiliation automatique (facultatif, recommandé pour le forfait Lite)** : Stripe › Développeurs › Clés API › **Créer une clé restreinte** › autorisation **Subscriptions : Écriture** uniquement. Dans Cloudflare, ajoute le secret `STRIPE_SECRET_KEY` (cette clé `rk_…`) et la variable `SITE_ORIGIN` (`https://ton-pseudo.github.io`) › Déployer. Quand un client résilie dans l'application, ses prélèvements s'arrêtent aussitôt.
 8. **Teste en mode test Stripe** avant d'ouvrir : crée un lien de test, colle-le dans la grille, paie avec la carte `4242 4242 4242 4242` (date future, n'importe quel code) et vérifie que l'accès s'ouvre. Pour un abonnement de test, Stripe › Abonnements › l'abonnement › **Simulation** permet d'avancer le temps et de vérifier le renouvellement. Remets ensuite tes vrais liens.
 
@@ -178,7 +178,7 @@ Pour un code sur mesure : choisis le type (essai, offert, ou réduction en pourc
 
 ### Offre club (vendue au club, sur devis)
 
-Les prix (saison, cycle, accès joueurs) se règlent dans **Offres & réglages › Offre club** ; les demandes de devis arrivent sur ton **tableau de bord**.
+Les prix (saison, cycle, accès joueurs) se règlent dans **Offres & réglages › Clubs › Offre club** ; les demandes de devis arrivent sur ton **tableau de bord**.
 
 1. Espace coach › **Équipe** › **Importer un classeur** : choisis ton classeur de saison (`.xlsx`, une feuille par séance, nommée comme « Jeudi 03 Juillet 2025 »). Il est lu dans ton navigateur ; seules les séances sont gardées, dans ta base, lues par toi seul. Il s'affiche découpé en cycles de 6 semaines : c'est ce que les clubs achètent.
 2. **Coche les prénoms de tes joueurs** parmi les mots proposés (ajoute ceux qui manquent dans « Autres prénoms ») : ils restent dans ton modèle mais n'apparaîtront chez aucun autre club. Les adversaires, dans le titre des séances, sont retirés d'office.
@@ -242,10 +242,10 @@ Sur le site, le coach IA (questions des clients, photo et description des repas,
 1. **Relais** : si tu ne l'as pas encore, crée-le comme à l'étape 6 point 3 (dash.cloudflare.com › Workers & Pages › Créer › Worker › colle le contenu de `relais/worker.js` › Déployer). Si tu l'as déjà, remplace son code par le nouveau `relais/worker.js` › **Déployer**.
 2. **IA gratuite** : ton relais › Settings › **Bindings › Add › Workers AI**, nom de variable **`AI`** › Déployer.
 3. **Secrets du relais** (si ce n'est pas déjà fait) : Settings › Variables and Secrets › `FIREBASE_API_KEY` et `FIREBASE_PROJECT_ID` (ceux de `config.js`), et la variable `SITE_ORIGIN` (`https://ton-pseudo.github.io`) › Déployer. Pour le coach IA seul, les secrets Stripe ne sont pas nécessaires.
-4. **Stockage du relais (recommandé ; obligatoire pour l'envoi automatique des montres, étape 10)** : Cloudflare › **Storage & Databases › KV › Create** (nom `quota`), puis ton relais › Settings › **Bindings › Add › KV namespace**, nom de variable **`QUOTA`**, espace `quota` › Déployer. Chaque client a alors au plus le nombre de questions et de photos par jour de sa formule : par défaut 10 questions et 3 photos (Coach IA, Essentiel), 20 et 5 (Suivi). Tu les changes dans **Offres & réglages › Coach IA › Limites par jour et par client** ; l'analyse automatique du bilan de la semaine ne compte pas. Les variables `IA_PAR_JOUR` et `IA_PHOTOS_PAR_JOUR` du relais fixent seulement un plafond général (1 000 par défaut).
+4. **Stockage du relais (recommandé ; obligatoire pour l'envoi automatique des montres, étape 10)** : Cloudflare › **Storage & Databases › KV › Create** (nom `quota`), puis ton relais › Settings › **Bindings › Add › KV namespace**, nom de variable **`QUOTA`**, espace `quota` › Déployer. Chaque client a alors au plus le nombre de questions et de photos par jour de sa formule : par défaut 10 questions et 3 photos (Coach IA, Essentiel), 20 et 5 (Suivi). Tu les changes dans **Offres & réglages › Suivi et IA › Coach IA › Limites par jour et par client** ; l'analyse automatique du bilan de la semaine ne compte pas. Les variables `IA_PAR_JOUR` et `IA_PHOTOS_PAR_JOUR` du relais fixent seulement un plafond général (1 000 par défaut).
 5. Espace coach › **Offres & réglages** › colle l'adresse du relais dans **Adresse du relais** › Enregistrer, puis carte **Coach IA › Revérifier** : « Actif sur le site ».
 
-Le coach IA reste désactivable à tout moment (Offres & réglages › Coach IA › Désactivé) : le relais refuse alors toute demande. Sans relais, le site fonctionne comme avant, sans coach IA.
+Le coach IA reste désactivable à tout moment (Offres & réglages › Suivi et IA › Coach IA › Désactivé) : le relais refuse alors toute demande. Sans relais, le site fonctionne comme avant, sans coach IA.
 
 Les valeurs nutritionnelles des aliments (saisie, photo des repas, recettes, réponses du coach IA) viennent de la **table Ciqual de l'ANSES** : le coach IA estime les quantités, l'application lit les calories et les macros dans la table officielle.
 
@@ -257,14 +257,14 @@ Le téléphone du client envoie lui-même ses **pas, calories actives, FC au rep
 
 Un site internet ne peut pas lire directement l'app Santé ni Health Connect : c'est le téléphone qui envoie, vers un **lien personnel secret** que chaque client crée dans l'application (Ma santé du jour › Connecter ma montre ou mon téléphone). Le lien sert seulement à déposer des valeurs ; le client l'arrête quand il veut, et ses valeurs en attente sont effacées.
 
-1. **Relais à jour avec son stockage** : nouveau `relais/worker.js` collé dans Cloudflare › Déployer, et liaison KV **`QUOTA`** (étape 9.4). Vérifie dans **Offres & réglages › Montres et téléphones** : « Envoi automatique prêt ».
+1. **Relais à jour avec son stockage** : nouveau `relais/worker.js` collé dans Cloudflare › Déployer, et liaison KV **`QUOTA`** (étape 9.4). Vérifie dans **Offres & réglages › Suivi et IA › Montres et téléphones** : « Envoi automatique prêt ».
 2. **Raccourci iPhone tout prêt (recommandé, 15 min, une seule fois)** : tes clients l'installeront en un geste au lieu de le construire. Sur ton iPhone, app **Raccourcis** › **+** :
    - nomme-le exactement **« Santé Antoine »** (le bouton « Envoyer depuis mon iPhone » de l'application le lance par ce nom) ;
    - ajoute **Rechercher des échantillons de santé** (tape « échantillons » dans la recherche d'actions) : type **Pas**, date de début **aujourd'hui**, grouper **par jour** ; puis la même action pour **Énergie active** ;
    - facultatif, même action pour **Fréquence cardiaque au repos**, **Variabilité de la fréquence cardiaque** et **Poids** : triée par date, la plus récente d'abord, limite 1 ;
    - ajoute **Obtenir le contenu de l'URL** : URL `https://a-remplacer` (provisoire), méthode **POST**, corps de la requête **JSON**, avec les champs `pas`, `kcal` (et `fcr`, `vfc`, `poids`) remplis par les résultats des actions précédentes ;
    - réglages du raccourci (ⓘ) › **Questions à l'importation** (ou « Configuration ») › ajoute une question sur l'**URL** de l'action Obtenir le contenu de l'URL, par exemple « Colle ton lien personnel (application › Ma santé du jour) » ;
-   - teste-le avec le lien d'un compte client de test, puis **Partager › Copier le lien iCloud** et colle ce lien dans **Offres & réglages › Montres et téléphones › Raccourci iPhone tout prêt** › Enregistrer.
+   - teste-le avec le lien d'un compte client de test, puis **Partager › Copier le lien iCloud** et colle ce lien dans **Offres & réglages › Suivi et IA › Montres et téléphones › Raccourci iPhone tout prêt** › Enregistrer.
 3. **Ce que fait le client sur iPhone** (l'application le lui explique) : il installe le raccourci, colle son lien, puis crée une automatisation **App › Horloge (ou une app qu'il ouvre chaque soir) › Est ouverte › Exécuter immédiatement**. L'iPhone bloque l'accès à Santé quand il est verrouillé : une automatisation à heure fixe échouerait souvent, d'où le déclenchement à l'ouverture d'une app, et le bouton **Envoyer depuis mon iPhone** de l'application (écran Santé et carte « Ma dépense du jour »).
 4. **Ce que fait le client sur Android** : il installe **Health Connect Webhook** (Google Play, achat unique d'environ 15 € ; ou version bêta gratuite depuis github.com/mcnaveen/health-connect-webhook avec Obtainium), autorise les données, colle son lien comme webhook et programme l'envoi à 8 h et 21 h. Sans cette application, il note ses pas à la main.
 
@@ -333,7 +333,7 @@ Une fois l'étape 12 faite, les nouvelles versions arrivent en pull request : tu
 | Espace coach qui ne s'ouvre pas | L'adresse doit être identique, en minuscules, dans `config.js` **et** dans les règles Firestore, et confirmée par e-mail. |
 | « Lecture de ton espace impossible » | Les règles Firestore ne sont pas publiées (étape 1.10). |
 | Encadré rouge « Ta base refuse ton accès coach » (réglages, codes et plans refusés) | Les règles Firestore ne contiennent pas ton adresse de coach ou n'ont pas été publiées : clique sur **Copier les règles prêtes**, puis **Ouvrir les règles dans Firebase**, sélectionne tout le texte, colle, **remets l'UID de ton relais à la place de `RELAIS_UID`** si tu as fait l'étape 6 (Authentication › Utilisateurs, ligne du compte du relais), **Publier**, et reviens cliquer sur **Revérifier**. |
-| « Enregistrement impossible » ou « Création impossible » | Le message dit maintenant pourquoi. Pour vérifier en un clic : Offres & réglages › **Connexion à la base › Tester**. |
+| « Enregistrement impossible » ou « Création impossible » | Le message dit maintenant pourquoi. Pour vérifier en un clic : Offres & réglages › Compte › **Connexion à la base › Tester**. |
 | « La connexion à la base s'est interrompue » | Arrive surtout avec Safari après une mise en veille, ou avec plusieurs onglets du site ouverts : ferme les autres onglets du site et recharge la page. Rien n'est perdu. |
 | Le client a payé mais rien ne s'ouvre | Mode manuel : confirme dans « À traiter ». Mode automatique : Stripe › Webhooks › événements en échec ; vérifie les 5 secrets et `RELAIS_UID` dans les règles. |
 | « Activation refusée : ce code n'est plus valable » | Code expiré, désactivé ou déjà utilisé : crée un nouveau code. |

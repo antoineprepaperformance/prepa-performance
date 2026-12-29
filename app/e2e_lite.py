@@ -92,7 +92,7 @@ async def run():
         urllib.request.urlopen(link).read()
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         ok(await co.input_value("#lt-m") == "9.9" and await co.input_value("#lt-a") == "89", "prix Lite par défaut : 9,90 € / mois, 89 € / an")
         await co.get_by_role("radio", name="Automatique (relais installé)").click()
         for k in ["mois_abo", "an_abo", "mois_avance", "an_avance"]: await co.fill("#pl-lite-" + k, "https://buy.stripe.com/test_lite_" + k)

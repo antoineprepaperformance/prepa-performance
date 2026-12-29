@@ -156,14 +156,18 @@ function ExercisesView({ exo, db }) {
   const all = [...EXLIB, ...custom];
   const cats = ["Toutes", ...new Set(all.map((e) => e.c))];
   const list = all.filter((e) => (cat === "Toutes" || e.c === cat) && (!q || (e.n + " " + e.eq).toLowerCase().includes(q.toLowerCase())));
+  /* les 194 fiches d'un coup faisaient plus de 80 écrans de téléphone : 60, puis à la demande */
+  const [max, setMax] = useState(60);
+  useEffect(() => { setMax(60); }, [q, cat]);
   const nVideo = all.filter((e) => exo && exo[e.id] && exo[e.id].video).length;
   return html`<div className="stack">
     <header className="page-h"><div><h1>Exercices</h1><p className="muted">${all.length} exercices · ${nVideo} avec ta vidéo. Ajoute tes liens de démonstration (YouTube, Instagram) : tes clients les voient dans leurs séances.</p></div>
       <div className="btnrow"><${Btn} onClick=${() => setNewOpen(true)}>Nouvel exercice</${Btn}></div></header>
     <div className="filters"><input id="q-ex" className="search" placeholder="Rechercher" value=${q} onChange=${(e) => setQ(e.target.value)} />
       <select id="cat-ex" value=${cat} onChange=${(e) => setCat(e.target.value)}>${cats.map((c) => html`<option key=${c} value=${c}>${c}</option>`)}</select></div>
-    <div className="exgrid">${list.map((e) => html`<button key=${e.id} type="button" className="exitem" onClick=${() => setSel(e)}>
+    <div className="exgrid">${list.slice(0, max).map((e) => html`<button key=${e.id} type="button" className="exitem" onClick=${() => setSel(e)}>
       ${hasMotion(e.id, e) ? html`<span className="exi-anim"><${MoveAnim} id=${e.id} ex=${e} compact=${true} autoplay=${false} /></span>` : null}<b>${e.n}</b><span className="muted small">${e.c} · ${e.eq}</span>${exo && exo[e.id] && exo[e.id].video ? html`<${Pill} tone="gold">vidéo</${Pill}>` : null}${e.custom ? html`<${Pill}>perso</${Pill}>` : null}</button>`)}</div>
+    ${list.length > max ? html`<div className="center"><${Btn} kind="ghost" onClick=${() => setMax(max + 60)}>${"Afficher la suite (" + (list.length - max) + ")"}</${Btn}></div>` : null}
     <${Modal} open=${!!sel} title=${sel ? sel.n : ""} onClose=${() => setSel(null)}>${sel ? html`<${ExerciseEdit} e=${sel} ov=${exo && exo[sel.id]} db=${db} onDone=${() => setSel(null)} />` : null}</${Modal}>
     <${Modal} open=${newOpen} title="Nouvel exercice" onClose=${() => setNewOpen(false)}>${newOpen ? html`<${ExerciseEdit} e=${{ id: rid("x_"), n: "", c: "Bas du corps", eq: "", cues: [], custom: true, isNew: true }} db=${db} onDone=${() => setNewOpen(false)} />` : null}</${Modal}>
   </div>`;
@@ -227,7 +231,16 @@ function SiteIaStatus({ relay }) {
   return html`<div className="alert"><div><b>État sur le site : ${x ? x[1] : "vérification…"}</b>${x ? html`<p>${x[2]}</p>` : null}</div>
     <div className="btnrow">${x ? html`<${Pill} tone=${x[0]}>${x[0] === "ok" ? "OK" : "À faire"}</${Pill}>` : null}<${Btn} small kind="ghost" onClick=${check}>Revérifier</${Btn}></div></div>`;
 }
-function SettingsView({ settings, db, dl, rows, onPreview }) {
+/* Offres & réglages en six onglets : la page d'un seul tenant faisait près de 15 000 px au téléphone, avec le
+   bouton « Enregistrer » tout en haut. Un onglet masque, il ne démonte pas : une saisie en cours reste là
+   quand on passe d'un onglet à l'autre, et « Enregistrer » enregistre toujours tout. */
+const REG_SECS = [{ v: "paiement", n: "Prix et paiement" }, { v: "legal", n: "Infos légales" }, { v: "club", n: "Clubs" }, { v: "suivi", n: "Suivi et IA" },
+  { v: "vitrine", n: "Partenaire et thèmes" }, { v: "compte", n: "Compte" }, { v: "tout", n: "Tout" }];
+function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde }) {
+  const [sec, setSec] = useState(REG_SECS.some((x) => x.v === sec0) ? sec0 : "paiement");
+  useEffect(() => { if (REG_SECS.some((x) => x.v === sec0)) setSec(sec0); }, [sec0]);
+  const allerSec = (v) => { setSec(v); onSec && onSec(v); try { window.scrollTo(0, 0); } catch (e) {} };
+  const cache = (id) => sec !== "tout" && sec !== id;
   const toast = useToast();
   const s0 = settings || {};
   const [coach, setCoach] = useState({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(s0.coach || {}) });
@@ -256,21 +269,29 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
   const santeKv = useSanteRelay(window.IS_SITE ? relayOf(settings) : "");
   const [vid, setVid] = useState((s0.video && s0.video.coach) || "suivi");
   const [leg, setLeg] = useState(legInit);
-  useEffect(() => { if (settings) { setCoach({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(settings.coach || {}) }); setOffers(tarInit(settings)); setSmS(smInit()); setAiS(aiInit()); setPay(payInit()); setLeg(legInit()); setLite(liteInit()); setClub({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(settings.club || {}) }); setSanS(sanInit()); setPart(partInit()); setVid((settings.video && settings.video.coach) || "suivi"); } }, [settings && settings.updatedAt]);
+  const [rev, setRev] = useState(0);
+  const [base, setBase] = useState(null);
+  useEffect(() => { if (settings) { setCoach({ name: COACH_NAME_DEFAULT, phone: "", email: "", instagram: "", ...(settings.coach || {}) }); setOffers(tarInit(settings)); setSmS(smInit()); setAiS(aiInit()); setPay(payInit()); setLeg(legInit()); setLite(liteInit()); setClub({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(settings.club || {}) }); setSanS(sanInit()); setPart(partInit()); setVid((settings.video && settings.video.coach) || "suivi"); setRev((x) => x + 1); } }, [settings && settings.updatedAt]);
+  /* ce qui est à l'écran diffère-t-il de ce qui est enregistré ? (affiché à côté du bouton, et rappelé si on quitte la page) */
+  const vu = JSON.stringify([coach, offers, smS, aiS, pay, lite, club, part, msgS, sanS, vid, leg]);
+  useEffect(() => { setBase(vu); }, [rev]);
+  const sale = base !== null && base !== vu;
+  useEffect(() => { if (garde) garde.current = sale ? { save } : null; });
+  useEffect(() => () => { if (garde) garde.current = null; }, []);
   const badLinks = Object.entries(pay.links || {}).filter(([, v]) => v && !/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com|[a-z0-9.-]+)\//.test(v.trim()));
   const badUrl = [pay.relay, lite.portail].some((v) => v && !/^https:\/\/[a-z0-9.-]+/i.test(String(v).trim()));
   const LITE_LINKS = [["mois_abo", "Mensuel · abonnement"], ["an_abo", "Annuel · abonnement"], ["mois_avance", "Mensuel · paiement d'avance"], ["an_avance", "Annuel · paiement d'avance"]];
   const LITEN_LINKS = LITE_LINKS.map(([k, n]) => [k + "_n", n]);
   const setLink = (k, v) => setPay({ ...pay, links: { ...(pay.links || {}), [k]: v } });
   const save = async () => {
-    if (!db) { toast("Ouvre l'application depuis claude.ai pour enregistrer.", "warn"); return; }
-    if (badLinks.length) { toast("Lien de paiement invalide : il doit commencer par https://", "warn"); return; }
-    if (badUrl) { toast("Adresse invalide : elle doit commencer par https://", "warn"); return; }
-    if (String(sanS.raccourci || "").trim() && !santeRacc({ sante: { raccourci: sanS.raccourci } })) { toast("Lien du raccourci invalide : il commence par https://www.icloud.com/shortcuts/", "warn"); return; }
+    if (!db) { toast("Ouvre l'application depuis claude.ai pour enregistrer.", "warn"); return false; }
+    if (badLinks.length) { toast("Lien de paiement invalide : il doit commencer par https://", "warn"); return false; }
+    if (badUrl) { toast("Adresse invalide : elle doit commencer par https://", "warn"); return false; }
+    if (String(sanS.raccourci || "").trim() && !santeRacc({ sante: { raccourci: sanS.raccourci } })) { toast("Lien du raccourci invalide : il commence par https://www.icloud.com/shortcuts/", "warn"); return false; }
     const links = Object.fromEntries(Object.entries(pay.links || {}).map(([k, v]) => [k, String(v || "").trim()]).filter(([, v]) => v));
     try { await dbSet(db, "settings/app", { ...(settings || {}), video: { coach: vid }, coach, tarifs: Object.fromEntries(Object.entries(offers).map(([k, v]) => [k, Object.fromEntries(DURS.map((d) => [d.w, num(v[d.w]) || offerPrice(null, k, d.w) || 0]))])), surmesure: { on: smS.on !== false, places: clamp(Math.round(num(smS.places) || 5), 1, 50) }, ai: { on: aiS.on, rules: aiS.rules.trim(), allow: aiS.allow, quota: Object.fromEntries(OFFERS.map((o) => { const x = aiS.quota[o.id] || {}; const n = (v) => clamp(Math.round(num(v) || 0), 0, AI_QUOTA_MAX); return [o.id, { q: n(x.q), ph: n(x.ph) }]; })) },
-      msg: { on: msgS.on, lite: msgS.lite }, sante: { raccourci: String(sanS.raccourci || "").trim() }, partenaire: { on: part.on !== false, nom: String(part.nom || "").trim(), quoi: String(part.quoi || "").trim(), url: String(part.url || "").trim(), code: String(part.code || "").trim().toUpperCase(), remise: clamp(Math.round(num(part.remise) || 0), 0, 100), mention: String(part.mention || "").trim(), note: String(part.note || "").trim() }, pay: { mode: pay.mode, info: String(pay.info || "").trim(), links, relay: String(pay.relay || "").trim() }, lite: { ...((settings && settings.lite && settings.lite.vente === true) ? { vente: true } : {}), on: lite.on !== false, mois: num(lite.mois) || LITE.prix.mois, an: num(lite.an) || LITE.prix.an, nmois: num(lite.nmois) || LITE.prixN.mois, nan: num(lite.nan) || LITE.prixN.an, portail: String(lite.portail || "").trim() }, club: { on: club.on !== false, saison: num(club.saison) || clubPrice(null, "saison"), cycle: num(club.cycle) || clubPrice(null, "cycle"), joueur: num(club.joueur) || clubPrice(null, "joueur"), minJ: clamp(Math.round(num(club.minJ) || clubMinJ(null)), 1, 100), pionnier: club.pionnier !== false }, legal: Object.fromEntries(Object.entries(leg).map(([k, v]) => [k, String(v || "").trim()])), updatedAt: nowISO() }); toast("Réglages enregistrés.", "ok"); }
-    catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); }
+      msg: { on: msgS.on, lite: msgS.lite }, sante: { raccourci: String(sanS.raccourci || "").trim() }, partenaire: { on: part.on !== false, nom: String(part.nom || "").trim(), quoi: String(part.quoi || "").trim(), url: String(part.url || "").trim(), code: String(part.code || "").trim().toUpperCase(), remise: clamp(Math.round(num(part.remise) || 0), 0, 100), mention: String(part.mention || "").trim(), note: String(part.note || "").trim() }, pay: { mode: pay.mode, info: String(pay.info || "").trim(), links, relay: String(pay.relay || "").trim() }, lite: { ...((settings && settings.lite && settings.lite.vente === true) ? { vente: true } : {}), on: lite.on !== false, mois: num(lite.mois) || LITE.prix.mois, an: num(lite.an) || LITE.prix.an, nmois: num(lite.nmois) || LITE.prixN.mois, nan: num(lite.nan) || LITE.prixN.an, portail: String(lite.portail || "").trim() }, club: { on: club.on !== false, saison: num(club.saison) || clubPrice(null, "saison"), cycle: num(club.cycle) || clubPrice(null, "cycle"), joueur: num(club.joueur) || clubPrice(null, "joueur"), minJ: clamp(Math.round(num(club.minJ) || clubMinJ(null)), 1, 100), pionnier: club.pionnier !== false }, legal: Object.fromEntries(Object.entries(leg).map(([k, v]) => [k, String(v || "").trim()])), updatedAt: nowISO() }); toast("Réglages enregistrés.", "ok"); return true; }
+    catch (e) { toast("Enregistrement impossible" + errWhy(e, true), "bad"); return false; }
   };
   const lf = (k, n, ph, hint) => html`<${Field} label=${n} id=${"lg-" + k} hint=${hint}><input id=${"lg-" + k} value=${leg[k] || ""} placeholder=${ph || ""} onChange=${(e) => setLeg({ ...leg, [k]: e.target.value })} /></${Field}>`;
   const siteBase = (() => { try { return location.origin + location.pathname.replace(/index\.html$/, ""); } catch (e) { return ""; } })();
@@ -291,13 +312,9 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
     } catch (e) { toast("Sauvegarde annulée ou impossible.", "warn"); } finally { setBusy(false); }
   };
   return html`<div className="stack">
-    <header className="page-h"><div><h1>Offres & réglages</h1></div><div className="btnrow"><${Btn} onClick=${save}>Enregistrer</${Btn}></div></header>
-    ${window.IS_SITE ? html`<${DbTestCard} db=${db} />` : null}
-    <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
-      <div className="row2"><${Field} label="Prénom affiché" id="st-n"><input id="st-n" value=${coach.name} onChange=${(e) => setCoach({ ...coach, name: e.target.value })} /></${Field}>
-        <${Field} label="Instagram" id="st-i"><input id="st-i" value=${coach.instagram} onChange=${(e) => setCoach({ ...coach, instagram: e.target.value })} placeholder="@antoine-prepa-performance" /></${Field}></div>
-      <div className="row2"><${Field} label="Téléphone" id="st-p"><input id="st-p" value=${coach.phone} onChange=${(e) => setCoach({ ...coach, phone: e.target.value })} /></${Field}>
-        <${Field} label="E-mail" id="st-e"><input id="st-e" value=${coach.email} onChange=${(e) => setCoach({ ...coach, email: e.target.value })} /></${Field}></div></div></${Card}>
+    <div className="reg-top"><header className="page-h"><div><h1>Offres & réglages</h1></div><div className="btnrow">${sale ? html`<span className="small warn-t" role="status">Modifications non enregistrées</span>` : null}<${Btn} onClick=${save}>Enregistrer</${Btn}></div></header>
+      <div className="tabs-scroll"><${Seg} id="reg-sec" options=${REG_SECS} value=${sec} onChange=${allerSec} /></div></div>
+    <div className="reg-s" data-reg="paiement" hidden=${cache("paiement")}>
     <${Card} title="Paiement en ligne" sub="Le client n'a accès au programme qu'après paiement, ou avec un code que tu lui donnes">
       <div className="form">
         ${(() => { const m = payLiensManquants(settings), orf = payLiensOrphelins(settings), x2 = payLiensDoublons(settings); return (m.length || orf.length || x2.length) ? html`<div className="alert warn"><div>
@@ -306,31 +323,30 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
             <ul className="small">${x2.map((g) => html`<li key=${g[0]}>${g.join(" et ")}</li>`)}</ul>` : null}
           ${m.length ? html`<b>${plural(m.length, "lien de paiement manquant", "liens de paiement manquants")}</b>
             <p>Ces formules n'ont pas de lien Stripe : le client qui les choisit lit « Antoine te contacte pour le paiement » au lieu de payer en ligne.</p>
-            <ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul>` : null}
+            <details><summary className="small">Voir la liste</summary><ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul></details>` : null}
           ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à aucune formule en vente (restes d'une grille précédente) : " + orf.join(", ")}.</p>` : null}
         </div></div>` : null; })()}
         <${Field} label="Activation après paiement"><${Seg} options=${[{ v: "manuel", n: "Je confirme moi-même" }, ...(window.IS_SITE ? [{ v: "auto", n: "Automatique (relais installé)" }] : [])]} value=${pay.mode} onChange=${(v) => setPay({ ...pay, mode: v })} /></${Field}>
         <p className="muted small">${pay.mode === "auto" ? "Le relais de paiement confirme chaque paiement Stripe et le site active l'accès tout seul, en quelques secondes." : "Chaque commande apparaît dans « À traiter » : vérifie le paiement dans Stripe puis clique sur « Paiement reçu · activer »."}</p>
+        <p className="small" id="liens-n"><b>${plural(OFFERS.reduce((n, o) => n + DURS.filter((d) => String((pay.links || {})[o.id + "_" + d.w] || "").trim()).length, 0), "lien collé", "liens collés") + " sur " + OFFERS.length * DURS.length}</b> <span className="muted">Sous chaque case, le prix exact à mettre dans Stripe.</span></p>
         <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
-          <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}</th>${DURS.map((d) => html`<td key=${d.w}><input id=${"pl-" + o.id + d.w} aria-label=${"Lien " + o.n + " " + d.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})[o.id + "_" + d.w] || ""} onChange=${(e) => setPay({ ...pay, links: { ...(pay.links || {}), [o.id + "_" + d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
+          <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}</th>${DURS.map((d) => html`<td key=${d.w} data-l=${d.n}><input id=${"pl-" + o.id + d.w} aria-label=${"Lien " + o.n + " " + d.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})[o.id + "_" + d.w] || ""} onChange=${(e) => setPay({ ...pay, links: { ...(pay.links || {}), [o.id + "_" + d.w]: e.target.value } })} /><small className=${(pay.links || {})[o.id + "_" + d.w] ? "ok-t" : ""}>${((pay.links || {})[o.id + "_" + d.w] ? "✓ " : "") + eur2(num((offers[o.id] || {})[d.w]) || offerPrice(settings, o.id, d.w))}</small></td>`)}</tr>`)}</tbody></table></div>
         ${badLinks.length ? html`<p className="small warn-t">Un lien doit commencer par https://</p>` : null}
         <p className="muted small">Dans Stripe, crée un lien de paiement par formule et par durée, au prix de la grille ci-dessous. Dans « Après le paiement », choisis « Rediriger vers votre site » : <span className="mono">${siteBase}?paiement=ok&session_id={CHECKOUT_SESSION_ID}</span>. Sans lien, le client commande et tu encaisses à ta façon.</p>
         ${window.IS_SITE ? html`<${Field} label="Adresse du relais (facultatif)" id="pay-relay" hint="Sert aussi au coach IA du site (carte Coach IA) et à l'envoi automatique des montres et téléphones. Avec la clé Stripe du relais, la résiliation d'un abonnement Lite arrête aussitôt les prélèvements (voir MISE_EN_LIGNE.md)."><input id="pay-relay" value=${pay.relay || ""} placeholder="https://relais-paiement.ton-compte.workers.dev" onChange=${(e) => setPay({ ...pay, relay: e.target.value })} /></${Field}>` : null}
         <${Field} label="Consignes de paiement sans lien Stripe (facultatif)" id="pay-info"><textarea id="pay-info" rows="2" value=${pay.info || ""} onChange=${(e) => setPay({ ...pay, info: e.target.value })} placeholder="Ex. Je t'envoie un lien de paiement ou un RIB par e-mail sous 24 h."></textarea></${Field}>
       </div></${Card}>
-    <${Card} title="Correction vidéo" sub="Le client filme son mouvement, garde 3 images et te les envoie avec ses repères">
-      <${Field} label="Envoi à toi possible pour"><${Seg} options=${[{ v: "suivi", n: "Sur mesure" }, { v: "toutes", n: "Suivi et Sur mesure" }]} value=${vid} onChange=${setVid} /></${Field}>
-      <p className="muted small">Par semaine : deux vidéos en Sur mesure, une en Suivi si tu l'ouvres (les clients des formules d'octobre gardent celle de leur formule). L'Autonomie, avec ou sans coach IA, et le Lite gardent la fiche animée et l'autocontrôle vidéo, sans envoi au coach.</p></${Card}>
-    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
-      <div className="form">
-        <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
-        <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
-          <${Field} label=${"Un cycle de " + plural(CLUB.semCycle || 6, "semaine") + " (€)"} id="cb-c"><input id="cb-c" inputMode="decimal" value=${club.cycle} onChange=${(e) => setClub({ ...club, cycle: e.target.value })} /></${Field}></div>
-        <div className="row2"><${Field} label="Accès joueurs, par joueur et par saison (€)" id="cb-j"><input id="cb-j" inputMode="decimal" value=${club.joueur} onChange=${(e) => setClub({ ...club, joueur: e.target.value })} /></${Field}>
-          <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
-        <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
-        <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
-      </div></${Card}>
+    <${Card} title="Prix des formules" sub="Affichés lors de l'inscription · paiement d'avance, sans reconduction · 3 mois ≈ −10 %, 6 mois ≈ −15 %, 12 mois ≈ −20 %">
+      <div className="tscroll"><table className="ptable prixtable"><thead><tr><th>Formule</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
+        <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}<small>${o.desc}</small></th>${DURS.map((d, i) => html`<td key=${d.w} data-l=${d.n + " (€)"}><input id=${"pr-" + o.id + i} inputMode="numeric" aria-label=${o.n + " " + d.n} value=${(offers[o.id] || {})[d.w] ?? ""} onChange=${(e) => setOffers({ ...offers, [o.id]: { ...(offers[o.id] || {}), [d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
+      ${(() => { const e = tarifEcarts(settings); return e.length ? html`<div className="alert warn"><div>
+        <b>${plural(e.length, "prix enregistré", "prix enregistrés") + " différent de la grille de référence"}</b>
+        <p>Tes prix enregistrés ici l'emportent sur la grille de l'application : tant qu'ils sont là, une mise à jour du code ne change rien à ce que voient tes clients.</p>
+        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur2(x.enregistre) + " enregistré, " + eur2(x.reference) + " dans la grille de référence"}</li>`)}</ul>
+        <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setOffers(tarInit(null))}>Remettre la grille de référence</${Btn}></div>
+        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
+      <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
+        <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
     <${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026 : ces réglages servent seulement aux abonnés en cours. En autonomie : programmes, séances terrain, flash et récup, santé au quotidien, sans réponse aux bilans, sans correction vidéo par toi et sans coach IA. Lite + Nutrition ajoute l'objectif nutrition, le journal, les plats types, le scan et les recettes.">
       <div className="form">
         <${Field} label="Proposé à l'inscription"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${lite.on !== false} onChange=${(v) => setLite({ ...lite, on: v })} /></${Field}>
@@ -339,12 +355,19 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
         <div className="row2"><${Field} label="Lite + Nutrition, mensuel (€)" id="lt-nm"><input id="lt-nm" inputMode="decimal" value=${lite.nmois} onChange=${(e) => setLite({ ...lite, nmois: e.target.value })} /></${Field}>
           <${Field} label="Lite + Nutrition, annuel (€)" id="lt-na"><input id="lt-na" inputMode="decimal" value=${lite.nan} onChange=${(e) => setLite({ ...lite, nan: e.target.value })} /></${Field}></div>
         <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th><th>Lite</th><th>Lite + Nutrition</th></tr></thead>
-          <tbody>${LITE_LINKS.map(([k, n]) => html`<tr key=${k}><th>${n}</th><td><input id=${"pl-lite-" + k} aria-label=${"Lien Lite " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k] || ""} onChange=${(e) => setLink("lite_" + k, e.target.value)} /></td>
-            <td><input id=${"pl-liten-" + k} aria-label=${"Lien Lite + Nutrition " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k + "_n"] || ""} onChange=${(e) => setLink("lite_" + k + "_n", e.target.value)} /></td></tr>`)}</tbody></table></div>
+          <tbody>${LITE_LINKS.map(([k, n]) => html`<tr key=${k}><th>${n}</th><td data-l="Lite"><input id=${"pl-lite-" + k} aria-label=${"Lien Lite " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k] || ""} onChange=${(e) => setLink("lite_" + k, e.target.value)} /></td>
+            <td data-l="Lite + Nutrition"><input id=${"pl-liten-" + k} aria-label=${"Lien Lite + Nutrition " + n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["lite_" + k + "_n"] || ""} onChange=${(e) => setLink("lite_" + k + "_n", e.target.value)} /></td></tr>`)}</tbody></table></div>
         <p className="muted small">Abonnement : dans Stripe, crée un produit « Lite » avec un prix récurrent (mensuel et annuel) puis un lien de paiement pour chacun. Paiement d'avance : un prix unique. Même redirection après paiement que ci-dessus.</p>
         <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : le client y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
         ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
       </div></${Card}>
+    </div>
+    <div className="reg-s" data-reg="legal" hidden=${cache("legal")}>
+    <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
+      <div className="row2"><${Field} label="Prénom affiché" id="st-n"><input id="st-n" value=${coach.name} onChange=${(e) => setCoach({ ...coach, name: e.target.value })} /></${Field}>
+        <${Field} label="Instagram" id="st-i"><input id="st-i" value=${coach.instagram} onChange=${(e) => setCoach({ ...coach, instagram: e.target.value })} placeholder="@antoine-prepa-performance" /></${Field}></div>
+      <div className="row2"><${Field} label="Téléphone" id="st-p"><input id="st-p" value=${coach.phone} onChange=${(e) => setCoach({ ...coach, phone: e.target.value })} /></${Field}>
+        <${Field} label="E-mail" id="st-e"><input id="st-e" value=${coach.email} onChange=${(e) => setCoach({ ...coach, email: e.target.value })} /></${Field}></div></div></${Card}>
     <${Card} title="Informations légales" sub="Obligatoires pour vendre en ligne : elles alimentent les conditions de vente, la confidentialité et les mentions légales">
       <div className="form">
         <div className="row2">${lf("editeur", "Nom de l'entrepreneur")}${lf("marque", "Nom commercial")}</div>
@@ -358,31 +381,20 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
           ${leg.tva === "assujetti" ? lf("numTva", "N° de TVA intracommunautaire") : html`<span></span>`}</div>
         ${legalMissing({ legal: leg, coach }).length ? html`<p className="small warn-t">À compléter : ${legalMissing({ legal: leg, coach }).join(", ")}.</p>` : html`<p className="small ok-t">Informations légales complètes.</p>`}
       </div></${Card}>
-    <${Card} title="Prix des formules" sub="Affichés lors de l'inscription · paiement d'avance, sans reconduction · 3 mois ≈ −10 %, 6 mois ≈ −15 %, 12 mois ≈ −20 %">
-      <div className="tscroll"><table className="ptable"><thead><tr><th>Formule</th>${DURS.map((d) => html`<th key=${d.w}>${d.n}</th>`)}</tr></thead>
-        <tbody>${OFFERS.map((o) => html`<tr key=${o.id}><th>${o.n}<small>${o.desc}</small></th>${DURS.map((d, i) => html`<td key=${d.w}><input id=${"pr-" + o.id + i} inputMode="numeric" aria-label=${o.n + " " + d.n} value=${(offers[o.id] || {})[d.w] ?? ""} onChange=${(e) => setOffers({ ...offers, [o.id]: { ...(offers[o.id] || {}), [d.w]: e.target.value } })} /></td>`)}</tr>`)}</tbody></table></div>
-      ${(() => { const e = tarifEcarts(settings); return e.length ? html`<div className="alert warn"><div>
-        <b>${plural(e.length, "prix enregistré", "prix enregistrés") + " différent de la grille de référence"}</b>
-        <p>Tes prix enregistrés ici l'emportent sur la grille de l'application : tant qu'ils sont là, une mise à jour du code ne change rien à ce que voient tes clients.</p>
-        <ul className="small">${e.map((x) => html`<li key=${x.offer + x.weeks}>${x.n + " · " + x.dur + " : " + eur2(x.enregistre) + " enregistré, " + eur2(x.reference) + " dans la grille de référence"}</li>`)}</ul>
-        <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setOffers(tarInit(null))}>Remettre la grille de référence</${Btn}></div>
-        <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
-      <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
-        <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
-    <${Card} title="Partenariat commercial" sub="Affiché à tes clients sur l'écran Nutrition et sur la page d'accueil. Jamais montré à un client mineur.">
+    </div>
+    <div className="reg-s" data-reg="club" hidden=${cache("club")}>
+    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
       <div className="form">
-        <${Field} label="Partenariat"><${Seg} id="pt-on" options=${[{ v: true, n: "Affiché" }, { v: false, n: "Masqué" }]} value=${part.on !== false} onChange=${(v) => setPart({ ...part, on: v })} /></${Field}>
-        <div className="row2">
-          <${Field} label="Marque" id="pt-nom"><input id="pt-nom" value=${part.nom || ""} onChange=${(e) => setPart({ ...part, nom: e.target.value })} /></${Field}>
-          <${Field} label="Code de réduction" id="pt-code"><input id="pt-code" value=${part.code || ""} onChange=${(e) => setPart({ ...part, code: e.target.value.toUpperCase() })} /></${Field}>
-        </div>
-        <${Field} label="Remise (%)" id="pt-remise" hint="Sur la première commande."><input id="pt-remise" inputMode="numeric" value=${part.remise ?? ""} onChange=${(e) => setPart({ ...part, remise: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })} /></${Field}>
-        <${Field} label="Lien d'affiliation" id="pt-url" hint="Le lien qui porte ton code."><input id="pt-url" value=${part.url || ""} placeholder="https://…" onChange=${(e) => setPart({ ...part, url: e.target.value })} /></${Field}>
-        <${Field} label="Ce que vend la marque" id="pt-quoi"><input id="pt-quoi" value=${part.quoi || ""} onChange=${(e) => setPart({ ...part, quoi: e.target.value })} /></${Field}>
-        <${Field} label="Mention obligatoire" id="pt-mention" hint="La loi du 9 juin 2023 et l'article L121-1 du code de la consommation imposent d'annoncer clairement un partenariat rémunéré, au même endroit que l'offre. Ne la vide pas : sans elle, le partenariat n'est pas affiché."><textarea id="pt-mention" rows="2" value=${part.mention || ""} onChange=${(e) => setPart({ ...part, mention: e.target.value })}></textarea></${Field}>
-        <${Field} label="Réserve santé" id="pt-note" hint="Rappelle qu'un complément ne remplace pas l'alimentation."><textarea id="pt-note" rows="2" value=${part.note || ""} onChange=${(e) => setPart({ ...part, note: e.target.value })}></textarea></${Field}>
-        ${part.on !== false && !String(part.mention || "").trim() ? html`<div className="alert warn"><div><b>Mention manquante</b><p>Sans la mention de partenariat, l'affichage est trompeur au sens de l'article L121-1. Remplis-la, ou masque le partenariat.</p></div></div>` : null}
+        <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
+        <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
+          <${Field} label=${"Un cycle de " + plural(CLUB.semCycle || 6, "semaine") + " (€)"} id="cb-c"><input id="cb-c" inputMode="decimal" value=${club.cycle} onChange=${(e) => setClub({ ...club, cycle: e.target.value })} /></${Field}></div>
+        <div className="row2"><${Field} label="Accès joueurs, par joueur et par saison (€)" id="cb-j"><input id="cb-j" inputMode="decimal" value=${club.joueur} onChange=${(e) => setClub({ ...club, joueur: e.target.value })} /></${Field}>
+          <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
+        <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
+        <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
       </div></${Card}>
+    </div>
+    <div className="reg-s" data-reg="suivi" hidden=${cache("suivi")}>
     <${Card} title="Messagerie avec tes clients" sub="Tes clients t'écrivent depuis l'application (bulle en haut à droite) et tu réponds dans Messages ou dans leur fiche. Pas de bouton d'appel ni d'e-mail : le contact passe par écrit. Les visiteurs du site sont invités à créer leur compte gratuit pour t'écrire.">
       <div className="form">
         <${Field} label="Messagerie"><${Seg} options=${[{ v: true, n: "Activée" }, { v: false, n: "Désactivée" }]} value=${msgS.on} onChange=${(v) => setMsgS({ ...msgS, on: v })} /></${Field}>
@@ -404,21 +416,44 @@ function SettingsView({ settings, db, dl, rows, onPreview }) {
         <${Field} label="Tes consignes (lues par l'IA à chaque réponse)" id="ai-rules" hint="Ta philosophie, tes règles, ce que tu ne veux jamais voir conseillé. Les règles de sécurité restent prioritaires."><textarea id="ai-rules" rows="7" value=${aiS.rules} onChange=${(e) => setAiS({ ...aiS, rules: e.target.value })}></textarea></${Field}>
         <div className="actions"><button type="button" className="linkbtn" onClick=${() => setAiS({ ...aiS, rules: DEFAULT_AI_RULES })}>Rétablir les consignes par défaut</button></div>
       </div></${Card}>`}
+    <${Card} title="Correction vidéo" sub="Le client filme son mouvement, garde 3 images et te les envoie avec ses repères">
+      <${Field} label="Envoi à toi possible pour"><${Seg} options=${[{ v: "suivi", n: "Sur mesure" }, { v: "toutes", n: "Suivi et Sur mesure" }]} value=${vid} onChange=${setVid} /></${Field}>
+      <p className="muted small">Par semaine : deux vidéos en Sur mesure, une en Suivi si tu l'ouvres (les clients des formules d'octobre gardent celle de leur formule). L'Autonomie, avec ou sans coach IA, et le Lite gardent la fiche animée et l'autocontrôle vidéo, sans envoi au coach.</p></${Card}>
     ${window.IS_SITE ? html`<${Card} title="Montres et téléphones" sub="Tes clients envoient tout seuls leurs pas, calories actives, FC au repos, VFC et poids depuis l'app Santé de l'iPhone ou Health Connect sur Android, montres comprises. Leur dépense réelle s'ajoute à leur nutrition. Gratuit, par ton relais.">
       <div className="form">
         <p className=${"small " + (santeKv === "oui" ? "ok-t" : "warn-t")} id="sante-kv">${santeKv === "oui" ? "Envoi automatique prêt : ton relais a son stockage." : !relayOf(settings) ? "Renseigne d'abord l'adresse de ton relais (carte « Paiement en ligne »), puis enregistre." : santeKv === "?" ? "Vérification du relais…" : "Ton relais n'a pas encore le stockage : ajoute la liaison KV « QUOTA » et colle la dernière version du relais (MISE_EN_LIGNE.md, étape 9). En attendant, tes clients notent leurs pas à la main."}</p>
         <${Field} label="Raccourci iPhone tout prêt (facultatif)" id="sante-rac" hint="Crée-le une fois sur ton iPhone (MISE_EN_LIGNE.md, étape 10), puis Partager › Copier le lien iCloud et colle-le ici : tes clients l'installent en un geste au lieu de le construire."><input id="sante-rac" value=${sanS.raccourci || ""} placeholder="https://www.icloud.com/shortcuts/…" onChange=${(e) => setSanS({ ...sanS, raccourci: e.target.value })} /></${Field}>
       </div></${Card}>` : null}
+    </div>
+    <div className="reg-s" data-reg="vitrine" hidden=${cache("vitrine")}>
+    <${Card} title="Partenariat commercial" sub="Affiché à tes clients sur l'écran Nutrition et sur la page d'accueil. Jamais montré à un client mineur.">
+      <div className="form">
+        <${Field} label="Partenariat"><${Seg} id="pt-on" options=${[{ v: true, n: "Affiché" }, { v: false, n: "Masqué" }]} value=${part.on !== false} onChange=${(v) => setPart({ ...part, on: v })} /></${Field}>
+        <div className="row2">
+          <${Field} label="Marque" id="pt-nom"><input id="pt-nom" value=${part.nom || ""} onChange=${(e) => setPart({ ...part, nom: e.target.value })} /></${Field}>
+          <${Field} label="Code de réduction" id="pt-code"><input id="pt-code" value=${part.code || ""} onChange=${(e) => setPart({ ...part, code: e.target.value.toUpperCase() })} /></${Field}>
+        </div>
+        <${Field} label="Remise (%)" id="pt-remise" hint="Sur la première commande."><input id="pt-remise" inputMode="numeric" value=${part.remise ?? ""} onChange=${(e) => setPart({ ...part, remise: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })} /></${Field}>
+        <${Field} label="Lien d'affiliation" id="pt-url" hint="Le lien qui porte ton code."><input id="pt-url" value=${part.url || ""} placeholder="https://…" onChange=${(e) => setPart({ ...part, url: e.target.value })} /></${Field}>
+        <${Field} label="Ce que vend la marque" id="pt-quoi"><input id="pt-quoi" value=${part.quoi || ""} onChange=${(e) => setPart({ ...part, quoi: e.target.value })} /></${Field}>
+        <${Field} label="Mention obligatoire" id="pt-mention" hint="La loi du 9 juin 2023 et l'article L121-1 du code de la consommation imposent d'annoncer clairement un partenariat rémunéré, au même endroit que l'offre. Ne la vide pas : sans elle, le partenariat n'est pas affiché."><textarea id="pt-mention" rows="2" value=${part.mention || ""} onChange=${(e) => setPart({ ...part, mention: e.target.value })}></textarea></${Field}>
+        <${Field} label="Réserve santé" id="pt-note" hint="Rappelle qu'un complément ne remplace pas l'alimentation."><textarea id="pt-note" rows="2" value=${part.note || ""} onChange=${(e) => setPart({ ...part, note: e.target.value })}></textarea></${Field}>
+        ${part.on !== false && !String(part.mention || "").trim() ? html`<div className="alert warn"><div><b>Mention manquante</b><p>Sans la mention de partenariat, l'affichage est trompeur au sens de l'article L121-1. Remplis-la, ou masque le partenariat.</p></div></div>` : null}
+      </div></${Card}>
+    <${SaisonsCard} settings=${settings} db=${db} onPreview=${onPreview} />
+    </div>
+    <div className="reg-s" data-reg="compte" hidden=${cache("compte")}>
+    ${window.IS_SITE ? html`<${DbTestCard} db=${db} />` : null}
     ${window.IS_SITE ? html`<${Card} title="Donner accès à tes clients"><${SiteAccessHowto} /></${Card}>` : html`<${Card} title="Donner accès à tes clients">
       <ol className="howto">
         <li><b>Avec synchronisation :</b> menu Partager de la page › inviter le client par e-mail avec le droit de modification. Il ouvre le lien, crée son compte Claude gratuit et s'inscrit. Ses données privées ne sont visibles que par lui et par toi.</li>
         <li><b>Sans compte :</b> « Ajouter un client » puis envoie-lui le lien de la page et son code d'accès (onglet Plan). Il t'envoie ses données sous forme de texte, que tu importes.</li>
         <li>Les deux modes ne se mélangent pas sur un même lien : si tu partages la page par lien public, les clients invités par e-mail passent eux aussi en mode « sans compte ».</li>
       </ol></${Card}>`}
-    <${SaisonsCard} settings=${settings} db=${db} onPreview=${onPreview} />
     ${window.IS_SITE ? html`<${Card} title="Mon compte"><${SignOutLink} /></${Card}>` : null}
     <${Card} title="Sauvegarde" sub="Télécharge toutes les données (clients, séances, bilans, tests, programmes perso)">
       <${Btn} kind="ghost" onClick=${exportAll} disabled=${busy}>${busy ? "Préparation…" : "Télécharger une sauvegarde"}</${Btn}></${Card}>
+    </div>
   </div>`;
 }
 

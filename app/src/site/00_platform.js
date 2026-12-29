@@ -57,6 +57,8 @@
   window.SITE = {
     configured: configured, error: err, auth: auth, fs: fs, config: C, isCoach: isCoach, isCoachEmail: isCoachEmail, persistent: persistent,
     signOut: async function () {
+      /* une séance ou un bilan en cours de saisie ne reste pas sur un appareil partagé (41_confort.js) */
+      try { localStorage.removeItem("brouillons_v1"); } catch (e) {}
       try { if (auth) await auth.signOut(); } catch (e) {}
       /* appareil partagé : on efface le cache local de la base */
       try { if (fs && typeof fs.terminate === "function") { await fs.terminate(); if (typeof fs.clearPersistence === "function") await fs.clearPersistence(); } } catch (e) {}

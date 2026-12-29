@@ -42,7 +42,7 @@ def main():
           + ", ".join(o["n"] for o in R) + ".", ""]
     L += ["## 2. Les " + str(len(V) * len(DURS)) + " liens Stripe à créer", ""]
     L += ["Dans Stripe › **Catalogue de produits**, un lien de paiement par ligne. Puis colle chaque lien dans",
-          "l'espace coach › **Offres & réglages** › *Paiement*, dans le champ indiqué.", ""]
+          "l'espace coach › **Offres & réglages** › *Prix et paiement*, dans le champ indiqué.", ""]
     L += ["| À créer dans Stripe | Montant | Champ où coller le lien |", "|---|---|---|"]
     for o in V:
         for (w, n), p in zip(DURS, o["prix"]):

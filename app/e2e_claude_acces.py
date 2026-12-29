@@ -47,7 +47,7 @@ async def run():
             await co.get_by_role("radio", name="1 semaine").click(); await btn(co, "Créer le code"); await co.wait_for_timeout(400)
             code = (await co.locator(".codeitem .mono").first.inner_text()).strip()
             ok(code.startswith("ESSAI-"), "code créé : " + code)
-            await btn(co, "Offres & réglages", exact=True)
+            await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
             ok(await co.get_by_role("radio", name="Automatique (relais installé)").count() == 0, "version Claude : pas de mode automatique (pas de relais)")
             await co.fill("#pl-suivi24", "https://buy.stripe.com/test_suivi1")
             await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(400)

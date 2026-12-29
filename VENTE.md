@@ -18,7 +18,7 @@ Paiement unique, sans abonnement ni reconduction. Plus vendues, gardées pour le
 ## 2. Les 20 liens Stripe à créer
 
 Dans Stripe › **Catalogue de produits**, un lien de paiement par ligne. Puis colle chaque lien dans
-l'espace coach › **Offres & réglages** › *Paiement*, dans le champ indiqué.
+l'espace coach › **Offres & réglages** › *Prix et paiement*, dans le champ indiqué.
 
 | À créer dans Stripe | Montant | Champ où coller le lien |
 |---|---|---|

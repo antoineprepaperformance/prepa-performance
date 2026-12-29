@@ -375,7 +375,7 @@ async def run():
         await co.get_by_role("radio", name="Nutrition").click(); await co.wait_for_timeout(300)
         ok(await has(co, "Nutella"), "coach : journal alimentaire du client visible")
         await shot(co, "coach_nutrition_client")
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         ok(await has(co, "État sur le site : Pas encore installé sur le site", 3000), "réglages : carte Coach IA du site (relais pas encore installé)")
         await co.fill("#st-p", "06 12 34 56 78"); await co.fill("#pr-suivi20", "149")
         await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(500)

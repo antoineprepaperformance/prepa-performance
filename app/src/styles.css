@@ -1121,3 +1121,110 @@ small, .stat-s, .ring-t span, .tile span, .kv span, .scale-l, .pill, .field-h, .
 .part-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; background: var(--gold-tint); border: 1px solid var(--gold-soft); border-radius: 6px; padding: 1px 7px; user-select: all; }
 /* date du test qui a fait franchir le palier : la progression se lit sur la règle elle-même */
 .jg-d { font-size: 10px; color: var(--gold, #d4ad3f); letter-spacing: .02em; }
+
+/* ===== Confort (28 décembre 2026) : séance, page du jour, profil, espace coach au téléphone ===== */
+[hidden] { display: none !important; }
+/* séance : une coche par série, puis la barre du bas (avancement, récupération) */
+.sets.ck .sets-h, .sets.ck .set { grid-template-columns: 42px 1fr 1fr 48px; }
+.sets.ck .sets-h span:last-child { text-align: center; }
+.set-ok { width: 48px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 18px; font-weight: 700; line-height: 1; opacity: 0.75; }
+.set-ok[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: transparent; opacity: 1; }
+.set.ok input { color: var(--muted); }
+.player.avec-barre { padding-bottom: 84px; }
+.player .exc, .player .finish { scroll-margin-top: 14px; }
+.demo-bar ~ .player .exc, .demo-bar ~ .player .finish { scroll-margin-top: 96px; }
+.sbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 580px; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sbar-p { height: 4px; background: var(--track); }
+.sbar-p span { display: block; height: 100%; background: var(--gold); transition: width 0.25s linear; }
+.sbar-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; min-height: 64px; }
+.sbar-t { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sbar-t b { font-family: var(--f-display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sbar-t span { font-size: 14px; color: var(--muted); }
+.sbar.on .sbar-t b { font-size: 34px; line-height: 1; color: var(--gold); }
+.sbar-b { display: flex; gap: 8px; flex: none; }
+.sbar-b button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--gold-soft); background: transparent; color: var(--gold); font-weight: 600; font-size: 15px; white-space: nowrap; }
+:root[data-fs="1"] .sbar { zoom: 0.893; } :root[data-fs="2"] .sbar { zoom: 0.8; }
+
+/* un bouton d'en-tête de carte tient sur une ligne : « Choisir mes jours » en prenait trois */
+.card-h > div:first-child { min-width: 0; }
+.card-h > .btn { flex: none; white-space: nowrap; }
+
+/* partenaire : même place, même mention, deux fois moins haut */
+.part-r { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.part-b { padding-block: 14px; }
+
+/* profil : la liste des réglages est une liste, plus des liens soulignés avec une flèche à la ligne */
+.rg-l { gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.rg-l > li { position: relative; flex-wrap: nowrap; padding: 0 14px 0 0; border: 0; border-radius: 0; background: transparent; }
+.rg-l > li + li { border-top: 1px solid var(--line); }
+.rg-l > li > .linkbtn { flex: 1; min-width: 0; padding: 12px 0 12px 14px; text-decoration: none; color: var(--fg); }
+.rg-l > li > .linkbtn .muted { color: var(--muted); }
+.rg-l > li > :last-child { flex: none; color: var(--gold); font-size: 20px; }
+#rg-liste, [id^="rg-"] { scroll-margin-top: 14px; }
+
+/* cartouches d'un bilan : la première n'est plus décalée de 4 px */
+.kvs .kv + .kv { margin-top: 0; }
+
+/* Offres & réglages : titre, « Enregistrer » et onglets restent à portée pendant qu'on défile */
+.reg-top { position: sticky; top: 0; z-index: 12; background: var(--bg); padding-block: 10px; margin-top: -10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.reg-top .btnrow { align-items: center; }
+.reg-s { display: flex; flex-direction: column; gap: 18px; }
+.linktable td small { margin-top: 3px; }
+
+/* espace coach au téléphone */
+.c-tabs { display: none; }
+.plus-l { display: flex; flex-direction: column; gap: 6px; }
+.plus-l > button { display: flex; justify-content: space-between; align-items: center; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-weight: 600; font-size: 16px; color: var(--fg); }
+.plus-l > button.on { border-color: var(--gold-soft); background: var(--gold-tint); }
+@media (max-width: 900px) {
+  .side { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .side-nav { display: none; }
+  .side-f { position: static; flex: none; }
+  .side .brand-n { font-size: 13.5px; letter-spacing: 0.06em; }
+  .c-content { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .c-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .c-tabs button { position: relative; background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 2px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .c-tabs button.on { color: var(--gold); }
+  .c-tabs .nav-n { position: absolute; top: 5px; left: calc(50% + 6px); margin: 0; }
+  .reg-top { top: calc(59px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 640px) {
+  .reg-top h1 { font-size: 24px; }
+  .reg-top .page-h { flex-wrap: nowrap; align-items: center; }
+  .reg-top .btnrow { flex-wrap: nowrap; justify-content: flex-end; }
+  .reg-top .btnrow .warn-t { font-size: 12px; line-height: 1.2; text-align: right; max-width: 96px; }
+  /* tableau de bord : ce qui attend passe avant les chiffres */
+  .dash > * { order: 2; }
+  .dash > .page-h, .dash > .alert, .dash > .right { order: 0; }
+  .dash > .d-af { order: 1; }
+  .dash .page-h .btn { font-size: 14px; padding: 8px 12px; min-height: 40px; }
+  .af-pt { flex-wrap: wrap; }
+  .af-c { width: 100%; justify-content: flex-start; margin-left: -7px; }
+  /* tableaux du coach : une fiche par ligne, sans défilement de côté */
+  .ctable, .ctable tbody { display: block; }
+  .ctable thead { display: none; }
+  .ctable tbody { display: flex; flex-direction: column; gap: 10px; }
+  .ctable tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .ctable tbody th, .ctable tbody td { display: block; border: 0; padding: 0; min-width: 0; }
+  .ctable tbody th, .ctable tbody .ct-s { grid-column: 1 / -1; }
+  .ctable tbody .ct-s { order: -1; }
+  .ctable tbody th { order: -2; }
+  .ctable tbody td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); }
+  .ctable .mini { min-width: 0; }
+  .linktable, .linktable tbody, .prixtable, .prixtable tbody { display: block; }
+  .linktable thead, .prixtable thead { display: none; }
+  .linktable tbody tr, .prixtable tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .linktable tbody th, .prixtable tbody th { grid-column: 1 / -1; }
+  .linktable tbody th, .linktable tbody td, .prixtable tbody th, .prixtable tbody td { display: block; border: 0; padding: 0; min-width: 0; }
+  .linktable tbody td::before, .prixtable tbody td::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+  .linktable input, .prixtable input { min-width: 0; max-width: none; width: 100%; }
+  .dash > .alert { flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* bibliothèque d'exercices : vignette à gauche, texte à droite */
+  .exitem { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .exitem .exi-anim { grid-row: 1 / span 3; margin: 0; }
+  .exitem > :not(.exi-anim) { grid-column: 2; justify-self: start; }
+}
+
+/* page d'accueil : le nom tient sur deux lignes au téléphone, la carte du moment ne touche plus le trait */
+@media (max-width: 480px) { .l-top .brand { gap: 8px; } .l-top .brand-n { font-size: 12.5px; letter-spacing: 0.03em; } .l-top .btn.sm { padding-inline: 10px; } }
+.l-saison { margin-bottom: 26px; }

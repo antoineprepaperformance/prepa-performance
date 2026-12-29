@@ -71,6 +71,19 @@ async def run():
                "le lien est marqué « sponsored » (lien rémunéré) et « noopener »", rel)
             await c.locator(".card", has_text="NutriPure").first.screenshot(path=f"{OUT}/01_carte.png")
 
+            # ---------- sa place : apres le journal, une seule fois par onglet ----------
+            await c.evaluate("""() => { const db = JSON.parse(localStorage.getItem('__mockdb')); db['clients/u_p1/nutri/plan'] = { mode: 'perte', targets: { kcal: 2400, p: 160, c: 250, f: 80 }, at: '2026-11-01', poids: 80, vitesse: 0.5 }; localStorage.setItem('__mockdb', JSON.stringify(db)); }""")
+            await c.reload(); await c.wait_for_timeout(1500); await c.locator("nav.tabbar button", has_text="Nutrition").click(); await c.wait_for_timeout(700)
+            await c.screenshot(path=f"{OUT}/04_journal.png", full_page=True)
+            pos = await c.evaluate("""() => { const p = document.querySelector('a[href*="nutripure"]'), av = (s) => { const e = document.querySelector(s); return !!e && !!(e.compareDocumentPosition(p) & 4); };
+              const titre = (t) => [...document.querySelectorAll('.card h3')].find((x) => x.textContent.includes(t));
+              const h = titre('Hydratation'); return { onglets: av('.tabs-scroll'), saisie: av('.addrow'), hydra: !!h && !!(p.compareDocumentPosition(h) & 4), n: document.querySelectorAll('a[href*="nutripure"]').length }; }""")
+            ok(pos["onglets"] and pos["saisie"] and pos["hydra"] and pos["n"] == 1, "Nutrition : le partenaire vient après le journal du jour, avant l'hydratation, une seule fois", pos)
+            for o in ("Recettes", "Mon objectif", "Compléments"):
+                await c.get_by_role("radio", name=o).click(); await c.wait_for_timeout(500)
+                k = await c.locator('a[href*="nutripure"]').count()
+                ok(k == 1, "onglet " + o + " : le partenaire est là, une seule fois", k)
+
             # ---------- la page d'information sur les complements ----------
             await c.get_by_role("radio", name="Compléments").click(); await c.wait_for_timeout(900)
             tc = await c.inner_text("body")

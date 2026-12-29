@@ -55,7 +55,7 @@ async def run():
         await co.fill("#cd-code", "ESSAI-REGLES234"); await btn(co, "Créer le code")
         t = await toast_text(co)
         ok("Création impossible" in t and "règles de sécurité Firestore" in t, "code refusé : la raison est donnée", t)
-        await btn(co, "Offres & réglages", exact=True)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         await co.get_by_role("button", name="Enregistrer", exact=True).first.click()
         t = await toast_text(co)
         ok("Enregistrement impossible" in t and "règles de sécurité Firestore" in t, "réglages refusés : la raison est donnée", t)

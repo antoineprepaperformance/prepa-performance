@@ -41,6 +41,9 @@ const SAISONS = [
   { id: "cdm27", kind: "sport", from: "2027-10-01", to: "2027-11-13", main: "2027-11-13", n: "Grand rendez-vous mondial du rugby", court: "la grande finale", icon: "ovale", deco: "ovale", accent: "vert",
     t: "Six semaines de rugby mondial", x: "Du 1er octobre au 13 novembre, la plus grande compétition de rugby : six semaines de rugby, six semaines de défi.",
     defi: { type: "seances", target: 12, n: "Défi des six semaines", d: "12 séances en 6 semaines : deux par semaine jusqu'à la finale du 13 novembre." }, badge: "Increvable" },
+  { id: "hand28", kind: "sport", from: "2028-01-13", to: "2028-01-30", main: "2028-01-30", n: "Grand rendez-vous européen du handball", court: "la grande finale du handball", icon: "ballon", deco: "ballon",
+    t: "Le handball à l'honneur", x: "Du 13 au 30 janvier, une grande compétition européenne de handball. Mets-toi au rythme des handballeurs : sauts, sprints, changements de direction.",
+    defi: { type: "seances", target: 6, n: "Défi explosivité", d: "6 séances entre le 13 et le 30 janvier." }, badge: "Relance éclair" },
   /* fêtes et moments de l'année */
   { id: "nouvelan", kind: "fete", md: ["12-27", "01-07"], main: "01-01", n: "Nouvel an", court: "le Nouvel an", icon: "etoile", deco: "etoile",
     t: "Bonne année", x: "Une nouvelle année commence : on la lance en force.",

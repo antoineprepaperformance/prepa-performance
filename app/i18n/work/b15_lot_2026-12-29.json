@@ -1,0 +1,774 @@
+{
+"31ec7c4991": [
+"Attacking the line: receive at speed, two body lengths out",
+"Atacar la línea: recibir lanzado, a dos cuerpos de distancia"
+],
+"4fc6d74c00": [
+"4 cones, a ball, a passer, a defender",
+"4 conos, un balón, un pasador, un defensor"
+],
+"1e531fd287": [
+"Take the ball already at speed, far enough from the defence to keep your options, then straighten your run to break through.",
+"Recibir el balón ya lanzado, lo bastante lejos de la defensa para conservar la elección, y luego enderezar la carrera para romper la línea."
+],
+"22add5d157": [
+"Channel 15 m wide. A passer to the side, you 5 m behind and offset, a defender 10 m ahead.",
+"Pasillo de 15 m de ancho. Un pasador a un lado, tú 5 m por detrás y desplazado, un defensor 10 m delante."
+],
+"b019cd600b": [
+"Set off before the pass: you must take the ball at full speed, at least two body lengths (3 to 4 m) from the defender.",
+"Sal antes del pase: debes recibir el balón a plena velocidad, a al menos dos cuerpos (3 a 4 m) del defensor."
+],
+"3da243837c": [
+"Right after the catch, one step outward to shift (a moderate angle, not a curve), then straighten your run toward the try line at once.",
+"Justo después de la recepción, un apoyo de desplazamiento hacia fuera (un ángulo moderado, no un giro), y endereza enseguida la carrera hacia la zona de marca."
+],
+"1a7a4721ba": [
+"Cross the line of cones and sprint 5 m. The defender touches with both hands.",
+"Cruza la línea de conos y esprinta 5 m. El defensor toca con las dos manos."
+],
+"c731900db1": [
+"Time your start off the passer: if you wait for the ball standing still, the duel is already lost",
+"Tu salida se ajusta al pasador: si esperas el balón parado, el duelo ya está perdido"
+],
+"ed236db7ee": [
+"Two body lengths between you and the defender at the catch: any closer and you have no options left",
+"Dos cuerpos entre tú y el defensor en la recepción: más cerca, ya no tienes elección"
+],
+"5e03b5db45": [
+"Shift then straighten: you beat the line running toward the try line, not toward touch",
+"Desplázate y endereza: la línea se gana corriendo hacia la zona de marca, no hacia la banda"
+],
+"f4b59cce0e": [
+"2 sets of 4 at 70%, defender walking, no touching",
+"2 series de 4 al 70 %, defensor que camina sin tocar"
+],
+"d51d7ffdc7": [
+"1 attack at 70%, passive defender",
+"1 ataque al 70 %, defensor pasivo"
+],
+"3eab555f48": [
+"3 sets of 5 at real speed, semi-active defender",
+"3 series de 5 a velocidad real, defensor semiactivo"
+],
+"b6e2b7cb77": [
+"1 attack, semi-active defender",
+"1 ataque, defensor semiactivo"
+],
+"37302074d4": [
+"1 attack, active defender, touch only",
+"1 ataque, defensor activo al toque"
+],
+"fba11e5253": [
+"4 sets of 6, two defenders: the one who steps up is named at the last moment",
+"4 series de 6, dos defensores: el que sube se designa en el último momento"
+],
+"d53fbe2a0c": [
+"Attack, last-moment choice",
+"Ataque, elección en el último momento"
+],
+"27e6ace10e": [
+"In professional matches analysed frame by frame, tackle breaks (a key factor in tries and wins) came mostly from balls received at high speed, at least two body lengths from the defence, against an isolated defender, and from a 20 to 60° side-step one or two body lengths from the defender followed by a straightened run (Wheeler, Askew and Sayers, 2010). Over a full professional season (125 matches, 362 line breaks), 61% of line breaks came from a ball carrier running at high speed, and 39% ended in a try (den Hollander, 2016).",
+"En partidos profesionales analizados imagen a imagen, los placajes rotos (un factor clave de los ensayos y las victorias) venían sobre todo de balones recibidos a alta velocidad, a al menos dos cuerpos de la defensa, frente a un defensor aislado, y de un desplazamiento de 20 a 60° a uno o dos cuerpos del defensor seguido de una carrera enderezada (Wheeler, Askew y Sayers, 2010). En una temporada profesional completa (125 partidos, 362 rupturas de línea), el 61 % de las rupturas venían de un portador lanzado a gran velocidad, y el 39 % terminaban en ensayo (den Hollander, 2016)."
+],
+"86465350f7": [
+"Start before the pass",
+"Salida antes del pase"
+],
+"02d106d917": [
+"Shift then straighten",
+"Desplázate y endereza"
+],
+"2d794d710b": [
+"Running speed and side-step",
+"Velocidad de carrera y apoyo de desplazamiento"
+],
+"9898f60bc6": [
+"Start timed off the passer, catch at speed, side-step then straightened run",
+"Salida ajustada al pasador, recepción lanzada, desplazamiento y carrera enderezada"
+],
+"5c53790d3b": [
+"Break the line against an isolated defender",
+"Romper la línea frente a un defensor aislado"
+],
+"838de7f457": [
+"Channel 15 m × 20 m, 4 cones. In threes: passer, attacker, defender; rotate every set. The defender touches with both hands, nothing more.",
+"Pasillo de 15 m × 20 m, 4 conos. De tres en tres: pasador, atacante, defensor; se rota en cada serie. El defensor toca con las dos manos, nada más."
+],
+"3f59cac79f": [
+"Two attackers: the one who doesn't receive becomes the inside support",
+"Dos atacantes: el que no recibe pasa a ser el apoyo interior"
+],
+"3f50faefa1": [
+"Skip pass: start even earlier",
+"Pase largo saltando a un jugador: salida aún antes"
+],
+"9068be279a": [
+"Backs, back-row forwards, and all players",
+"Tres cuartos, terceras líneas y todos los jugadores"
+],
+"5509d2aec5": [
+"6 cones, 3 defenders, 3 attackers",
+"6 conos, 3 defensores, 3 atacantes"
+],
+"09b447f93c": [
+"Cut the attack's time and space by stepping up in a line, without opening a gap between you and your neighbours.",
+"Reducir el tiempo y el espacio del ataque subiendo en línea, sin abrir hueco entre tú y tus compañeros."
+],
+"2498a0cebc": [
+"Three defenders lined up on a row of cones, 4 to 5 m apart; three attackers 10 m ahead.",
+"Tres defensores alineados en una línea de conos, a 4 o 5 m entre sí; tres atacantes 10 m delante."
+],
+"1f9559f7eb": [
+"On the signal (ball passed), step up together: the inside defender sets the pace and talks (\"up!\"), the other two stay level with him, never ahead.",
+"A la señal (balón pasado), subid juntos: el defensor interior marca el ritmo y habla (« ¡sube! »), los otros dos se quedan a su altura, nunca por delante."
+],
+"7854bfee4d": [
+"3 m from your attacker, shorten your steps and lower your centre of gravity: arrive balanced, not flying in.",
+"A 3 m de tu atacante, acorta los apoyos y baja el centro de gravedad: se llega equilibrado, no lanzado."
+],
+"7ccab73723": [
+"The defender facing the ball carrier touches with both hands; the other two stay on their attacker and close the inside.",
+"El defensor frente al portador toca con las dos manos; los otros dos se quedan con su atacante y cierran por dentro."
+],
+"f9923440e8": [
+"Stepping up fast is not enough: a line that rushes up out of order opens gaps",
+"Subir rápido no basta: una línea que sube desordenada abre huecos"
+],
+"06958f33f0": [
+"Nobody gets ahead of their inside neighbour: step up shoulder to shoulder, talking",
+"Nadie adelanta a su compañero interior: se sube hombro con hombro, hablando"
+],
+"f916d08c93": [
+"Short steps on the approach: a defender flying in gets beaten by a single side-step",
+"Apoyos cortos al acercarte: un defensor lanzado queda eliminado con un solo regate"
+],
+"0838ff7a0c": [
+"2 sets of 4 step-ups at 60%, passive attackers, no touching",
+"2 series de 4 subidas al 60 %, atacantes pasivos, sin tocar"
+],
+"43b2f8f376": [
+"1 step-up at 60%, no touching",
+"1 subida al 60 %, sin tocar"
+],
+"c2801680ef": [
+"3 sets of 5 step-ups at 80%, two-hand touch",
+"3 series de 5 subidas al 80 %, toque con las dos manos"
+],
+"e925dc7a33": [
+"1 step-up at 80%, touch",
+"1 subida al 80 %, toque"
+],
+"13e0bf8db8": [
+"3 sets of 6: the attackers choose where to go",
+"3 series de 6: los atacantes eligen por dónde pasar"
+],
+"83af6c4f08": [
+"1 step-up, the attack chooses",
+"1 subida, el ataque elige"
+],
+"3918e03abd": [
+"4 sets of 6: step up, then reset straight away for a second attack",
+"4 series de 6: subida y luego recolocación inmediata ante un segundo ataque"
+],
+"e3139c2397": [
+"Step up then reset",
+"Subida y recolocación"
+],
+"968bc43d86": [
+"Over a full professional season (125 matches, 362 line breaks), a defensive line that came up faster let through more line breaks, not fewer (den Hollander, 2016): speed alone does not protect, hence this sheet, which has the line step up together and arrive balanced. In a major European international tournament (58 matches, 2003 to 2006), winning teams completed 94% of their tackles and won back more balls than losing teams (Ortega, Villarejo and Palao, 2009).",
+"En una temporada profesional completa (125 partidos, 362 rupturas de línea), una línea defensiva que subía más rápido dejó pasar más rupturas, no menos (den Hollander, 2016): la velocidad sola no protege, de ahí esta ficha, que hace subir la línea junta y llegar equilibrada. En un gran torneo internacional europeo (58 partidos, de 2003 a 2006), los equipos ganadores completaban el 94 % de sus placajes y recuperaban más balones que los equipos derrotados (Ortega, Villarejo y Palao, 2009)."
+],
+"45e3d72ba9": [
+"Defenders",
+"Defensores"
+],
+"ea143ec2ee": [
+"Attack",
+"Ataque"
+],
+"5ffb48fead": [
+"Step up together",
+"Subid juntos"
+],
+"3b73fe8e1c": [
+"Short steps",
+"Apoyos cortos"
+],
+"c1a3172ef7": [
+"Level, never ahead",
+"A la altura, nunca por delante"
+],
+"6b5cde6ea2": [
+"Acceleration then controlled braking",
+"Aceleración y frenada controlada"
+],
+"368378812b": [
+"Line step-up, communication, short-step approach",
+"Subida en línea, comunicación, acercamiento con apoyos cortos"
+],
+"9c250f0c26": [
+"Take time and space from the attack without opening a gap",
+"Quitar tiempo y espacio al ataque sin abrir hueco"
+],
+"837c6e4161": [
+"Channel 15 m wide, a row of cones for the defenders. Six players: three defenders, three attackers, swap every set. Two-hand touch only.",
+"Pasillo de 15 m de ancho, una línea de conos para los defensores. Seis jugadores: tres defensores, tres atacantes, se intercambian en cada serie. Solo toque con las dos manos."
+],
+"774ad77fb9": [
+"Four against three: the line has to drift instead of stepping up",
+"Cuatro contra tres: la línea debe deslizarse en lugar de subir"
+],
+"b92c3d19a8": [
+"Line starts on the coach's signal, ball passed at random",
+"Salida de la línea a la señal del entrenador, balón pasado al azar"
+],
+"e734a4572a": [
+"Step up then reset: second attack launched straight away",
+"Subida y recolocación: segundo ataque lanzado enseguida"
+],
+"504681fa1d": [
+"Catching the high ball: get there early, hold it tight",
+"Recepción del balón alto: colocarse pronto, apretar el balón"
+],
+"eec6c020d6": [
+"Balls, a kicker, 2 cones",
+"Balones, un pateador, 2 conos"
+],
+"2fbe6aed91": [
+"Catch an up-and-under without dropping it and land balanced, ready to counter-attack straight away.",
+"Atrapar un balón alto sin soltarlo y caer equilibrado, listo para relanzar enseguida."
+],
+"0a8cf5856a": [
+"A kicker 20-25 m away sends up-and-unders; you stand between two cones 10 m apart.",
+"Un pateador a 20-25 m envía balones altos; tú entre dos conos separados 10 m."
+],
+"78e1f4d6f5": [
+"Read the flight and run early under the landing spot: you should be waiting for the ball, not chasing it at the last second. Call \"mine!\".",
+"Lee la trayectoria y corre pronto bajo el punto de caída: debes esperar el balón, no alcanzarlo en el último segundo. Avisa « ¡mía! »."
+],
+"b7e55ca537": [
+"Arms reaching for the ball, hands cupped, elbows tight; bring the ball into your chest as soon as it touches your hands.",
+"Brazos extendidos hacia el balón, manos en cesta, codos juntos; lleva el balón al pecho en cuanto toque tus manos."
+],
+"bff201b21c": [
+"If you have to jump: take off on one leg, the other knee comes up slightly in front of you for balance (never pointed at an opponent), land on both feet, then counter-attack at once.",
+"Si tienes que saltar: impulso con una pierna, la otra rodilla sube ligeramente delante de ti para equilibrarte (nunca dirigida hacia un rival), caída sobre los dos pies y relanza enseguida."
+],
+"f8d9eff2a4": [
+"In place early and still under the landing spot: the ball comes to you",
+"Colocado pronto e inmóvil bajo el punto de caída: el balón viene a ti"
+],
+"1de680b77a": [
+"Call \"mine!\": two players under the same ball means a lost ball",
+"Avisa « ¡mía! »: dos jugadores bajo el mismo balón es un balón perdido"
+],
+"cd2ae734c6": [
+"Ball held tight to your chest before you land, not at arm's length",
+"Balón apretado contra el pecho antes de caer, no sujeto con los brazos extendidos"
+],
+"2f51cef31d": [
+"Quiet landing on both feet, knees over toes",
+"Caída silenciosa sobre los dos pies, rodillas encima de los pies"
+],
+"e57d80e694": [
+"2 sets of 5 catches without jumping, short up-and-unders",
+"2 series de 5 recepciones sin saltar, balones altos cortos"
+],
+"87d6c6e5d4": [
+"1 catch on the ground, short up-and-under",
+"1 recepción en el suelo, balón alto corto"
+],
+"c72eb68a7e": [
+"3 sets of 6, landing spot varying by 5 m",
+"3 series de 6, punto de caída que varía 5 m"
+],
+"a8c56f4940": [
+"1 catch, jump if needed",
+"1 recepción, salto si hace falta"
+],
+"b67d3c2d05": [
+"3 sets of 8, starting 10 m from the landing spot",
+"3 series de 8, salida a 10 m del punto de caída"
+],
+"7cbe0a40d4": [
+"1 catch on the run",
+"1 recepción en carrera"
+],
+"f9bc0a047f": [
+"4 sets of 8: a passive chaser arrives as you catch, counter-attack at once",
+"4 series de 8: un perseguidor pasivo llega en el momento de la recepción, relanzamiento inmediato"
+],
+"239509fe90": [
+"Catch + counter-attack, passive chaser",
+"Recepción + relanzamiento, perseguidor pasivo"
+],
+"61e3f8c817": [
+"In a major European international tournament (58 matches, 2003 to 2006), winning teams kicked more and won back more balls than losing teams (Ortega, Villarejo and Palao, 2009): when the opposition kicks high, every ball caught or dropped changes possession. The landing is trained like any jump landing, with ankles, knees and hips bending together: this kind of exercise, done regularly in the warm-up, cut knee and ankle injuries by about half in young athletes (Olsen, 2005).",
+"En un gran torneo internacional europeo (58 partidos, de 2003 a 2006), los equipos ganadores jugaban más con el pie y recuperaban más balones que los equipos derrotados (Ortega, Villarejo y Palao, 2009): cuando el rival patea alto, cada balón atrapado o soltado cambia la posesión. La caída se trabaja como cualquier recepción de salto, con tobillos, rodillas y caderas que se flexionan juntos: este tipo de ejercicio, hecho con regularidad en el calentamiento, redujo aproximadamente a la mitad las lesiones de rodilla y tobillo en jóvenes deportistas (Olsen, 2005)."
+],
+"3d28f062c6": [
+"Kicker",
+"Pateador"
+],
+"702f505123": [
+"Up-and-under",
+"Balón alto"
+],
+"2d72db889d": [
+"Under the landing spot",
+"Bajo el punto de caída"
+],
+"1b0d4e355d": [
+"Counter-attack",
+"Relanzamiento"
+],
+"4e2adc6891": [
+"Spring and jump landing",
+"Impulso y recepción del salto"
+],
+"30dcc1c745": [
+"Reading the flight, positioning, cupped hands, ball held tight",
+"Lectura de la trayectoria, colocación, manos en cesta, balón apretado"
+],
+"8df022f3e0": [
+"Keep possession against the opposition's kicking game",
+"Conservar la posesión ante el juego al pie rival"
+],
+"2366336ae0": [
+"A 10 m zone between two cones, a kicker 20-25 m away (or a partner throwing high by hand). Rotate every set. No chaser before Performance level.",
+"Una zona de 10 m entre dos conos, un pateador a 20-25 m (o un compañero que lanza alto con la mano). Se rota en cada serie. Sin perseguidor antes del nivel Rendimiento."
+],
+"8b1b45bf25": [
+"Ball kicked into the sun or the wind (side changed every set)",
+"Balón lanzado hacia el sol o el viento (lado cambiado en cada serie)"
+],
+"f809a265c7": [
+"Two catchers: the one who calls takes it, the other moves into support",
+"Dos receptores: el que avisa recibe, el otro se coloca en apoyo"
+],
+"64cb87a8c4": [
+"Catch then an immediate clearance kick",
+"Recepción y patada de despeje inmediata"
+],
+"dc2d574c32": [
+"Full-backs, wings, and all players",
+"Zagueros, alas y todos los jugadores"
+],
+"d461de752c": [
+"Defensive rebound: box out before you jump",
+"Rebote defensivo: bloquear antes de saltar (box-out)"
+],
+"77b32be19f": [
+"A ball, a basket, 2 partners",
+"Un balón, una canasta, 2 compañeros"
+],
+"38dbda3cb3": [
+"Win the defensive rebound by first cutting off your opponent's path, then jumping at the right moment.",
+"Coger el rebote defensivo cortando primero el camino de tu rival y saltando después en el momento justo."
+],
+"0b836c7337": [
+"Your direct opponent 4-5 m from the basket, you between him and the basket; a partner shoots from outside.",
+"Tu rival directo a 4-5 m de la canasta, tú entre él y la canasta; un compañero tira desde fuera."
+],
+"13c56cb548": [
+"On the shot, look at your opponent first, not the ball: step toward him, pivot and put your back against him, hips low, elbows wide at shoulder height.",
+"En el tiro, mira primero a tu rival, no al balón: avanza hacia él, pivota y apoya la espalda contra él, cadera baja, codos abiertos a la altura de los hombros."
+],
+"bdf0b99aea": [
+"Hold him behind you with small sliding steps, without pushing with your hands, until the ball hits the rim.",
+"Mantenlo detrás de ti con pequeños pasos deslizados, sin empujarlo con las manos, hasta que el balón toque el aro."
+],
+"0781052246": [
+"Jump for the ball with both hands, bring it under your chin, elbows out, and make the first pass to the outside at once.",
+"Salta a por el balón con las dos manos, llévalo bajo la barbilla, codos fuera, y haz enseguida el primer pase hacia fuera."
+],
+"5b57234fa5": [
+"Contact first, ball second: whoever watches the ball gets beaten to it",
+"Primero el contacto, luego el balón: quien mira el balón se deja adelantar"
+],
+"cc01135cb3": [
+"Low stance, wide base: it's the lower body that holds, not the arms",
+"Posición baja, apoyos abiertos: aguanta la parte baja del cuerpo, no los brazos"
+],
+"2149a24742": [
+"Two hands on the ball, brought under the chin: a one-handed rebound gets lost",
+"Dos manos en el balón, llevado bajo la barbilla: un rebote a una mano se pierde"
+],
+"2dafb7633d": [
+"2 sets of 5, passive opponent, no jump",
+"2 series de 5, rival pasivo, sin salto"
+],
+"cdde39dbc3": [
+"1 box-out without a jump, passive opponent",
+"1 bloqueo sin salto, rival pasivo"
+],
+"48c27ed29f": [
+"3 sets of 6, opponent trying to get past at 60%",
+"3 series de 6, rival que intenta pasar al 60 %"
+],
+"e980afc2a2": [
+"1 box-out + rebound",
+"1 bloqueo + rebote"
+],
+"14ef8bcf82": [
+"3 sets of 8, active opponent, first pass to the outside",
+"3 series de 8, rival activo, primer pase hacia fuera"
+],
+"4dd82c7da2": [
+"1 box-out + rebound + pass",
+"1 bloqueo + rebote + pase"
+],
+"f018079166": [
+"4 sets of 8, two against two: the set counts if your opponent doesn't touch the ball",
+"4 series de 8, dos contra dos: la serie cuenta si tu rival no toca el balón"
+],
+"b0b71d8a4e": [
+"Rebound, 2 against 2",
+"Rebote 2 contra 2"
+],
+"25c1ffe002": [
+"Over 306 games of a Spanish professional league (2004-2005 season), the defensive rebound was the only statistic that separated winning from losing teams in every analysis, and the top one in close games, 12 points or fewer apart (Gómez, Lorenzo, Sampaio, Ibáñez and Ortega, 2008). Jumping and fighting for position under the basket is among the most frequent efforts a basketball player makes in a game (Stojanović, 2018).",
+"En 306 partidos de una liga profesional española (temporada 2004-2005), el rebote defensivo fue la única estadística que distinguió a los equipos ganadores de los perdedores en todos los análisis, y la primera en los partidos igualados, con 12 puntos de diferencia o menos (Gómez, Lorenzo, Sampaio, Ibáñez y Ortega, 2008). Saltar y luchar por la posición bajo la canasta forma parte de los esfuerzos más frecuentes del jugador de baloncesto en partido (Stojanović, 2018)."
+],
+"8a015a1fa8": [
+"Back against him",
+"Espalda contra él"
+],
+"4d36dc9f4d": [
+"Two-hand jump",
+"Salto a dos manos"
+],
+"031e1d4e63": [
+"Lower-body strength in a low stance, spring",
+"Fuerza de la parte baja en posición baja, impulso"
+],
+"9749266e85": [
+"Pivot, back to contact, two-hand jump, ball protected",
+"Pivote, espalda al contacto, salto a dos manos, balón protegido"
+],
+"a1c37b08f2": [
+"Finish the defensive possession by winning the ball",
+"Terminar la defensa con la posesión del balón"
+],
+"2bb7c28520": [
+"Under a basket, in threes: a shooter, an attacker, a defender; rotate every set. Back contact only: no pushing with the hands, no elbow toward the opponent.",
+"Bajo una canasta, de tres en tres: un tirador, un atacante, un defensor; se rota en cada serie. Solo contacto con la espalda: sin empujar con las manos, sin codo hacia el rival."
+],
+"b86e37445e": [
+"Shots taken from both sides of the basket",
+"Tiros desde los dos lados de la canasta"
+],
+"5bb5b2c41a": [
+"Opponent starting from further out, with momentum",
+"Rival que sale desde más lejos, con impulso"
+],
+"ccc3b54ca2": [
+"Rebound followed by a fast-break pass",
+"Rebote seguido de un pase de contraataque"
+],
+"fce886d046": [
+"Everyone, especially forwards and centres",
+"Todos, sobre todo los interiores"
+],
+"70ad1973d5": [
+"Two-foot stop and pivot: knee in line",
+"Parada en dos apoyos y pivote: rodilla alineada"
+],
+"f971f6f945": [
+"A ball, 3 cones, a partner",
+"Un balón, 3 conos, un compañero"
+],
+"3516cb6617": [
+"Stop dead off the dribble without travelling, knee solid, then pivot to protect the ball and pass.",
+"Pararse en seco en bote sin hacer pasos, rodilla firme, y pivotar para proteger el balón y pasar."
+],
+"859d46efa5": [
+"Dribble at medium speed toward a cone 6 m away.",
+"Bota a velocidad media hacia un cono a 6 m."
+],
+"749d602b5a": [
+"At the cone, jump stop: a small hop, both feet land together, shoulder-width apart, hips back, knees over toes.",
+"En el cono, parada en un tiempo: pequeño salto, los dos pies se posan juntos, a la anchura de los hombros, cadera atrás, rodillas encima de los pies."
+],
+"eb747a489e": [
+"Hold 1 s, ball protected under your chin, then pivot a quarter turn on one foot to put your back to the defender.",
+"Aguanta 1 s, balón protegido bajo la barbilla, y pivota un cuarto de vuelta sobre un pie para ponerte de espaldas al defensor."
+],
+"0834d59b95": [
+"Pass to a partner and set off for the next cone; alternate front and reverse pivots.",
+"Pasa a un compañero y sal hacia el cono siguiente; alterna pivote delantero y pivote trasero."
+],
+"c98306099c": [
+"Both feet land together: you keep the choice of pivot foot",
+"Los dos pies se posan juntos: conservas la elección del pie de pivote"
+],
+"1970b3f702": [
+"Hips back to brake, knee never caving inward",
+"Cadera atrás para frenar, rodilla nunca hacia dentro"
+],
+"45dceae05b": [
+"The pivot foot stays on the floor: it turns on the ball of the foot, it doesn't slide",
+"El pie de pivote se queda en el suelo: gira sobre la parte delantera del pie, no se desliza"
+],
+"9d9f389950": [
+"2 sets of 6 stops at a jog, ball in hand, no dribble",
+"2 series de 6 paradas al trote, balón en la mano, sin bote"
+],
+"3a8e21af55": [
+"1 stop + pivot at a jog",
+"1 parada + pivote al trote"
+],
+"7cb862055d": [
+"3 sets of 6 at medium speed",
+"3 series de 6 a velocidad media"
+],
+"5e9c101231": [
+"1 stop off the dribble + pivot + pass",
+"1 parada en bote + pivote + pase"
+],
+"ed90da7e5f": [
+"3 sets of 8, front or reverse pivot called at the last moment",
+"3 series de 8, pivote delantero o trasero anunciado en el último momento"
+],
+"aaf184d9f4": [
+"1 quick stop, pivot called",
+"1 parada rápida, pivote anunciado"
+],
+"df6e877d8a": [
+"4 sets of 8: pass received on the run, stop, pivot under pressure from a passive defender",
+"4 series de 8: pase recibido en carrera, parada, pivote bajo la presión de un defensor pasivo"
+],
+"697d5e29ee": [
+"Stop after a pass received on the run",
+"Parada tras un pase recibido en carrera"
+],
+"eeebd78549": [
+"In 25 Canadian high schools (920 players aged 12 to 18), adding an extra warm-up component and a wobble-board balance programme done at home cut acute injuries by about 30% (rate ratio 0.71); the drop in ankle sprains went the same way without being significant (Emery, Rose, McAllister and Meeuwisse, 2007). Only 60% of players did the home programme: regularity is what protects. And the sharper the stop, the earlier the braking must start (Dos'Santos, Thomas, Comfort and Jones, 2018).",
+"En 25 institutos canadienses (920 jugadores de 12 a 18 años), añadir un complemento de calentamiento y un programa de equilibrio en tabla, para hacer en casa, redujo en torno a un 30 % las lesiones agudas (riesgo relativo 0,71); el descenso de los esguinces de tobillo iba en el mismo sentido sin ser significativo (Emery, Rose, McAllister y Meeuwisse, 2007). Solo el 60 % de los jugadores siguió el programa en casa: lo que protege es la regularidad. Y cuanto más brusca es la parada, antes debe empezar la frenada (Dos'Santos, Thomas, Comfort y Jones, 2018)."
+],
+"102bcc338d": [
+"Stop",
+"Parada"
+],
+"3b394133e9": [
+"Dribble then stop",
+"Bote y parada"
+],
+"87d13603d8": [
+"Pivot + pass",
+"Pivote + pase"
+],
+"8b68314183": [
+"Eccentric strength and knee control",
+"Fuerza excéntrica y control de la rodilla"
+],
+"eb3487a1cd": [
+"Jump stop, pivot foot, ball protection",
+"Parada en un tiempo, pie de pivote, protección del balón"
+],
+"9e1a87b881": [
+"Stop without travelling or losing the ball, and without getting hurt",
+"Pararse sin hacer pasos ni perder el balón, y sin lesionarse"
+],
+"c21f9025e0": [
+"A row of 3 cones 6 m apart, a partner to the side for the pass (or a wall). Do it 2 to 3 times a week in the warm-up.",
+"Una línea de 3 conos separados 6 m, un compañero a un lado para el pase (o una pared). Hazlo 2 o 3 veces por semana en el calentamiento."
+],
+"c1d94f3cd2": [
+"Stop on a received pass rather than off the dribble",
+"Parada tras un pase recibido en lugar de en bote"
+],
+"4dd1acf7e9": [
+"Pivot then mid-range shot",
+"Pivote y tiro de media distancia"
+],
+"394e27265f": [
+"Stop on a sound signal, cone not called",
+"Parada a una señal sonora, cono no anunciado"
+],
+"5bbb5ddbf6": [
+"Everyone, and returning from an ankle sprain or a cruciate ligament injury (with your physio's approval)",
+"Todos, y la vuelta tras un esguince de tobillo o un ligamento cruzado (con el visto bueno del fisioterapeuta)"
+],
+"2bf0486d90": [
+"Fast break: sprint in your lane and lay-up",
+"Contraataque: esprint por tu carril y entrada a canasta"
+],
+"46bb139e1c": [
+"A ball, a basket, a passer",
+"Un balón, una canasta, un pasador"
+],
+"b475495f6e": [
+"Turn a rebound into an easy basket: sprint in your lane and finish with a lay-up without slowing down.",
+"Convertir un rebote en una canasta fácil: esprintar por tu carril y terminar con una entrada sin frenar."
+],
+"e488ccd403": [
+"Start under your own basket, as after a rebound; a partner keeps the ball.",
+"Salida bajo tu canasta, como tras un rebote; un compañero se queda con el balón."
+],
+"b1e69083a3": [
+"Sprint in your lane along the sideline, head up, watching the ball over your shoulder.",
+"Esprinta por tu carril a lo largo de la banda, cabeza alta, mirando el balón por encima del hombro."
+],
+"da684fcd46": [
+"Take the pass around the halfway line or beyond, without slowing down, then attack the basket on a diagonal.",
+"Recibe el pase hacia la línea central o más allá, sin frenar, y ataca la canasta en diagonal."
+],
+"da92543bca": [
+"Lay-up: two steps after the catch (right then left to finish right-handed), the knee on the shooting side drives up, ball laid off the backboard.",
+"Entrada: dos apoyos tras la recepción (derecho y luego izquierdo para terminar con la mano derecha), la rodilla del lado del tiro sube, balón dejado contra el tablero."
+],
+"d6a78a17c0": [
+"Sprint first, look second: run in your lane, not toward the ball",
+"Primero esprinta, luego mira: se corre por el carril, no hacia el balón"
+],
+"a19f26403d": [
+"Catch on the run, hands in front of you: every slowdown lets the defender get back",
+"Recibe corriendo, manos delante: cada frenazo deja volver al defensor"
+],
+"0bb2f8f44e": [
+"Shorter last step to go up: speed turns into height",
+"Último apoyo más corto para subir: la velocidad se convierte en altura"
+],
+"d148065e09": [
+"2 sets of 4 at 70%, lay-up finish",
+"2 series de 4 al 70 %, finalización en entrada"
+],
+"209d0e3bf6": [
+"1 fast break at 70%",
+"1 contraataque al 70 %"
+],
+"f20da953be": [
+"3 sets of 5, alternate right and left hand",
+"3 series de 5, alterna mano derecha y mano izquierda"
+],
+"495cb92f1e": [
+"3 sets of 6, pass received past the halfway line",
+"3 series de 6, pase recibido pasada la línea central"
+],
+"e2f09b5944": [
+"1 fast break, long pass",
+"1 contraataque, pase largo"
+],
+"03355df3ed": [
+"4 sets of 6: a defender starts 2 m behind you",
+"4 series de 6: un defensor sale 2 m detrás de ti"
+],
+"513e5f7cfc": [
+"Fast break, defender chasing back",
+"Contraataque, defensor que vuelve"
+],
+"2f74b6b320": [
+"In a game, a basketball player constantly alternates sprints, jumps and changes of direction, broken up by calmer phases (Stojanović, 2018): the fast break is when these qualities pay off in points. Finishing at full speed means turning momentum into a jump, and the extension starts from the legs, as in the jump shot (Struzik, Pietraszewski and Zawadzki, 2014).",
+"En partido, el jugador de baloncesto alterna sin cesar esprints, saltos y cambios de dirección, con fases más tranquilas entre medias (Stojanović, 2018): el contraataque es el momento en que esas cualidades se traducen en puntos. Terminar a plena velocidad exige convertir el impulso en salto, y la extensión empieza por las piernas, como en el tiro en suspensión (Struzik, Pietraszewski y Zawadzki, 2014)."
+],
+"6487e166bd": [
+"Start (rebound)",
+"Salida (rebote)"
+],
+"cb25ffe90b": [
+"Sprint in your lane",
+"Esprint por tu carril"
+],
+"1f30dbcddb": [
+"Lay-up",
+"Entrada a canasta"
+],
+"5229d4a40a": [
+"Running speed and spring on the move",
+"Velocidad de carrera e impulso en movimiento"
+],
+"fe1f009c95": [
+"Running in your lane, catching on the run, lay-up",
+"Carrera por tu carril, recepción en carrera, entrada"
+],
+"0e3ed2e42f": [
+"Score before the defence is set",
+"Anotar antes de que la defensa esté colocada"
+],
+"be69b05941": [
+"Full court, a passer (or a coach) at the rebound. Alone or in pairs, one side then the other; recover by walking along the sideline.",
+"Pista entera, un pasador (o un entrenador) en el rebote. Solo o por parejas, un lado y luego el otro; recupera caminando a lo largo de la banda."
+],
+"c29b1fb8ad": [
+"Weak-hand finish",
+"Finalización con la mano débil"
+],
+"36650ffd7f": [
+"Two attackers against one defender: pass or lay-up",
+"Dos atacantes contra un defensor: pase o entrada"
+],
+"06907f7f98": [
+"Start from a rebound actually taken",
+"Salida tras un rebote realmente cogido"
+],
+"6db962f19d": [
+"Everyone, especially guards and wings",
+"Todos, sobre todo bases, escoltas y aleros"
+],
+"6a65676d33": [
+"Green lentil, leek and carrot soup",
+"Sopa de lentejas verdes, puerros y zanahorias"
+],
+"1d2f890014": [
+"Soften the sliced onion and leek in the oil for 5 minutes.",
+"Sofríe la cebolla y el puerro picados 5 minutos en el aceite."
+],
+"e6071a00bc": [
+"Add the sliced carrots, the rinsed lentils, the thyme and 700 ml of water.",
+"Añade las zanahorias en rodajas, las lentejas enjuagadas, el tomillo y 700 ml de agua."
+],
+"37ffc1041d": [
+"Simmer for 25 minutes, until the lentils are tender. Salt at the end of cooking.",
+"Cuece 25 minutos a fuego suave, hasta que las lentejas estén tiernas. Sala al final de la cocción."
+],
+"d1df986664": [
+"Blend half to thicken, keep the rest in pieces, and serve with toasted bread.",
+"Tritura la mitad para espesar, deja el resto en trozos y sirve con el pan tostado."
+],
+"9adb2fb6c4": [
+"Lentils provide both the starch and a good share of the protein: a complete meal in one bowl, which keeps for 3 days in the fridge.",
+"Las lentejas aportan a la vez el hidrato de carbono y buena parte de las proteínas: una comida completa en un cuenco, que se conserva 3 días en la nevera."
+],
+"3441434488": [
+"Wholewheat pasta, broccoli and chicken with parmesan",
+"Pasta integral, brócoli y pollo con parmesano"
+],
+"77c774a41a": [
+"Cook the pasta; add the broccoli florets to the same water 4 minutes before the end.",
+"Cuece la pasta; añade los ramilletes de brócoli en la misma agua 4 minutos antes del final."
+],
+"f5578900c6": [
+"Meanwhile, sear the diced chicken in the oil with the garlic for 6 to 8 minutes.",
+"Mientras tanto, saltea el pollo en dados 6 a 8 minutos en el aceite con el ajo."
+],
+"37d36929b0": [
+"Drain the pasta and broccoli, keeping a little cooking water, and mix with the chicken.",
+"Escurre la pasta y el brócoli guardando un poco de agua de cocción, y mezcla con el pollo."
+],
+"c4a5247e05": [
+"Sprinkle with parmesan and pepper.",
+"Espolvorea con parmesano y pimienta."
+],
+"17fd524529": [
+"One pan for the pasta and the vegetable: a training-day lunch, ready in 20 minutes.",
+"Una sola olla para la pasta y la verdura: el plato del mediodía de un día de entrenamiento, listo en 20 minutos."
+],
+"fa8d0dada7": [
+"Pear, cinnamon and hazelnut porridge",
+"Porridge de pera, canela y avellanas"
+],
+"5723dfa5aa": [
+"Add the diced pear and the cinnamon for the last 2 minutes.",
+"Añade la pera en dados y la canela los 2 últimos minutos."
+],
+"16d122d7b5": [
+"Off the heat, stir in the skyr and sprinkle with crushed hazelnuts.",
+"Fuera del fuego, incorpora el skyr y espolvorea con avellanas picadas."
+],
+"7eb54c4091": [
+"Three-player defensive line: step up together, brake before impact",
+"Línea defensiva de tres: subir juntos, frenar antes del impacto"
+]
+}

@@ -3,6 +3,25 @@
 Une entrée par mise à jour : la date, ce qui change, pourquoi, et les sources. C'est la mémoire d'un passage de Claude à l'autre :
 on y lit ce qui a déjà été fait et ce qui a été écarté.
 
+## 29 décembre 2026 · lot de la semaine : 3 fiches rugby, 3 fiches basket, 3 recettes d'hiver, et le handball de janvier 2028
+
+- **Passage hebdomadaire.** Aucune pull request ouverte, aucune issue ouverte sur ce dépôt. Le dépôt privé `prepa-idees` n'était pas accessible à ce passage (introuvable pour l'accès GitHub de Claude) : `METHODE.md`, `IDEES.md` et ses issues n'ont pas été lus. Le lot suit donc le format de ses fiches déjà en ligne, sans recopier aucune séance.
+- **Santé du site avant toute modification** : `app/` est bien la source de `docs/` (seules les quatre icônes PNG sont réencodées, pixel pour pixel identiques). Batterie complète lancée sur `main` : voir la fin de l'entrée.
+- **Application Claude mise à jour** depuis `main` (fusion de la n° 66 ce matin), à la même adresse, capacités inchangées.
+- **Rugby (XV et 7), trois fiches technique** (`app/content_sports.py`) :
+  - *Attaquer la ligne : recevoir lancé, à deux longueurs* (toucher). Les plaquages cassés viennent surtout de ballons reçus à haute vitesse, à au moins deux longueurs de corps de la défense, face à un défenseur isolé, et d'un décalage de 20 à 60° suivi d'une course redressée (Wheeler, Askew et Sayers, *Eur J Sport Sci* 2010;10(4):237-242). Sur 125 matchs et 362 franchissements, 61 % venaient d'un porteur lancé et 39 % finissaient en essai (den Hollander et al., *J Sports Sci Med* 2016;15(3):501-508).
+  - *Ligne défensive à trois : monter ensemble, freiner avant l'impact* (toucher). Différente de la séance terrain « Montée défensive réactive » (seul, avec un partenaire) : ici la ligne collective. Point honnête de la source : une ligne qui monte plus vite a laissé passer **plus** de franchissements, pas moins (den Hollander 2016) ; la fiche fait donc monter ensemble et arriver équilibré. Équipes gagnantes d'un grand tournoi européen : 94 % de plaquages réussis (Ortega, Villarejo et Palao, *J Sports Sci Med* 2009;8(4):523-527).
+  - *Réception du ballon haut : se placer tôt, serrer le ballon* (sans contact ; poursuivant passif seulement au niveau Haut niveau). Ortega 2009 (les gagnants jouent plus au pied et récupèrent plus de ballons) et Olsen et al. 2005 pour la retombée.
+- **Basket, trois fiches technique** (le basket n'en avait que trois depuis le 17 novembre) :
+  - *Rebond défensif : bloquer avant de sauter (box-out)* (toucher, contact du dos seulement). Sur 306 matchs d'un championnat professionnel espagnol, le rebond défensif est la seule statistique qui sépare gagnants et perdants dans toutes les analyses, et la première dans les matchs serrés (Gómez et al., *Coll Antropol* 2008;32(2):451-456).
+  - *Arrêt sur deux appuis et pivot : genou dans l'axe* (sans contact). Emery et al., *Clin J Sport Med* 2007;17(1):17-24 : 920 lycéens, blessures aiguës −29 % (RR 0,71) ; entorses de cheville en baisse **non significative**, écrit tel quel dans la fiche ; 60 % seulement ont suivi le programme à la maison.
+  - *Contre-attaque : sprint dans son couloir et double pas* (sans contact). Stojanović 2018 et Struzik 2014, déjà cités ailleurs.
+- **Schémas vérifiés en image** (captures Playwright de chaque fiche) : deux schémas corrigés avant livraison (étiquettes qui se chevauchaient sur la réception haute et le rebond).
+- **Trois recettes d'hiver** (`app/content_recettes.py`, ingrédients déjà reliés à Ciqual) : soupe de lentilles vertes, poireaux et carottes (batch, sans viande) ; pâtes complètes, brocoli et poulet au parmesan ; porridge poire, cannelle et noisettes. De saison en hiver (Manger Bouger) ; le brocoli et la poire ne le sont pas au printemps, c'est le test qui le vérifie.
+- **Compétition ajoutée (règle 12)** : `hand28`, « grand rendez-vous européen du handball », du 13 au 30 janvier 2028, défi de 6 séances, badge « Relance éclair ». Source : site officiel de l'organisateur, ehfeuro.eurohandball.com/men/2028 (« Tournament dates: 13–30 January 2028 »). Aucun nom officiel, pays ni ville dans l'application ; `e2e_perso.py` interdit maintenant aussi le sigle de l'organisateur, les trois pays et les quatre villes hôtes.
+- Tests : `e2e_contenu.py` (fiches présentes, études citées, schéma, contact, rugby à 7, deux fiches ouvertes côté client, saison des recettes) et `e2e_perso.py` (`hand28`). 197 textes traduits en anglais et en espagnol (`--manque` à zéro).
+- **Rien à faire à la main** : ni `firestore.rules` ni le relais ne changent.
+
 ## 28 décembre 2026 (nuit, suite) · confort : une séance ne se perd plus, et l'espace coach tient dans la main
 
 - **Demande d'Antoine** : « optimiser l'application sur l'ergonomie, la mise en page, pour le client ou pour moi », dernière mise à jour avant les liens Stripe et l'ouverture. Audit fait en captures, écran par écran, sur 390 px et 1366 px, côté client et côté coach.

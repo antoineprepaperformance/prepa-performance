@@ -175,7 +175,10 @@ function clientContext({ data, plan, prog, stats, lib }) {
   if (plan && prog && ps) {
     const b = blockOf(prog, Math.max(1, ps.week));
     L.push("Programme : " + prog.n + " · " + durName(plan.weeks) + " · formule " + offerName(plan.offer) + " · lieu : " + (plan.equipment === "maison" ? "maison" : "salle") +
-      (ps.phase === "en_cours" ? " · semaine " + ps.week + "/" + ps.weeks + " (bloc " + ps.block + " « " + b.n + " »" + (ps.wib === 4 ? ", semaine d'allègement puis tests" : "") + ", jour " + ps.day + "/7)" : ps.phase === "avant" ? " · démarre dans " + ps.daysToStart + " j" : " · programme terminé"));
+      (ps.phase === "en_cours" ? " · semaine " + ps.week + "/" + ps.weeks + " (bloc " + ps.block + " « " + b.n + " »" + (ps.wib === 4 && !prog.fromPdf ? ", semaine d'allègement puis tests" : "") + ", jour " + ps.day + "/7)" : ps.phase === "avant" ? " · démarre dans " + ps.daysToStart + " j" : " · programme terminé"));
+    /* programme venu d'un PDF d'Antoine : les doses sont les siennes, écrites à la main. Le coach IA les
+       explique, il n'en propose pas d'autres — et il sait que le client peut rouvrir le document. */
+    if (prog.fromPdf) L.push("Ce programme a été écrit par Antoine dans un document, puis importé tel quel : les séances et les doses affichées sont les siennes. Explique-les, adapte-toi à sa forme du jour, mais ne propose pas une autre progression ni un autre découpage. Le client peut rouvrir le document d'Antoine depuis sa séance, bouton « Le document écrit par Antoine ».");
     if (plan.message) L.push("Message actuel d'Antoine au client : " + plan.message);
     const w = ps.phase === "en_cours" ? ps.week : ps.phase === "fini" ? plan.weeks : 1;
     const ses = weekSessions(prog, plan, w, lib);

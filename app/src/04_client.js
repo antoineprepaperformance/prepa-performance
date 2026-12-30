@@ -309,7 +309,9 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const left = diffDays(todayISO(), ps.end);
   const ck = data.checkins["w" + w];
   const prevMissing = w > 1 && !data.checkins["w" + (w - 1)];
-  const testPoint = ps.wib === 4 ? w : null;
+  /* pas de rappel de tests pour un programme qui n'en a pas (programme importé d'un PDF tant qu'Antoine n'a
+     pas coché de tests dans l'éditeur) : le client ouvrirait une page vide, trois fois sur un cycle de 12 */
+  const testPoint = ps.wib === 4 && (prog.tests || []).length ? w : null;
   const testDue = testPoint && !data.tests["t" + testPoint];
   const replies = Object.entries(data.replies || {}).map(([k, v]) => ({ w: Number(k.slice(1)), ...v })).sort((a, b) => b.w - a.w);
   const lastReply = replies[0];
@@ -326,7 +328,7 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
       <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? nbTxt(titreGrille)
         : next ? nbTxt("prochaine séance : " + next.s.t.toLowerCase()) : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
-      <p className="muted small">${ps.wib === 4 ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
+      <p className="muted small">${ps.wib === 4 && !prog.fromPdf ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
       ${precision}
       ${isLite ? html`<p className="muted small">Formule Lite · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : dated ? html`<p className="muted small">Formule ${offerName(plan.offer)} · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : null}
     </div>`;
@@ -462,7 +464,7 @@ function ClientProgram({ data, plan, prog, stats, lib, openSession, locked, open
     })}</div>
     ${locked ? null : html`<${WeekPlanning} prog=${prog} plan=${plan} w=${w} lib=${lib} logs=${data.logs} onOpen=${openSession} />`}
     <${Card} title=${"Bloc " + Math.ceil(w / 4) + " — " + block.n} sub=${block.focus}>
-      ${((w - 1) % 4) + 1 === 4 ? html`<p className="note">Semaine ${w} : allègement (moins de séries, charges plus légères) puis tests de fin de bloc.</p>` : null}
+      ${((w - 1) % 4) + 1 === 4 && !prog.fromPdf ? html`<p className="note">Semaine ${w} : allègement (moins de séries, charges plus légères) puis tests de fin de bloc.</p>` : null}
       ${sessions.map((e) => html`<${SessionRow} key=${e.key} e=${e} log=${data.logs[e.key]} locked=${locked} onOpen=${() => openSession(e)} />`)}
     </${Card}>
     ${openExtra ? html`<${ExtrasTeaser} open=${openExtra} openTerrain=${openTerrain} />` : null}
@@ -597,6 +599,7 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
     ${taper ? html`<div className="alert gold"><div><b>Affûtage</b><p>${taper.n}</p></div></div>` : null}
     <${AutoregNote} a=${auto} rep=${entry.rep} />
     ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${parLui(setReady)} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${parLui(setReady)} data=${data} />`) : null}
+    <${SessionPdf} data=${data} src=${src} prog=${prog} w=${entry.w} />
     ${wu ? html`<div className="wu"><b>${detailed && !simple ? "Échauffement RAMP" : "Échauffement"}</b><p>${wu}</p></div>` : null}
     <ol className="exlist">${items.map((it, i) => {
       const ex = exOf(it.e, plan.equipment, prog, exo);

@@ -30,6 +30,9 @@ NEW_SK_HAND = ["sk_hand_tir", "sk_hand_reception"]
 NEW_SK_HAND2 = ["sk_hand_tir_appui", "sk_hand_duel", "sk_hand_repli", "sk_hand_passe_course", "sk_hand_feinte_passe", "sk_hand_genou"]
 NEW_ARTICLES = ["rugby-echauffement-commotion", "hand-epaule-echauffement", "fetes-balance", "reprise-apres-fetes"]
 NEW_SK_BASKET = ["sk_basket_tir", "sk_basket_closeout", "sk_basket_crossover"]
+NEW_SK_RUGBY3 = ["sk_attaque_ligne", "sk_ligne_defense", "sk_reception_haute"]
+NEW_SK_BASKET2 = ["sk_basket_rebond", "sk_basket_arret", "sk_basket_transition"]
+NEW_REC_1229 = ["soupe_lentilles_poireaux", "pates_brocoli_poulet", "porridge_poire"]
 NEW_EX = ["sdt_sumo", "trap_bar", "trap_bar_dyn", "good_morning", "floor_press", "dc_incline_barre", "rowing_pendlay", "rowing_tbar", "tractions_neutre",
           "tractions_serviette", "pompes_plio", "box_jump_assis", "mb_arriere", "mb_melee"]
 
@@ -58,6 +61,16 @@ async def run():
             ok(set(NEW_SK_HAND2) <= set(r["hand"]), "lot n° 4 (7 décembre 2026) : 6 fiches handball (tir en appui, duel, repli, réception en course, feinte de passe, genou)", r["hand"])
             ok(all(i in r["ids"] for i in NEW_SK_RUGBY), "nouvelles fiches rugby : coup de pied placé, passe après contact, passe du sol", r["ids"])
             ok(all(i in r["ids"] for i in NEW_SK_RUGBY2), "lot n° 3 (30 novembre 2026) : jeu au pied de pression, lancer en touche, placement en mêlée", r["ids"])
+            ok(set(NEW_SK_RUGBY3) <= set(r["ids"]) and all(i in r["ids"] for i in NEW_SK_RUGBY3), "lot du 29 décembre 2026 : 3 fiches rugby (attaquer la ligne, ligne défensive à trois, ballon haut)", r["ids"])
+            ok(set(NEW_SK_BASKET2) <= set(r["basket"]), "lot du 29 décembre 2026 : 3 fiches basket (rebond, arrêt et pivot, contre-attaque)", r["basket"])
+            r7 = await co.evaluate("""(ids) => ids.map((i) => { const d = DRILLS.find((x) => x.id === i) || {};
+              return [i, d.contact, (d.refs || []).map((k) => (SREFS[k] || "").split(" ")[0]), !!(d.sc && d.sc.p && d.sc.p.length), (d.sports || []).includes("rugby7")]; })""", NEW_SK_RUGBY3 + NEW_SK_BASKET2)
+            R7 = {x[0]: x for x in r7}
+            ok(R7["sk_attaque_ligne"][2] == ["Wheeler", "den"] and R7["sk_ligne_defense"][2] == ["den", "Ortega"] and R7["sk_reception_haute"][2] == ["Ortega", "Olsen"]
+               and R7["sk_basket_rebond"][2] == ["Gómez", "Stojanović"] and R7["sk_basket_arret"][2] == ["Emery", "Dos'Santos"] and R7["sk_basket_transition"][2] == ["Stojanović", "Struzik"],
+               "lot du 29 décembre 2026 : chaque fiche cite ses études", r7)
+            ok(all(x[3] for x in r7) and all(R7[i][4] for i in NEW_SK_RUGBY3), "lot du 29 décembre 2026 : un schéma par fiche, fiches rugby aussi au rugby à 7", r7)
+            ok([R7[i][1] for i in NEW_SK_RUGBY3 + NEW_SK_BASKET2] == ["toucher", "toucher", "aucun", "toucher", "aucun", "aucun"], "lot du 29 décembre 2026 : niveaux de contact (toucher au plus)", r7)
             ok(not r["noRef"], "chaque fiche technique cite au moins une étude", r["noRef"])
             ok(r["inWeek"] == 0, "jamais de fiche technique tirée au sort pour la séance terrain de la semaine (rugby, football, handball, basket, 60 semaines)", r["inWeek"])
             ok(not r["hardNoWarn"] and r["hard"] >= 6, "chaque fiche avec contact porte son avertissement de sécurité", r)
@@ -95,6 +108,12 @@ async def run():
               return ids.map((i) => [i, !!R[i], R[i] ? recSeason(R[i], "H") : null, R[i] ? recSeason(R[i], "P") : null]); }""")
             ok(all(x[1] and x[2] is True for x in r4) and dict((x[0], x[3]) for x in r4)["chili_potiron"] is False,
                "2 recettes du 7 décembre 2026 : de saison en hiver, et le chili au potiron pas au printemps", r4)
+            # Lot du 29 décembre 2026 : de saison en hiver ; le brocoli et la poire ne le sont pas au printemps.
+            r8 = await co.evaluate("""(ids) => { const R = Object.fromEntries(RECETTES.map((x) => [x.id, x]));
+              return ids.map((i) => [i, !!R[i], R[i] ? recSeason(R[i], "H") : null, R[i] ? recSeason(R[i], "P") : null, R[i] ? R[i].ing.every(([k]) => !!CONTENT.ING[k]) : false]); }""", NEW_REC_1229)
+            R8 = {x[0]: x for x in r8}
+            ok(all(x[1] and x[2] is True and x[4] for x in r8) and R8["pates_brocoli_poulet"][3] is False and R8["porridge_poire"][3] is False,
+               "3 recettes du 29 décembre 2026 : de saison en hiver, brocoli et poire pas au printemps", r8)
             # ---------- article de la semaine ----------
             r5 = await co.evaluate("""(ids) => { const A = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
               return { all: ids.map((i) => [i, !!A[i], A[i] ? !!(A[i].refs || []).length : false]),
@@ -217,7 +236,18 @@ async def run():
             await c.locator("button.tcard", has_text="Changement de direction en dribble").click(); await c.wait_for_timeout(600)
             t = await c.inner_text("body")
             ok("Dos'Santos" in t and "Sans contact" in t, "fiche crossover : étude citée, sans contact")
+            await c.get_by_role("button", name="Retour").first.click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Rebond défensif").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Gómez" in t and "Toucher" in t and "Points clés" in t, "fiche rebond défensif (29 décembre 2026) : étude citée, contact « toucher »", t[:300])
+            await c.screenshot(path=f"{OUT}/06_fiche_rebond.png", full_page=True)
             await mdb_set(c, "clients/u_p1", {"sportId": "rugby", "sport": "Rugby à XV"})
+            await c.goto(URL + "?as=p1"); await c.wait_for_timeout(1300)
+            await c.locator(".tweek").get_by_role("button", name="Toutes les séances", exact=True).click(); await c.wait_for_timeout(500)
+            await c.get_by_role("radio", name="Technique").click(); await c.wait_for_timeout(300)
+            await c.locator("button.tcard", has_text="Réception du ballon haut").click(); await c.wait_for_timeout(600)
+            t = await c.inner_text("body")
+            ok("Ortega" in t and "Sans contact" in t, "fiche ballon haut (29 décembre 2026) : étude citée, sans contact", t[:300])
 
             # ---------- recettes de saison côté client ----------
             await c.goto(URL + "?as=p1&saison=2026-10-25"); await c.wait_for_timeout(1300)

@@ -37,14 +37,15 @@ async def run():
             # ---------- calendrier des événements (fonctions pures) ----------
             r = await co.evaluate("""() => { const id = (d, s) => { const e = saisonActive(d, s); return e ? e.ev.id + "|" + e.key : null; };
               return { paques27: easterOf(2027), paques28: easterOf(2028), hal: id("2026-10-28"), nov: id("2026-11-15"), avent: id("2026-12-10"), an: id("2027-01-02"),
-                hand: id("2027-01-20"), tournoi: id("2027-02-20"), pq: id("2027-03-20"), cdm: id("2027-10-15"), halcdm: id("2027-10-25"),
+                hand: id("2027-01-20"), hand28: id("2028-01-20"), tournoi: id("2027-02-20"), pq: id("2027-03-20"), cdm: id("2027-10-15"), halcdm: id("2027-10-25"),
                 off: id("2026-12-10", { saisons: { off: { noel: true } } }), up: saisonUpcoming("2026-10-28", 13).map((e) => e.ev.id),
                 cnt: saisonCount(saisonActive("2026-12-10"), "2026-12-10"), jour: saisonCount(saisonActive("2027-10-15"), "2027-11-13") }; }""")
             ok(r["paques27"] == "2027-03-28" and r["paques28"] == "2028-04-16", "date de Pâques calculée (2027 : 28 mars, 2028 : 16 avril)", r)
             ok(r["hal"] == "halloween|halloween-2026" and r["nov"] is None and r["avent"] == "noel|noel-2026" and r["an"] == "nouvelan|nouvelan-2026", "fêtes : Halloween, rien mi-novembre, Avent, Nouvel an (édition qui commence fin 2026)", r)
+            ok((r["hand28"] or "").startswith("hand28"), "compétition de 2028 : grand rendez-vous européen du handball, du 13 au 30 janvier", r)
             ok(r["hand"].startswith("hand27") and r["tournoi"].startswith("tournoi27") and r["pq"].startswith("paques") and r["cdm"].startswith("cdm27"), "compétitions de 2027 (handball, rugby d'hiver, rugby mondial) et Pâques", r)
             interdits = ["Six Nations", "Top 14", "Tour de France", "Grande Boucle", "Coupe du monde", "Coupe d'Europe", "Champions Cup", "Mondial", "Mondiaux", "Bleus", "équipe de France",
-                         "Allemagne", "Australie", "Pékin", "Édimbourg", "Lyon", "Stade de France", "Grand Chelem", "Bouclier", "Brennus", "maillot jaune"]
+                         "Allemagne", "Australie", "Pékin", "Édimbourg", "Lyon", "Stade de France", "Grand Chelem", "Bouclier", "Brennus", "maillot jaune", "EHF", "EURO", "Espagne", "Portugal", "Suisse", "Madrid", "Valence", "Lisbonne", "Zurich"]
             txt = await co.evaluate("JSON.stringify(SAISONS.filter((e) => e.kind === 'sport'))")
             vus = [w for w in interdits if w in txt]  # majuscules comprises : « mondial » reste un mot courant
             ok(not vus, "compétitions annoncées sans nom officiel, équipe, pays ni ville", vus)

@@ -16,7 +16,10 @@
    recopiant un passage exact (fragile) — chaque section ne lit et ne reçoit que les pages qui la concernent. */
 function pdfjsReady() { return typeof window !== "undefined" && !!window.pdfjsLib; }
 if (pdfjsReady()) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
-const PDFIMPORT_MAXCHARS = 60000, PDFIMPORT_MAXWEEKS = 16, PDFIMPORT_MAXDAYS = 10;
+/* PDFIMPORT_MAXWEEKS : programme bespoke, une réponse de l'IA par semaine (ce qui coûte à l'allocation
+   gratuite) ; PDFIMPORT_MAXREPEAT : semaine type qui se répète, où les semaines en plus ne coûtent aucune
+   réponse de plus (la dose de chaque occurrence est déjà dans la même réponse) — jusqu'à six mois. */
+const PDFIMPORT_MAXCHARS = 60000, PDFIMPORT_MAXWEEKS = 16, PDFIMPORT_MAXREPEAT = 26, PDFIMPORT_MAXDAYS = 10;
 async function extractPdfText(blob) {
   if (!pdfjsReady()) throw Object.assign(new Error("pdfjs"), { code: "pdfjs_absent" });
   const buf = await blob.arrayBuffer();
@@ -63,6 +66,7 @@ Réponds uniquement avec un objet JSON (sans texte autour, sans balises de code)
 {"n":"nom du programme","short":"accroche courte (une phrase)","desc":"description courte (une à deux phrases)",
  "lieu":"Salle, Extérieur, ou autre lieu principal selon le document",
  "repeating": true si cas 1 ci-dessus, false si cas 2,
+ "nWeeks": nombre total de semaines que dure le programme entier (cas 1 : nombre de fois que la semaine type se répète, c'est-à-dire le nombre d'occurrences ; cas 2 : nombre d'entrées de "weeks"),
  "blockName":"nom de la semaine type (cas 1, ex. 'Semaine type')","blockFocus":"objectif général (cas 1)",
  "days":[{"t":"titre de cette séance-type","day":0,"lieu":"lieu si précisé, sinon vide","pages":[3,9,15,21]}] (cas 1 seulement ; tableau vide si cas 2),
  "weeks":[{"n":"nom de cette semaine (intitulé trouvé dans le document)","focus":"objectif de cette semaine en une phrase","pages":[2,3,4,5,6,7,8]}] (cas 2 seulement ; tableau vide si cas 1),
@@ -70,6 +74,7 @@ Réponds uniquement avec un objet JSON (sans texte autour, sans balises de code)
  "refs":["au plus 6 références scientifiques complètes trouvées dans le document, chacune en 200 caractères au plus (sinon tableau vide)"],
  "science":"un paragraphe de 400 caractères au plus résumant la logique scientifique si le document l'explique, sinon chaîne vide"}
 "day" (cas 1) : jour de la semaine de cette séance-type, 0 = lundi … 6 = dimanche, déduit des jours mentionnés ; omets ce champ si non déterminable. Une entrée de "weeks" par semaine réelle du document (cas 2), dans l'ordre ; une seule semaine suffit s'il n'y en a qu'une.
+"nWeeks" compte toute la durée du programme, pas la longueur d'un bloc : un document qui annonce « 12 semaines » ou dont la semaine type revient 8 fois vaut 12 ou 8, jamais 4.
 
 Texte du document :
 `;
@@ -133,15 +138,24 @@ function slugId(s) {
   const noAccents = String(s || "").toLowerCase().normalize("NFD").replace(new RegExp("[" + lo + "-" + hi + "]", "g"), "");
   return noAccents.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "exercice";
 }
-function sanitizeImportedItem(raw, idx) {
+/* "off" : rang de la première des quatre semaines de ce bloc dans la progression du document (0 pour les
+   semaines 1 à 4, 4 pour les semaines 5 à 8…). Un bloc de l'application ne tient que quatre doses (doseOf) :
+   un programme plus long en remplit autant de blocs qu'il faut, chacun avec sa tranche de doses, au lieu de
+   perdre tout ce qui vient après la quatrième semaine. Au-delà de ce que le document décrit, la dernière dose
+   connue est reprise plutôt que de laisser une case vide dans la séance du client. */
+function sanitizeImportedItem(raw, idx, off) {
   const it = raw && typeof raw === "object" ? raw : {};
   const out = { e: typeof it.e === "string" && it.e.trim() ? slugId(it.e) : "exercice_" + (idx + 1) };
-  if (Array.isArray(it.w) && it.w.some((x) => String(x || "").trim())) out.w = [0, 1, 2, 3].map((k) => String(it.w[k] || "").trim().slice(0, 100));
-  else out.free = typeof it.free === "string" ? it.free.trim().slice(0, 140) : "";
+  const w = Array.isArray(it.w) ? it.w.map((x) => String(x || "").trim().slice(0, 100)) : null;
+  if (w && w.some(Boolean)) {
+    const o = Math.max(0, Math.round(Number(off)) || 0);
+    const last = w.filter(Boolean).pop() || "";
+    out.w = [0, 1, 2, 3].map((k) => (o + k < w.length ? w[o + k] : last));
+  } else out.free = typeof it.free === "string" ? it.free.trim().slice(0, 140) : "";
   if (typeof it.n === "string" && it.n.trim()) out.n = it.n.trim().slice(0, 200);
   return out;
 }
-function sanitizeImportedSession(raw, fallbackId) {
+function sanitizeImportedSession(raw, fallbackId, off) {
   const s = raw && typeof raw === "object" ? raw : {};
   const out = {
     id: (typeof s.id === "string" && s.id.trim() ? slugId(s.id.trim()).slice(0, 24) : fallbackId) || fallbackId,
@@ -149,7 +163,7 @@ function sanitizeImportedSession(raw, fallbackId) {
     focus: typeof s.focus === "string" ? s.focus.trim().slice(0, 200) : "",
     lieu: typeof s.lieu === "string" ? s.lieu.trim().slice(0, 40) : "",
     wu: typeof s.wu === "string" ? s.wu.trim().slice(0, 400) : "",
-    items: Array.isArray(s.items) ? s.items.slice(0, 20).map(sanitizeImportedItem) : [],
+    items: Array.isArray(s.items) ? s.items.slice(0, 20).map((x, i) => sanitizeImportedItem(x, i, off)) : [],
   };
   const day = Math.round(Number(s.day));
   if (Number.isInteger(day) && day >= 0 && day <= 6) { out.day = day; if (s.moment === "matin" || s.moment === "soir") out.moment = s.moment; }
@@ -176,10 +190,10 @@ function blocksFromWeeks(weeks) {
 }
 /* séances-types (semaine qui se répète) : une seule fois chacune, jour fixe repris de l'IA ; deux séances-types
    sur le même jour (rare mais possible) deviennent automatiquement matin/soir plutôt que de se chevaucher */
-function sessionsFromDayTypes(dayTypes) {
+function sessionsFromDayTypes(dayTypes, off) {
   const byDay = {};
   return dayTypes.map((d, i) => {
-    const s = sanitizeImportedSession({ ...d.detail, id: d.t, t: d.t, lieu: d.lieu }, "j" + (i + 1));
+    const s = sanitizeImportedSession({ ...d.detail, id: d.t, t: d.t, lieu: d.lieu }, "j" + (i + 1), off);
     const day = Math.round(Number(d.day));
     if (Number.isInteger(day) && day >= 0 && day <= 6) {
       s.day = day;
@@ -189,11 +203,35 @@ function sessionsFromDayTypes(dayTypes) {
     return s;
   });
 }
-function sanitizeImportedProgram(meta, blocks) {
+/* combien de semaines dure vraiment un programme à semaine type : ce que l'IA annonce (nWeeks), le nombre
+   d'occurrences repérées dans le document (une page par semaine) et le nombre de doses écrites disent la même
+   chose quand tout va bien ; on garde le plus grand des trois, pour ne jamais raccourcir le programme d'un
+   athlète en cours de cycle. */
+function repeatWeeks(meta, dayTypes) {
+  const nums = [Math.round(Number(meta && meta.nWeeks)) || 0];
+  (dayTypes || []).forEach((d) => {
+    nums.push(Array.isArray(d.pages) ? d.pages.length : 0);
+    (((d.detail || {}).items) || []).forEach((it) => nums.push(Array.isArray(it.w) ? it.w.filter((x) => String(x || "").trim()).length : 0));
+  });
+  return clamp(Math.max(...nums, 1), 1, PDFIMPORT_MAXREPEAT);
+}
+/* la semaine type répétée sur plus de quatre semaines remplit plusieurs blocs : mêmes séances, mêmes jours,
+   mais la tranche de doses de ces quatre semaines-là. Sans cela l'athlète s'arrêtait à la semaine 4, quelle
+   que soit la durée écrite dans le PDF. */
+function blocksFromDayTypes(dayTypes, nWeeks, meta) {
+  const n = Math.max(1, Math.ceil(nWeeks / 4));
+  const name = String((meta && meta.blockName) || "Bloc 1").slice(0, 120);
+  const focus = String((meta && meta.blockFocus) || "").slice(0, 200);
+  return Array.from({ length: n }, (_, k) => ({ n: name, focus, sessions: sessionsFromDayTypes(dayTypes, k * 4) }));
+}
+function sanitizeImportedProgram(meta, blocks, weeks) {
   const m = meta && typeof meta === "object" ? meta : {};
   const refs = Array.isArray(m.refs) ? m.refs.filter((x) => typeof x === "string" && x.trim()).slice(0, 10).map((x) => x.trim().slice(0, 300)) : [];
   return {
     kind: "program", id: rid("c_"), isNew: true, fromPdf: true,
+    /* durée réelle lue dans le document : c'est elle qui est posée sur le plan du client (28_pdf.js), et non
+       le nombre de blocs × 4, qui ajouterait des semaines vides à la fin d'un programme de 6 semaines */
+    weeks: clamp(Math.round(Number(weeks)) || (blocks && blocks.length ? blocks.length * 4 : 4), 1, PDFIMPORT_MAXREPEAT),
     n: (typeof m.n === "string" && m.n.trim() ? m.n.trim() : "Programme importé").slice(0, 80),
     short: typeof m.short === "string" ? m.short.trim().slice(0, 140) : "",
     desc: typeof m.desc === "string" ? m.desc.trim().slice(0, 400) : "",
@@ -217,8 +255,8 @@ async function importProgramFromText(text, exo, sample, onProgress) {
       try { d.detail = occ ? await sample.json(importDayTypePrompt(d, occ, exList), { cache: false }) : {}; }
       catch (e) { d.detail = {}; }
     }
-    const sessions = sessionsFromDayTypes(days);
-    return sanitizeImportedProgram(meta, [{ n: String(meta.blockName || "Bloc 1").slice(0, 120), focus: String(meta.blockFocus || "").slice(0, 200), sessions }]);
+    const nWeeks = repeatWeeks(meta, days);
+    return sanitizeImportedProgram(meta, blocksFromDayTypes(days, nWeeks, meta), nWeeks);
   }
   const weeks0 = Array.isArray(meta.weeks) && meta.weeks.length ? meta.weeks : [{ n: "Semaine 1", focus: "", pages: allPages.map((p) => p[0]) }];
   const slices = weeks0.slice(0, PDFIMPORT_MAXWEEKS);
@@ -229,5 +267,13 @@ async function importProgramFromText(text, exo, sample, onProgress) {
     const sessions = await importWeekSessions(slices[i], weekText, allPages, exList, sample);
     weeks.push({ n: slices[i].n, focus: slices[i].focus, sessions });
   }
-  return sanitizeImportedProgram(meta, blocksFromWeeks(weeks));
+  /* plusieurs semaines décrites : chacune a son contenu, la durée est leur nombre exact (6 semaines décrites
+     = 6 semaines, pas 8 dont 2 vides). Une seule semaine décrite : elle se répète telle quelle, sur la durée
+     annoncée par le document et au moins un bloc, comme avant. */
+  const nWeeks = weeks.length > 1 ? weeks.length : Math.max(Math.round(Number(meta.nWeeks)) || 0, 4);
+  const doc = sanitizeImportedProgram(meta, blocksFromWeeks(weeks), nWeeks);
+  /* un document plus long que ce qu'une seule transformation peut lire (une réponse de l'IA par semaine) :
+     on le dit au coach plutôt que de couper en silence (28_pdf.js l'affiche) */
+  if (weeks0.length > slices.length) doc.cut = weeks0.length - slices.length;
+  return doc;
 }

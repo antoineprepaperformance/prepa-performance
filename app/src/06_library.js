@@ -43,7 +43,7 @@ function ProgramViewer({ prog, lib, exo, db, onBack, edit }) {
       <div className="btnrow">${isCustom ? html`<${Btn} onClick=${() => edit(prog)}>Modifier</${Btn}>` : null}<${Btn} kind="ghost" onClick=${dup}>Dupliquer pour personnaliser</${Btn}></div></header>
     <div className="row-wrap"><${Seg} options=${prog.blocks.map((x, i) => ({ v: i, n: "Bloc " + (i + 1) + " · " + x.n }))} value=${b} onChange=${setB} />
       <${Seg} options=${[1, 2, 3, 4].map((x) => ({ v: x, n: "Semaine " + (b * 4 + x) }))} value=${wib} onChange=${setWib} /></div>
-    <p className="muted">${block.focus}${wib === 4 ? " · Semaine d'allègement et tests." : ""}</p>
+    <p className="muted">${block.focus}${wib === 4 && !prog.fromPdf ? " · Semaine d'allègement et tests." : ""}</p>
     <div className="grid3">${(block.sessions.some((s) => s.wib) ? block.sessions.filter((s) => !s.wib || s.wib === wib) : block.sessions).map((s) => html`<${Card} key=${s.id} title=${s.id + " · " + s.t + (s.day !== undefined && s.day !== null ? " · " + JOURS_LUN[s.day] + (s.moment === "matin" ? " matin" : s.moment === "soir" ? " soir" : "") : "")} sub=${(s.focus || "") + (s.lieu ? " · " + s.lieu : "")}>
       <ol className="plist">${s.items.map((it, i) => { const ex = exOf(it.e, "salle", prog, exo); return html`<li key=${i}><b>${ex.n}</b><span>${doseOf(it, wib).text}</span>${it.n ? html`<small>${it.n}</small>` : null}</li>`; })}</ol>
     </${Card}>`)}</div>

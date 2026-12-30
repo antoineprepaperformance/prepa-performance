@@ -71,15 +71,16 @@
       else if (/Analyse la technique d'un client/.test(all)) text = JSON.stringify({ resume: "Bonne profondeur, le buste reste solide. Le genou part un peu vers l'intérieur à la remontée.", points: [{ point: "Genoux dans l'axe des pieds", ok: false, conseil: "Pousse les genoux vers l'extérieur en remontant." }, { point: "Dos neutre", ok: true, conseil: "Garde ce gainage." }], priorite: "Genoux dans l'axe des pieds.", securite: "" });
       else if (/Propose UNE recette simple pour un sportif/.test(all)) text = JSON.stringify({ n: "Bol poulet, riz et courgettes", temps: 20, ingredients: [{ nom: "blanc de poulet", g: 150 }, { nom: "riz basmati", g: 80 }, { nom: "courgette", g: 200 }, { nom: "huile d'olive", g: 10 }], etapes: ["Cuire le riz.", "Saisir le poulet en dés.", "Ajouter les courgettes en rondelles."], astuce: "Double les quantités pour le lendemain.", kcal: 620, p: 45, c: 70, f: 15 });
       else if (/Tâche : import_programme_meta\./.test(all) && /MARQUEUR-CASSE/.test(all)) text = "Voici le programme structuré : {\"n\": \"Programme cassé\", \"repeating\": true, \"days\": [ { \"t\": \"Squat\" // réponse tronquée, volontairement invalide pour ce test";
-      else if (/Tâche : import_programme_meta\./.test(all) && /MARQUEUR-REPETE/.test(all)) text = JSON.stringify({ n: "Semaine type test", short: "Programme de test", desc: "Semaine type de test pour l'import automatique.", lieu: "Salle", repeating: true,
+      // semaine type répétée 8 fois : deux blocs de 4 semaines côté application, doses écrites pour les 8
+      else if (/Tâche : import_programme_meta\./.test(all) && /MARQUEUR-REPETE/.test(all)) text = JSON.stringify({ n: "Semaine type test", short: "Programme de test", desc: "Semaine type de test pour l'import automatique.", lieu: "Salle", repeating: true, nWeeks: 8,
         blockName: "Semaine type", blockFocus: "Vérifier la périodisation importée",
-        days: [{ t: "Squat", day: 0, lieu: "Salle", pages: [1] }, { t: "Sprint", day: 2, lieu: "Piste", pages: [1] }],
+        days: [{ t: "Squat", day: 0, lieu: "Salle", pages: [1, 2, 3, 4, 5, 6, 7, 8] }, { t: "Sprint", day: 2, lieu: "Piste", pages: [1, 2, 3, 4, 5, 6, 7, 8] }],
         weeks: [], refsPages: [], refs: [], science: "" });
       else if (/Tâche : import_programme_meta\./.test(all)) text = JSON.stringify({ n: "Stage test", short: "Programme de test", desc: "Semaine de test pour l'import automatique.", lieu: "Salle", repeating: false, days: [],
         weeks: [{ n: "Semaine du test", focus: "Vérifier l'import", pages: [1] }], refsPages: [], refs: [], science: "" });
       else if (/Tâche : import_programme_jour_type\./.test(all)) text = /Séance-type : Squat/.test(all)
-        ? JSON.stringify({ wu: "", items: [{ e: "squat_barre", w: ["4 x 5 · 75 %", "5 x 4 · 80 %", "5 x 3 · 85 %", "3 x 3 · 70 %"] }] })
-        : JSON.stringify({ wu: "", items: [{ e: "sprint_10m", w: ["3 x 10 m", "4 x 10 m", "5 x 10 m", "2 x 10 m"] }] });
+        ? JSON.stringify({ wu: "", items: [{ e: "squat_barre", w: ["4 x 5 · 75 %", "5 x 4 · 80 %", "5 x 3 · 85 %", "3 x 3 · 70 %", "4 x 4 · 82 %", "4 x 3 · 87 %", "3 x 2 · 92 %", "3 x 3 · 72 %"] }] })
+        : JSON.stringify({ wu: "", items: [{ e: "sprint_10m", w: ["3 x 10 m", "4 x 10 m", "5 x 10 m", "2 x 10 m", "4 x 15 m", "5 x 15 m", "6 x 15 m", "3 x 15 m"] }] });
       else if (/Tâche : import_programme_semaine\./.test(all)) text = JSON.stringify({ sessions: [
         { id: "lun-am", t: "Poussée du matin", focus: "Vitesse", lieu: "Piste", day: 0, moment: "matin", items: [{ e: "sprint_10m", free: "6 x 10 m départ arrêté", n: "Récup complète" }] },
         { id: "lun-pm", t: "Musculation du soir", focus: "Force", lieu: "Salle", day: 0, moment: "soir", items: [{ e: "squat_barre", free: "3 x 3 à 80 % RM" }] },

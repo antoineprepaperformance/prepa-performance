@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Antoine Prépa Performance">
 <meta property="og:description" content="Programmes de préparation physique en ligne par Antoine Limousi, préparateur physique à Bordeaux : perte de poids, muscle, force, vitesse, sports collectifs, course, retour de blessure. Séances guidées, bilans et suivi chaque semaine.">
-<meta name="app-build" content="4813fcf21b">
+<meta name="app-build" content="b05f164f1d">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -3289,7 +3289,9 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
   const left = diffDays(todayISO(), ps.end);
   const ck = data.checkins["w" + w];
   const prevMissing = w > 1 && !data.checkins["w" + (w - 1)];
-  const testPoint = ps.wib === 4 ? w : null;
+  /* pas de rappel de tests pour un programme qui n'en a pas (programme importé d'un PDF tant qu'Antoine n'a
+     pas coché de tests dans l'éditeur) : le client ouvrirait une page vide, trois fois sur un cycle de 12 */
+  const testPoint = ps.wib === 4 && (prog.tests || []).length ? w : null;
   const testDue = testPoint && !data.tests["t" + testPoint];
   const replies = Object.entries(data.replies || {}).map(([k, v]) => ({ w: Number(k.slice(1)), ...v })).sort((a, b) => b.w - a.w);
   const lastReply = replies[0];
@@ -3306,7 +3308,7 @@ function Today({ data, plan, prog, stats, lib, src, profile, coach, go, openSess
       <h1>${(titreGrille || next) && name ? name + ", " : null}${titreGrille ? nbTxt(titreGrille)
         : next ? nbTxt("prochaine séance : " + next.s.t.toLowerCase()) : sessions.length ? "Toutes les séances de la semaine sont faites." : "Pas de séance prévue cette semaine avec ton suivi."}</h1>
       <${Bar} value=${(w - 1 + ps.day / 7) / ps.weeks} />
-      <p className="muted small">${ps.wib === 4 ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
+      <p className="muted small">${ps.wib === 4 && !prog.fromPdf ? "Semaine d'allègement : charges plus légères, puis tests." : block.focus}</p>
       ${precision}
       ${isLite ? html`<p className="muted small">Formule Lite · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : dated ? html`<p className="muted small">Formule ${offerName(plan.offer)} · accès jusqu'au ${fmtD(liteEnd(plan))}</p>` : null}
     </div>`;
@@ -3442,7 +3444,7 @@ function ClientProgram({ data, plan, prog, stats, lib, openSession, locked, open
     })}</div>
     ${locked ? null : html`<${WeekPlanning} prog=${prog} plan=${plan} w=${w} lib=${lib} logs=${data.logs} onOpen=${openSession} />`}
     <${Card} title=${"Bloc " + Math.ceil(w / 4) + " — " + block.n} sub=${block.focus}>
-      ${((w - 1) % 4) + 1 === 4 ? html`<p className="note">Semaine ${w} : allègement (moins de séries, charges plus légères) puis tests de fin de bloc.</p>` : null}
+      ${((w - 1) % 4) + 1 === 4 && !prog.fromPdf ? html`<p className="note">Semaine ${w} : allègement (moins de séries, charges plus légères) puis tests de fin de bloc.</p>` : null}
       ${sessions.map((e) => html`<${SessionRow} key=${e.key} e=${e} log=${data.logs[e.key]} locked=${locked} onOpen=${() => openSession(e)} />`)}
     </${Card}>
     ${openExtra ? html`<${ExtrasTeaser} open=${openExtra} openTerrain=${openTerrain} />` : null}
@@ -3577,6 +3579,7 @@ function SessionPlayer({ entry, prog, plan, exo, data, src, onClose, isCurrent, 
     ${taper ? html`<div className="alert gold"><div><b>Affûtage</b><p>${taper.n}</p></div></div>` : null}
     <${AutoregNote} a=${auto} rep=${entry.rep} />
     ${detailed ? (simple ? html`<${QuickReady} value=${ready} onChange=${parLui(setReady)} data=${data} />` : html`<${ReadinessCheck} value=${ready} onChange=${parLui(setReady)} data=${data} />`) : null}
+    <${SessionPdf} data=${data} src=${src} prog=${prog} w=${entry.w} />
     ${wu ? html`<div className="wu"><b>${detailed && !simple ? "Échauffement RAMP" : "Échauffement"}</b><p>${wu}</p></div>` : null}
     <ol className="exlist">${items.map((it, i) => {
       const ex = exOf(it.e, plan.equipment, prog, exo);
@@ -4514,7 +4517,7 @@ function ClientDetail({ row, demoData, db, lib, exo, settings, note, msgSeen, ta
     ${tab === "seances" ? html`${plan && prog ? html`<${WeekPlanning} prog=${prog} plan=${plan} w=${stats.ps.phase === "en_cours" ? stats.ps.week : stats.ps.phase === "fini" ? plan.weeks : 1} lib=${lib} logs=${data.logs} coachView=${true} />` : null}${plan ? html`<${AutoregSettings} data=${data} src=${src} plan=${plan} />` : null}<${CoachLogs} data=${data} src=${src} plan=${plan} prog=${prog} exo=${exo} />` : null}
     ${tab === "tests" ? html`<${CoachTests} data=${data} src=${src} plan=${plan} prog=${prog} />` : null}
     ${tab === "videos" ? html`<${CoachVideos} data=${data} src=${src} />` : null}
-    ${tab === "pdf" ? html`<${CoachPdfs} data=${data} src=${src} plan=${plan} exo=${exo} edit=${edit} db=${db} />` : null}
+    ${tab === "pdf" ? html`<${CoachPdfs} data=${data} src=${src} plan=${plan} prog=${prog} exo=${exo} edit=${edit} db=${db} />` : null}
     ${tab === "sante" ? html`<${CoachSante} data=${data} />` : null}
     ${tab === "plan" ? html`<${PlanEditor} data=${data} src=${src} lib=${lib} settings=${settings} cid=${row.cid} exo=${exo} demo=${row.demo} />` : null}
     ${tab === "notes" ? html`<${CoachNotes} db=${db} cid=${row.cid} note=${note} demo=${row.demo} name=${p.name} onDeleted=${onBack} relay=${p.santeSync ? relayOf(settings) : ""} />` : null}
@@ -5121,7 +5124,7 @@ function ProgramViewer({ prog, lib, exo, db, onBack, edit }) {
       <div className="btnrow">${isCustom ? html`<${Btn} onClick=${() => edit(prog)}>Modifier</${Btn}>` : null}<${Btn} kind="ghost" onClick=${dup}>Dupliquer pour personnaliser</${Btn}></div></header>
     <div className="row-wrap"><${Seg} options=${prog.blocks.map((x, i) => ({ v: i, n: "Bloc " + (i + 1) + " · " + x.n }))} value=${b} onChange=${setB} />
       <${Seg} options=${[1, 2, 3, 4].map((x) => ({ v: x, n: "Semaine " + (b * 4 + x) }))} value=${wib} onChange=${setWib} /></div>
-    <p className="muted">${block.focus}${wib === 4 ? " · Semaine d'allègement et tests." : ""}</p>
+    <p className="muted">${block.focus}${wib === 4 && !prog.fromPdf ? " · Semaine d'allègement et tests." : ""}</p>
     <div className="grid3">${(block.sessions.some((s) => s.wib) ? block.sessions.filter((s) => !s.wib || s.wib === wib) : block.sessions).map((s) => html`<${Card} key=${s.id} title=${s.id + " · " + s.t + (s.day !== undefined && s.day !== null ? " · " + JOURS_LUN[s.day] + (s.moment === "matin" ? " matin" : s.moment === "soir" ? " soir" : "") : "")} sub=${(s.focus || "") + (s.lieu ? " · " + s.lieu : "")}>
       <ol className="plist">${s.items.map((it, i) => { const ex = exOf(it.e, "salle", prog, exo); return html`<li key=${i}><b>${ex.n}</b><span>${doseOf(it, wib).text}</span>${it.n ? html`<small>${it.n}</small>` : null}</li>`; })}</ol>
     </${Card}>`)}</div>
@@ -5748,7 +5751,10 @@ function clientContext({ data, plan, prog, stats, lib }) {
   if (plan && prog && ps) {
     const b = blockOf(prog, Math.max(1, ps.week));
     L.push("Programme : " + prog.n + " · " + durName(plan.weeks) + " · formule " + offerName(plan.offer) + " · lieu : " + (plan.equipment === "maison" ? "maison" : "salle") +
-      (ps.phase === "en_cours" ? " · semaine " + ps.week + "/" + ps.weeks + " (bloc " + ps.block + " « " + b.n + " »" + (ps.wib === 4 ? ", semaine d'allègement puis tests" : "") + ", jour " + ps.day + "/7)" : ps.phase === "avant" ? " · démarre dans " + ps.daysToStart + " j" : " · programme terminé"));
+      (ps.phase === "en_cours" ? " · semaine " + ps.week + "/" + ps.weeks + " (bloc " + ps.block + " « " + b.n + " »" + (ps.wib === 4 && !prog.fromPdf ? ", semaine d'allègement puis tests" : "") + ", jour " + ps.day + "/7)" : ps.phase === "avant" ? " · démarre dans " + ps.daysToStart + " j" : " · programme terminé"));
+    /* programme venu d'un PDF d'Antoine : les doses sont les siennes, écrites à la main. Le coach IA les
+       explique, il n'en propose pas d'autres — et il sait que le client peut rouvrir le document. */
+    if (prog.fromPdf) L.push("Ce programme a été écrit par Antoine dans un document, puis importé tel quel : les séances et les doses affichées sont les siennes. Explique-les, adapte-toi à sa forme du jour, mais ne propose pas une autre progression ni un autre découpage. Le client peut rouvrir le document d'Antoine depuis sa séance, bouton « Le document écrit par Antoine ».");
     if (plan.message) L.push("Message actuel d'Antoine au client : " + plan.message);
     const w = ps.phase === "en_cours" ? ps.week : ps.phase === "fini" ? plan.weeks : 1;
     const ses = weekSessions(prog, plan, w, lib);
@@ -13369,33 +13375,62 @@ function fileB64(file) {
 }
 function pdfWhen(m) { return (m.w ? WK + m.w : "Tout le cycle") + " · " + fmtD(m.at); }
 
-/* côté client : liste des PDF, ouverture en deux temps (le fichier est chargé, puis un vrai lien s'ouvre : les téléphones bloquent les fenêtres ouvertes après un délai) */
-function ClientPdfs({ data, src }) {
+/* côté client : ouverture en deux temps (le fichier est chargé, puis un vrai lien s'ouvre : les téléphones bloquent les fenêtres ouvertes après un délai) */
+function pdfFileName(m) { return String(m.n).replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-").slice(0, 60) + ".pdf"; }
+function usePdfOpen(src) {
   const toast = useToast();
-  const list = pdfList(data);
   const [open, setOpen] = useState({});
   const [busy, setBusy] = useState(null);
-  useEffect(() => () => Object.values(open).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} }), []);
-  if (!list.length || !src || !src.loadPdf) return null;
+  /* les adresses déjà ouvertes passent par une référence : au démontage, la fonction de nettoyage doit voir
+     les dernières, pas l'objet vide du premier rendu */
+  const urls = useRef({});
+  useEffect(() => () => Object.values(urls.current).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} }), []);
   const load = async (m) => {
     setBusy(m.id);
     try {
       const b64 = await src.loadPdf(m.id, m.parts || 1);
       if (!b64) throw new Error("vide");
-      setOpen((o) => ({ ...o, [m.id]: URL.createObjectURL(pdfBlob(b64)) }));
+      const u = URL.createObjectURL(pdfBlob(b64));
+      urls.current[m.id] = u;
+      setOpen((o) => ({ ...o, [m.id]: u }));
     } catch (e) { toast("Ouverture impossible : vérifie ta connexion et réessaie.", "warn"); }
     setBusy(null);
   };
-  const fname = (m) => String(m.n).replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-").slice(0, 60) + ".pdf";
+  return { open, busy, load };
+}
+/* when=false : dans une séance, la ligne « Semaine 3 · 12 mars » n'apprend rien (le client y est déjà) ; sa
+   note, elle, est une consigne d'Antoine et reste affichée */
+function PdfRows({ list, src, when }) {
+  const { open, busy, load } = usePdfOpen(src);
+  const sous = (m) => (when === false ? m.note || "" : pdfWhen(m) + (m.note ? " · " + m.note : ""));
+  return html`<ul className="rlist">${list.map((m) => html`<li key=${m.id}><span className="stack-s"><b>${m.n}</b>${sous(m) ? html`<span className="small muted">${sous(m)}</span>` : null}</span>
+    ${open[m.id] ? html`<span className="btnrow"><a className="btn primary sm" href=${open[m.id]} target="_blank" rel="noopener">Afficher</a><a className="btn ghost sm" href=${open[m.id]} download=${pdfFileName(m)}>Télécharger</a></span>`
+      : html`<${Btn} small onClick=${() => load(m)} disabled=${busy === m.id}>${busy === m.id ? "Chargement…" : "Ouvrir"}</${Btn}>`}</li>`)}</ul>`;
+}
+function ClientPdfs({ data, src }) {
+  const list = pdfList(data);
+  if (!list.length || !src || !src.loadPdf) return null;
   return html`<${Card} title="Mes séances écrites par Antoine" sub="Les PDF qu'il a préparés pour toi : ouvre-les ici, ou télécharge-les pour la salle">
-    <ul className="rlist">${list.map((m) => html`<li key=${m.id}><span className="stack-s"><b>${m.n}</b><span className="small muted">${pdfWhen(m)}${m.note ? " · " + m.note : ""}</span></span>
-      ${open[m.id] ? html`<span className="btnrow"><a className="btn primary sm" href=${open[m.id]} target="_blank" rel="noopener">Afficher</a><a className="btn ghost sm" href=${open[m.id]} download=${fname(m)}>Télécharger</a></span>`
-        : html`<${Btn} small onClick=${() => load(m)} disabled=${busy === m.id}>${busy === m.id ? "Chargement…" : "Ouvrir"}</${Btn}>`}</li>`)}</ul>
+    <${PdfRows} list=${list} src=${src} />
   </${Card}>`;
+}
+/* le même PDF, à portée de main pendant la séance : l'athlète avance dans l'application (il coche ses séries,
+   son programme progresse) et garde le document d'Antoine sous les yeux quand une consigne n'est pas claire.
+   On ne montre que ce qui concerne cette séance : le PDF d'où vient le programme (prog.pdfSrc, posé par
+   l'import) et celui rattaché à cette semaine-là. */
+function sessionPdfs(data, prog, w) {
+  return pdfList(data).filter((m) => (prog && prog.pdfSrc && m.id === prog.pdfSrc) || (m.w && Number(m.w) === Number(w)));
+}
+function SessionPdf({ data, src, prog, w }) {
+  const list = sessionPdfs(data, prog, w);
+  if (!list.length || !src || !src.loadPdf) return null;
+  return html`<div className="wu"><b>Le document écrit par Antoine</b>
+    <p className="muted small">Si une consigne n'est pas claire, ouvre son PDF : c'est la même séance, en détail.</p>
+    <${PdfRows} list=${list} src=${src} when=${false} /></div>`;
 }
 
 /* côté coach : déposer, nommer, rattacher à une semaine, retirer, ou transformer en programme (31_pdfimport.js) */
-function CoachPdfs({ data, src, plan, exo, edit, db }) {
+function CoachPdfs({ data, src, plan, prog, exo, edit, db }) {
   const toast = useToast();
   const ai = useAI();
   const list = pdfList(data);
@@ -13416,6 +13451,9 @@ function CoachPdfs({ data, src, plan, exo, edit, db }) {
       if (!text || text.replace(/\s/g, "").length < 60) throw Object.assign(new Error("texte introuvable"), { code: "no_text" });
       const doc = await importProgramFromText(text, exo, ai.sample, (step, total) => setImp({ id: m.id, step, total }));
       if (!doc.n || doc.n === "Programme importé") doc.n = m.n;
+      /* le PDF d'origine reste rattaché au programme : le client retrouve le document d'Antoine dans sa séance
+         même, pas seulement dans la liste de son programme (ClientPdfs / SessionPdf) */
+      doc.pdfSrc = m.id;
       /* enregistré tout de suite (pas seulement à l'ouverture de l'éditeur) et mis directement à la place du
          programme de ce client : l'athlète ne doit jamais se retrouver avec deux programmes à la fois. Modifier
          ensuite dans l'éditeur (ouvert juste après pour relecture) met à jour ce même programme, déjà assigné. */
@@ -13423,9 +13461,21 @@ function CoachPdfs({ data, src, plan, exo, edit, db }) {
         const out = { ...doc }; delete out.id; delete out.isNew; out.updatedAt = nowISO();
         await dbSet(db, "library/" + doc.id, out);
       }
-      if (plan) await src.setPlan({ ...plan, programId: doc.id, start: todayISO(), weeks: doc.blocks.length * 4, updatedAt: nowISO() });
+      /* durée lue dans le document (31_pdfimport.js), pas le nombre de blocs × 4 : un programme de 8 ou 12
+         semaines ne doit pas s'arrêter à la semaine 4 chez l'athlète */
+      const nw = Number(doc.weeks) || doc.blocks.length * 4;
+      /* retransformer LE MÊME PDF (document corrigé, ou suite ajoutée dedans) ne renvoie pas l'athlète en
+         semaine 1 : il garde sa date de départ et continue son cycle là où il en est — c'est ainsi qu'un
+         client bloqué récupère la suite de son programme. Un autre PDF démarre bien un nouveau cycle. */
+      const suite = !!(plan && plan.start && prog && prog.pdfSrc === m.id);
+      if (plan) await src.setPlan({ ...plan, programId: doc.id, start: suite ? plan.start : todayISO(), weeks: nw, updatedAt: nowISO() });
       edit(doc);
-      toast(plan ? "Programme de ce client remplacé par celui du PDF : relis chaque séance, corrige ce qu'il faut, puis enregistre." : "Brouillon créé : ce client n'a pas encore de programme actif, assigne-le depuis l'onglet Plan une fois son programme activé.", "ok");
+      const commence = !!(plan && plan.start && plan.start <= todayISO());
+      toast((!plan ? "Brouillon créé sur " + plural(nw, "semaine") + " : ce client n'a pas encore de programme actif, assigne-le depuis l'onglet Plan une fois son programme activé."
+        : "Programme de ce client remplacé par celui du PDF, sur " + plural(nw, "semaine") + "."
+          + (suite ? " Il reprend là où il en est, pas en semaine 1." : commence ? " Nouveau cycle à partir d'aujourd'hui : pour qu'il reprenne où il en était, remets sa date de départ dans l'onglet Plan." : "")
+          + " Relis chaque séance, corrige ce qu'il faut, puis enregistre.")
+        + (doc.cut ? " Attention : le document en compte " + (nw + doc.cut) + " en tout, " + plural(doc.cut, "dernière semaine", "dernières semaines") + " à ajouter à la main." : ""), "ok");
     } catch (e) { setImpErr((o) => ({ ...o, [m.id]: importErrText(e) })); }
     setImp(null);
   };
@@ -13566,7 +13616,10 @@ function ArticleCard() {
    recopiant un passage exact (fragile) — chaque section ne lit et ne reçoit que les pages qui la concernent. */
 function pdfjsReady() { return typeof window !== "undefined" && !!window.pdfjsLib; }
 if (pdfjsReady()) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
-const PDFIMPORT_MAXCHARS = 60000, PDFIMPORT_MAXWEEKS = 16, PDFIMPORT_MAXDAYS = 10;
+/* PDFIMPORT_MAXWEEKS : programme bespoke, une réponse de l'IA par semaine (ce qui coûte à l'allocation
+   gratuite) ; PDFIMPORT_MAXREPEAT : semaine type qui se répète, où les semaines en plus ne coûtent aucune
+   réponse de plus (la dose de chaque occurrence est déjà dans la même réponse) — jusqu'à six mois. */
+const PDFIMPORT_MAXCHARS = 60000, PDFIMPORT_MAXWEEKS = 16, PDFIMPORT_MAXREPEAT = 26, PDFIMPORT_MAXDAYS = 10;
 async function extractPdfText(blob) {
   if (!pdfjsReady()) throw Object.assign(new Error("pdfjs"), { code: "pdfjs_absent" });
   const buf = await blob.arrayBuffer();
@@ -13613,6 +13666,7 @@ Réponds uniquement avec un objet JSON (sans texte autour, sans balises de code)
 {"n":"nom du programme","short":"accroche courte (une phrase)","desc":"description courte (une à deux phrases)",
  "lieu":"Salle, Extérieur, ou autre lieu principal selon le document",
  "repeating": true si cas 1 ci-dessus, false si cas 2,
+ "nWeeks": nombre total de semaines que dure le programme entier (cas 1 : nombre de fois que la semaine type se répète, c'est-à-dire le nombre d'occurrences ; cas 2 : nombre d'entrées de "weeks"),
  "blockName":"nom de la semaine type (cas 1, ex. 'Semaine type')","blockFocus":"objectif général (cas 1)",
  "days":[{"t":"titre de cette séance-type","day":0,"lieu":"lieu si précisé, sinon vide","pages":[3,9,15,21]}] (cas 1 seulement ; tableau vide si cas 2),
  "weeks":[{"n":"nom de cette semaine (intitulé trouvé dans le document)","focus":"objectif de cette semaine en une phrase","pages":[2,3,4,5,6,7,8]}] (cas 2 seulement ; tableau vide si cas 1),
@@ -13620,6 +13674,7 @@ Réponds uniquement avec un objet JSON (sans texte autour, sans balises de code)
  "refs":["au plus 6 références scientifiques complètes trouvées dans le document, chacune en 200 caractères au plus (sinon tableau vide)"],
  "science":"un paragraphe de 400 caractères au plus résumant la logique scientifique si le document l'explique, sinon chaîne vide"}
 "day" (cas 1) : jour de la semaine de cette séance-type, 0 = lundi … 6 = dimanche, déduit des jours mentionnés ; omets ce champ si non déterminable. Une entrée de "weeks" par semaine réelle du document (cas 2), dans l'ordre ; une seule semaine suffit s'il n'y en a qu'une.
+"nWeeks" compte toute la durée du programme, pas la longueur d'un bloc : un document qui annonce « 12 semaines » ou dont la semaine type revient 8 fois vaut 12 ou 8, jamais 4.
 
 Texte du document :
 `;
@@ -13683,15 +13738,24 @@ function slugId(s) {
   const noAccents = String(s || "").toLowerCase().normalize("NFD").replace(new RegExp("[" + lo + "-" + hi + "]", "g"), "");
   return noAccents.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "exercice";
 }
-function sanitizeImportedItem(raw, idx) {
+/* "off" : rang de la première des quatre semaines de ce bloc dans la progression du document (0 pour les
+   semaines 1 à 4, 4 pour les semaines 5 à 8…). Un bloc de l'application ne tient que quatre doses (doseOf) :
+   un programme plus long en remplit autant de blocs qu'il faut, chacun avec sa tranche de doses, au lieu de
+   perdre tout ce qui vient après la quatrième semaine. Au-delà de ce que le document décrit, la dernière dose
+   connue est reprise plutôt que de laisser une case vide dans la séance du client. */
+function sanitizeImportedItem(raw, idx, off) {
   const it = raw && typeof raw === "object" ? raw : {};
   const out = { e: typeof it.e === "string" && it.e.trim() ? slugId(it.e) : "exercice_" + (idx + 1) };
-  if (Array.isArray(it.w) && it.w.some((x) => String(x || "").trim())) out.w = [0, 1, 2, 3].map((k) => String(it.w[k] || "").trim().slice(0, 100));
-  else out.free = typeof it.free === "string" ? it.free.trim().slice(0, 140) : "";
+  const w = Array.isArray(it.w) ? it.w.map((x) => String(x || "").trim().slice(0, 100)) : null;
+  if (w && w.some(Boolean)) {
+    const o = Math.max(0, Math.round(Number(off)) || 0);
+    const last = w.filter(Boolean).pop() || "";
+    out.w = [0, 1, 2, 3].map((k) => (o + k < w.length ? w[o + k] : last));
+  } else out.free = typeof it.free === "string" ? it.free.trim().slice(0, 140) : "";
   if (typeof it.n === "string" && it.n.trim()) out.n = it.n.trim().slice(0, 200);
   return out;
 }
-function sanitizeImportedSession(raw, fallbackId) {
+function sanitizeImportedSession(raw, fallbackId, off) {
   const s = raw && typeof raw === "object" ? raw : {};
   const out = {
     id: (typeof s.id === "string" && s.id.trim() ? slugId(s.id.trim()).slice(0, 24) : fallbackId) || fallbackId,
@@ -13699,7 +13763,7 @@ function sanitizeImportedSession(raw, fallbackId) {
     focus: typeof s.focus === "string" ? s.focus.trim().slice(0, 200) : "",
     lieu: typeof s.lieu === "string" ? s.lieu.trim().slice(0, 40) : "",
     wu: typeof s.wu === "string" ? s.wu.trim().slice(0, 400) : "",
-    items: Array.isArray(s.items) ? s.items.slice(0, 20).map(sanitizeImportedItem) : [],
+    items: Array.isArray(s.items) ? s.items.slice(0, 20).map((x, i) => sanitizeImportedItem(x, i, off)) : [],
   };
   const day = Math.round(Number(s.day));
   if (Number.isInteger(day) && day >= 0 && day <= 6) { out.day = day; if (s.moment === "matin" || s.moment === "soir") out.moment = s.moment; }
@@ -13726,10 +13790,10 @@ function blocksFromWeeks(weeks) {
 }
 /* séances-types (semaine qui se répète) : une seule fois chacune, jour fixe repris de l'IA ; deux séances-types
    sur le même jour (rare mais possible) deviennent automatiquement matin/soir plutôt que de se chevaucher */
-function sessionsFromDayTypes(dayTypes) {
+function sessionsFromDayTypes(dayTypes, off) {
   const byDay = {};
   return dayTypes.map((d, i) => {
-    const s = sanitizeImportedSession({ ...d.detail, id: d.t, t: d.t, lieu: d.lieu }, "j" + (i + 1));
+    const s = sanitizeImportedSession({ ...d.detail, id: d.t, t: d.t, lieu: d.lieu }, "j" + (i + 1), off);
     const day = Math.round(Number(d.day));
     if (Number.isInteger(day) && day >= 0 && day <= 6) {
       s.day = day;
@@ -13739,11 +13803,35 @@ function sessionsFromDayTypes(dayTypes) {
     return s;
   });
 }
-function sanitizeImportedProgram(meta, blocks) {
+/* combien de semaines dure vraiment un programme à semaine type : ce que l'IA annonce (nWeeks), le nombre
+   d'occurrences repérées dans le document (une page par semaine) et le nombre de doses écrites disent la même
+   chose quand tout va bien ; on garde le plus grand des trois, pour ne jamais raccourcir le programme d'un
+   athlète en cours de cycle. */
+function repeatWeeks(meta, dayTypes) {
+  const nums = [Math.round(Number(meta && meta.nWeeks)) || 0];
+  (dayTypes || []).forEach((d) => {
+    nums.push(Array.isArray(d.pages) ? d.pages.length : 0);
+    (((d.detail || {}).items) || []).forEach((it) => nums.push(Array.isArray(it.w) ? it.w.filter((x) => String(x || "").trim()).length : 0));
+  });
+  return clamp(Math.max(...nums, 1), 1, PDFIMPORT_MAXREPEAT);
+}
+/* la semaine type répétée sur plus de quatre semaines remplit plusieurs blocs : mêmes séances, mêmes jours,
+   mais la tranche de doses de ces quatre semaines-là. Sans cela l'athlète s'arrêtait à la semaine 4, quelle
+   que soit la durée écrite dans le PDF. */
+function blocksFromDayTypes(dayTypes, nWeeks, meta) {
+  const n = Math.max(1, Math.ceil(nWeeks / 4));
+  const name = String((meta && meta.blockName) || "Bloc 1").slice(0, 120);
+  const focus = String((meta && meta.blockFocus) || "").slice(0, 200);
+  return Array.from({ length: n }, (_, k) => ({ n: name, focus, sessions: sessionsFromDayTypes(dayTypes, k * 4) }));
+}
+function sanitizeImportedProgram(meta, blocks, weeks) {
   const m = meta && typeof meta === "object" ? meta : {};
   const refs = Array.isArray(m.refs) ? m.refs.filter((x) => typeof x === "string" && x.trim()).slice(0, 10).map((x) => x.trim().slice(0, 300)) : [];
   return {
     kind: "program", id: rid("c_"), isNew: true, fromPdf: true,
+    /* durée réelle lue dans le document : c'est elle qui est posée sur le plan du client (28_pdf.js), et non
+       le nombre de blocs × 4, qui ajouterait des semaines vides à la fin d'un programme de 6 semaines */
+    weeks: clamp(Math.round(Number(weeks)) || (blocks && blocks.length ? blocks.length * 4 : 4), 1, PDFIMPORT_MAXREPEAT),
     n: (typeof m.n === "string" && m.n.trim() ? m.n.trim() : "Programme importé").slice(0, 80),
     short: typeof m.short === "string" ? m.short.trim().slice(0, 140) : "",
     desc: typeof m.desc === "string" ? m.desc.trim().slice(0, 400) : "",
@@ -13767,8 +13855,8 @@ async function importProgramFromText(text, exo, sample, onProgress) {
       try { d.detail = occ ? await sample.json(importDayTypePrompt(d, occ, exList), { cache: false }) : {}; }
       catch (e) { d.detail = {}; }
     }
-    const sessions = sessionsFromDayTypes(days);
-    return sanitizeImportedProgram(meta, [{ n: String(meta.blockName || "Bloc 1").slice(0, 120), focus: String(meta.blockFocus || "").slice(0, 200), sessions }]);
+    const nWeeks = repeatWeeks(meta, days);
+    return sanitizeImportedProgram(meta, blocksFromDayTypes(days, nWeeks, meta), nWeeks);
   }
   const weeks0 = Array.isArray(meta.weeks) && meta.weeks.length ? meta.weeks : [{ n: "Semaine 1", focus: "", pages: allPages.map((p) => p[0]) }];
   const slices = weeks0.slice(0, PDFIMPORT_MAXWEEKS);
@@ -13779,7 +13867,15 @@ async function importProgramFromText(text, exo, sample, onProgress) {
     const sessions = await importWeekSessions(slices[i], weekText, allPages, exList, sample);
     weeks.push({ n: slices[i].n, focus: slices[i].focus, sessions });
   }
-  return sanitizeImportedProgram(meta, blocksFromWeeks(weeks));
+  /* plusieurs semaines décrites : chacune a son contenu, la durée est leur nombre exact (6 semaines décrites
+     = 6 semaines, pas 8 dont 2 vides). Une seule semaine décrite : elle se répète telle quelle, sur la durée
+     annoncée par le document et au moins un bloc, comme avant. */
+  const nWeeks = weeks.length > 1 ? weeks.length : Math.max(Math.round(Number(meta.nWeeks)) || 0, 4);
+  const doc = sanitizeImportedProgram(meta, blocksFromWeeks(weeks), nWeeks);
+  /* un document plus long que ce qu'une seule transformation peut lire (une réponse de l'IA par semaine) :
+     on le dit au coach plutôt que de couper en silence (28_pdf.js l'affiche) */
+  if (weeks0.length > slices.length) doc.cut = weeks0.length - slices.length;
+  return doc;
 }
 
 /* ===== Suivi du cycle menstruel =====

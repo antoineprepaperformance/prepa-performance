@@ -173,12 +173,57 @@ async def run():
             n_after = await co.evaluate("() => (window.__prompts || []).length")
             ok(n_after - n_before == 3, "import PDF (semaine type) : une réponse de structure puis une petite réponse par séance-type (2 ici), jamais une par semaine répétée", n_after - n_before)
             ok(await co.input_value("#pe-n") == "Semaine type test", "import PDF (semaine type) : brouillon ouvert avec le bon nom")
-            ok(await co.locator(".sess-ed").count() == 2, "import PDF (semaine type) : les séances de la semaine type, une seule fois chacune (pas répétées par semaine)")
-            squat = co.locator(".sess-ed").filter(has=co.locator("summary", has_text="Séance squat"))
-            await squat.locator("summary").click(); await co.wait_for_timeout(150)
-            doses = [await squat.get_by_placeholder("S" + str(k)).input_value() for k in (1, 2, 3, 4)]
-            ok("75" in doses[0] and "80" in doses[1] and "85" in doses[2], "import PDF (semaine type) : progression sur 4 semaines reprise telle qu'écrite (75 % → 80 % → 85 %), sans gabarit interne", doses)
+            # 8 semaines dans le document = 2 blocs de 4 dans l'application, les mêmes 2 séances-types dans chacun
+            ok(await co.locator(".sess-ed").count() == 4, "import PDF (semaine type) : les 2 séances-types dans chacun des 2 blocs (jamais répétées semaine par semaine)", await co.locator(".sess-ed").count())
+            b1 = co.locator(".card").filter(has=co.locator(".card-h", has_text="Bloc 1 · semaines 1 à 4")).first
+            b2 = co.locator(".card").filter(has=co.locator(".card-h", has_text="Bloc 2 · semaines 5 à 8")).first
+            ok(await b1.count() == 1 and await b2.count() == 1, "import PDF (semaine type) : un programme de 8 semaines remplit 2 blocs, qui couvrent les semaines 1 à 8")
+            squat1 = b1.locator(".sess-ed").filter(has=co.locator("summary", has_text="Séance squat"))
+            await squat1.locator("summary").click(); await co.wait_for_timeout(150)
+            doses = [await squat1.get_by_placeholder("S" + str(k)).input_value() for k in (1, 2, 3, 4)]
+            ok("75" in doses[0] and "80" in doses[1] and "85" in doses[2], "import PDF (semaine type) : progression des semaines 1 à 4 reprise telle qu'écrite (75 % → 80 % → 85 %), sans gabarit interne", doses)
+            squat2 = b2.locator(".sess-ed").filter(has=co.locator("summary", has_text="Séance squat"))
+            await squat2.locator("summary").click(); await co.wait_for_timeout(150)
+            doses2 = [await squat2.get_by_placeholder("S" + str(k)).input_value() for k in (1, 2, 3, 4)]
+            ok("82" in doses2[0] and "87" in doses2[1] and "92" in doses2[2], "import PDF (semaine type) : la suite du document (semaines 5 à 8) n'est plus perdue", doses2)
+            pw = await co.evaluate("() => JSON.parse(localStorage.getItem('__mockdb') || '{}')['plans/u_p1'].weeks")
+            ok(pw == 8, "import PDF (semaine type) : le plan du client dure les 8 semaines du document, pas 4", pw)
             await co.screenshot(path=f"{OUT}/05_import_semaine_type.png", full_page=True)
+            await btn(co, "Enregistrer le programme"); await co.wait_for_timeout(500)
+
+            # ---------- client : la suite du programme existe, et le PDF reste sous la main dans la séance ----------
+            await c.bring_to_front(); await c.goto(URL + "?as=p1"); await c.wait_for_timeout(1300)
+            await c.locator("nav.tabbar button", has_text="Programme").click(); await c.wait_for_timeout(600)
+            ok(await c.locator(".weeks .wk").count() == 8, "client : les 8 semaines du PDF sont là (plus de blocage à la semaine 4)", await c.locator(".weeks .wk").count())
+            await c.locator(".weeks .wk", has_text="S5").first.click(); await c.wait_for_timeout(400)
+            s5 = await c.locator(".card", has_text="Bloc 2").first.inner_text()
+            ok("Squat" in s5 and "Sprint" in s5, "client : la semaine 5 a bien ses séances (continuité du cycle)", s5[:300])
+            await c.locator(".card", has_text="Bloc 2").first.locator(".srow").first.click(); await c.wait_for_timeout(600)
+            ok("82" in await c.locator(".player .exlist").inner_text(), "client : la séance de la semaine 5 affiche la dose écrite par Antoine pour cette semaine-là")
+            pdfbox = c.locator(".player .wu", has_text="Le document écrit par Antoine")
+            ok(await pdfbox.count() == 1 and "Semaine type test" in await pdfbox.inner_text(),
+               "client : le PDF d'Antoine est ouvrable depuis la séance elle-même, en plus du programme dans l'application",
+               await pdfbox.inner_text() if await pdfbox.count() else "absent")
+            await pdfbox.get_by_role("button", name="Ouvrir").click(); await c.wait_for_timeout(800)
+            ok(await pdfbox.get_by_role("link", name="Afficher").count() == 1, "client : le PDF s'ouvre depuis la séance")
+            await c.screenshot(path=f"{OUT}/07_seance_avec_pdf.png", full_page=True)
+            await c.locator(".player .back").click(); await c.wait_for_timeout(400)
+
+            # ---------- coach : retransformer le MÊME PDF (document corrigé, ou suite ajoutée) ne renvoie pas l'athlète en semaine 1 ----------
+            depart = (TODAY - datetime.timedelta(days=28)).isoformat()
+            await co.bring_to_front()
+            await mdb_set(co, "plans/u_p1", {"start": depart})
+            await co.reload(); await co.wait_for_timeout(1200)
+            await co.locator(".side-nav button", has_text="Clients").first.click(); await co.wait_for_timeout(500)
+            await co.locator(".ctable tbody tr", has_text="Paul Pdf").first.click(); await co.wait_for_timeout(900)
+            await co.get_by_role("radio", name="Fichiers PDF").click(); await co.wait_for_timeout(400)
+            await co.evaluate("() => { window.__fakePdfText = 'MARQUEUR-REPETE : semaine type qui se répète sur plusieurs semaines avec une charge qui monte.'; }")
+            await co.locator("li", has_text="Semaine type test").get_by_role("button", name="Transformer en programme").click()
+            await co.wait_for_timeout(2000)
+            pl = await co.evaluate("() => JSON.parse(localStorage.getItem('__mockdb') || '{}')['plans/u_p1']")
+            ok(pl["start"] == depart and pl["weeks"] == 8,
+               "retransformer le même PDF : l'athlète garde sa date de départ et continue son cycle, il ne repart pas en semaine 1", pl)
+            await btn(co, "Enregistrer le programme"); await co.wait_for_timeout(500)
 
             # ---------- coach : réponse de l'IA illisible (JSON cassé) : message d'erreur avec un extrait à copier, pas de plantage ----------
             await co.locator(".side-nav button:visible, .c-tabs button:visible", has_text="Clients").first.click(); await co.wait_for_timeout(500)

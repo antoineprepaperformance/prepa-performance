@@ -13,33 +13,62 @@ function fileB64(file) {
 }
 function pdfWhen(m) { return (m.w ? WK + m.w : "Tout le cycle") + " · " + fmtD(m.at); }
 
-/* côté client : liste des PDF, ouverture en deux temps (le fichier est chargé, puis un vrai lien s'ouvre : les téléphones bloquent les fenêtres ouvertes après un délai) */
-function ClientPdfs({ data, src }) {
+/* côté client : ouverture en deux temps (le fichier est chargé, puis un vrai lien s'ouvre : les téléphones bloquent les fenêtres ouvertes après un délai) */
+function pdfFileName(m) { return String(m.n).replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-").slice(0, 60) + ".pdf"; }
+function usePdfOpen(src) {
   const toast = useToast();
-  const list = pdfList(data);
   const [open, setOpen] = useState({});
   const [busy, setBusy] = useState(null);
-  useEffect(() => () => Object.values(open).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} }), []);
-  if (!list.length || !src || !src.loadPdf) return null;
+  /* les adresses déjà ouvertes passent par une référence : au démontage, la fonction de nettoyage doit voir
+     les dernières, pas l'objet vide du premier rendu */
+  const urls = useRef({});
+  useEffect(() => () => Object.values(urls.current).forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} }), []);
   const load = async (m) => {
     setBusy(m.id);
     try {
       const b64 = await src.loadPdf(m.id, m.parts || 1);
       if (!b64) throw new Error("vide");
-      setOpen((o) => ({ ...o, [m.id]: URL.createObjectURL(pdfBlob(b64)) }));
+      const u = URL.createObjectURL(pdfBlob(b64));
+      urls.current[m.id] = u;
+      setOpen((o) => ({ ...o, [m.id]: u }));
     } catch (e) { toast("Ouverture impossible : vérifie ta connexion et réessaie.", "warn"); }
     setBusy(null);
   };
-  const fname = (m) => String(m.n).replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-").slice(0, 60) + ".pdf";
+  return { open, busy, load };
+}
+/* when=false : dans une séance, la ligne « Semaine 3 · 12 mars » n'apprend rien (le client y est déjà) ; sa
+   note, elle, est une consigne d'Antoine et reste affichée */
+function PdfRows({ list, src, when }) {
+  const { open, busy, load } = usePdfOpen(src);
+  const sous = (m) => (when === false ? m.note || "" : pdfWhen(m) + (m.note ? " · " + m.note : ""));
+  return html`<ul className="rlist">${list.map((m) => html`<li key=${m.id}><span className="stack-s"><b>${m.n}</b>${sous(m) ? html`<span className="small muted">${sous(m)}</span>` : null}</span>
+    ${open[m.id] ? html`<span className="btnrow"><a className="btn primary sm" href=${open[m.id]} target="_blank" rel="noopener">Afficher</a><a className="btn ghost sm" href=${open[m.id]} download=${pdfFileName(m)}>Télécharger</a></span>`
+      : html`<${Btn} small onClick=${() => load(m)} disabled=${busy === m.id}>${busy === m.id ? "Chargement…" : "Ouvrir"}</${Btn}>`}</li>`)}</ul>`;
+}
+function ClientPdfs({ data, src }) {
+  const list = pdfList(data);
+  if (!list.length || !src || !src.loadPdf) return null;
   return html`<${Card} title="Mes séances écrites par Antoine" sub="Les PDF qu'il a préparés pour toi : ouvre-les ici, ou télécharge-les pour la salle">
-    <ul className="rlist">${list.map((m) => html`<li key=${m.id}><span className="stack-s"><b>${m.n}</b><span className="small muted">${pdfWhen(m)}${m.note ? " · " + m.note : ""}</span></span>
-      ${open[m.id] ? html`<span className="btnrow"><a className="btn primary sm" href=${open[m.id]} target="_blank" rel="noopener">Afficher</a><a className="btn ghost sm" href=${open[m.id]} download=${fname(m)}>Télécharger</a></span>`
-        : html`<${Btn} small onClick=${() => load(m)} disabled=${busy === m.id}>${busy === m.id ? "Chargement…" : "Ouvrir"}</${Btn}>`}</li>`)}</ul>
+    <${PdfRows} list=${list} src=${src} />
   </${Card}>`;
+}
+/* le même PDF, à portée de main pendant la séance : l'athlète avance dans l'application (il coche ses séries,
+   son programme progresse) et garde le document d'Antoine sous les yeux quand une consigne n'est pas claire.
+   On ne montre que ce qui concerne cette séance : le PDF d'où vient le programme (prog.pdfSrc, posé par
+   l'import) et celui rattaché à cette semaine-là. */
+function sessionPdfs(data, prog, w) {
+  return pdfList(data).filter((m) => (prog && prog.pdfSrc && m.id === prog.pdfSrc) || (m.w && Number(m.w) === Number(w)));
+}
+function SessionPdf({ data, src, prog, w }) {
+  const list = sessionPdfs(data, prog, w);
+  if (!list.length || !src || !src.loadPdf) return null;
+  return html`<div className="wu"><b>Le document écrit par Antoine</b>
+    <p className="muted small">Si une consigne n'est pas claire, ouvre son PDF : c'est la même séance, en détail.</p>
+    <${PdfRows} list=${list} src=${src} when=${false} /></div>`;
 }
 
 /* côté coach : déposer, nommer, rattacher à une semaine, retirer, ou transformer en programme (31_pdfimport.js) */
-function CoachPdfs({ data, src, plan, exo, edit, db }) {
+function CoachPdfs({ data, src, plan, prog, exo, edit, db }) {
   const toast = useToast();
   const ai = useAI();
   const list = pdfList(data);
@@ -60,6 +89,9 @@ function CoachPdfs({ data, src, plan, exo, edit, db }) {
       if (!text || text.replace(/\s/g, "").length < 60) throw Object.assign(new Error("texte introuvable"), { code: "no_text" });
       const doc = await importProgramFromText(text, exo, ai.sample, (step, total) => setImp({ id: m.id, step, total }));
       if (!doc.n || doc.n === "Programme importé") doc.n = m.n;
+      /* le PDF d'origine reste rattaché au programme : le client retrouve le document d'Antoine dans sa séance
+         même, pas seulement dans la liste de son programme (ClientPdfs / SessionPdf) */
+      doc.pdfSrc = m.id;
       /* enregistré tout de suite (pas seulement à l'ouverture de l'éditeur) et mis directement à la place du
          programme de ce client : l'athlète ne doit jamais se retrouver avec deux programmes à la fois. Modifier
          ensuite dans l'éditeur (ouvert juste après pour relecture) met à jour ce même programme, déjà assigné. */
@@ -67,9 +99,21 @@ function CoachPdfs({ data, src, plan, exo, edit, db }) {
         const out = { ...doc }; delete out.id; delete out.isNew; out.updatedAt = nowISO();
         await dbSet(db, "library/" + doc.id, out);
       }
-      if (plan) await src.setPlan({ ...plan, programId: doc.id, start: todayISO(), weeks: doc.blocks.length * 4, updatedAt: nowISO() });
+      /* durée lue dans le document (31_pdfimport.js), pas le nombre de blocs × 4 : un programme de 8 ou 12
+         semaines ne doit pas s'arrêter à la semaine 4 chez l'athlète */
+      const nw = Number(doc.weeks) || doc.blocks.length * 4;
+      /* retransformer LE MÊME PDF (document corrigé, ou suite ajoutée dedans) ne renvoie pas l'athlète en
+         semaine 1 : il garde sa date de départ et continue son cycle là où il en est — c'est ainsi qu'un
+         client bloqué récupère la suite de son programme. Un autre PDF démarre bien un nouveau cycle. */
+      const suite = !!(plan && plan.start && prog && prog.pdfSrc === m.id);
+      if (plan) await src.setPlan({ ...plan, programId: doc.id, start: suite ? plan.start : todayISO(), weeks: nw, updatedAt: nowISO() });
       edit(doc);
-      toast(plan ? "Programme de ce client remplacé par celui du PDF : relis chaque séance, corrige ce qu'il faut, puis enregistre." : "Brouillon créé : ce client n'a pas encore de programme actif, assigne-le depuis l'onglet Plan une fois son programme activé.", "ok");
+      const commence = !!(plan && plan.start && plan.start <= todayISO());
+      toast((!plan ? "Brouillon créé sur " + plural(nw, "semaine") + " : ce client n'a pas encore de programme actif, assigne-le depuis l'onglet Plan une fois son programme activé."
+        : "Programme de ce client remplacé par celui du PDF, sur " + plural(nw, "semaine") + "."
+          + (suite ? " Il reprend là où il en est, pas en semaine 1." : commence ? " Nouveau cycle à partir d'aujourd'hui : pour qu'il reprenne où il en était, remets sa date de départ dans l'onglet Plan." : "")
+          + " Relis chaque séance, corrige ce qu'il faut, puis enregistre.")
+        + (doc.cut ? " Attention : le document en compte " + (nw + doc.cut) + " en tout, " + plural(doc.cut, "dernière semaine", "dernières semaines") + " à ajouter à la main." : ""), "ok");
     } catch (e) { setImpErr((o) => ({ ...o, [m.id]: importErrText(e) })); }
     setImp(null);
   };

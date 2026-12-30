@@ -5,7 +5,8 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, datetime, json, os, subprocess, sys, time
 from playwright.async_api import async_playwright
-PORT = 8779
+import ports
+PORT = ports.libre(8779)
 URL = f"http://localhost:{PORT}/index.html"
 OUT = HERE + "/shots/cycle"; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))

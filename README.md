@@ -86,4 +86,12 @@ Tests :
 - Version Claude : `python3 e2e.py`, `e2e_nutri.py`, `e2e_claude_acces.py`, `e2e_lite_claude.py`, `e2e_features.py`, `e2e_terrain.py`, `e2e_messages.py`, `e2e_profil.py`, `e2e_formules.py` (Coach IA, limites), `e2e_langues.py` (anglais, espagnol, textes restés en français), `vis.py`.
 - Traductions complètes : `node tools/i18n_extract.mjs --manque` (aucune ligne attendue).
 
+**Ports des serveurs de test** : `tests.sh` démarre toujours les siens, sur les ports habituels s'ils sont libres
+(site 8123, émulateur 9099) et sinon sur d'autres ports libres, qu'il annonce dès sa première ligne. Deux batteries
+peuvent donc tourner en même temps depuis deux `git worktree` sans se marcher dessus ; si les ports habituels sont
+déjà pris, il le dit au lieu de réutiliser les serveurs du voisin. Les suites lisent ces ports dans `PREPA_PORT_SITE`
+et `PREPA_PORT_EMU` (`app/ports.py`), avec 8123 et 9099 par défaut : lancée à la main comme ci-dessus, une suite
+marche sans rien configurer. Les suites qui démarrent elles-mêmes leur petit serveur (la plupart) prennent leur
+port habituel, décalé dans le bloc de ports du passage quand `tests.sh` en a réservé un (`PREPA_PORT_BASE`).
+
 Les bibliothèques nécessaires aux tests se récupèrent avec `app/vendor/LISEZMOI.md`.

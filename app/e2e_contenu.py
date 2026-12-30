@@ -5,7 +5,8 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, subprocess, sys, time, os, json, datetime
 from playwright.async_api import async_playwright
-PORT = 8772
+import ports
+PORT = ports.libre(8772)
 OUT = HERE + "/shots/contenu"; os.makedirs(OUT, exist_ok=True)
 URL = f"http://localhost:{PORT}/index.html"
 TODAY = datetime.date.today()

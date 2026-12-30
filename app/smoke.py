@@ -2,7 +2,8 @@ import pathlib
 HERE = str(pathlib.Path(__file__).resolve().parent)
 import asyncio, subprocess, sys, time, os
 from playwright.async_api import async_playwright
-PORT = 8765
+import ports
+PORT = ports.libre(8765)
 OUT = HERE + "/shots"
 os.makedirs(OUT, exist_ok=True)
 

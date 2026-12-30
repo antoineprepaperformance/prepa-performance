@@ -13,9 +13,12 @@ sont exactement ceux que le code applique. À regénérer par `python3 app/tools
 | **Suivi** (`suivi2`) | 89 € | 239 € | 449 € | 849 € |
 | **Sur mesure** (`surmesure`) | 199 € | 539 € | 999 € | 1 899 € |
 
-Paiement unique, sans abonnement ni reconduction. Plus vendues, gardées pour les clients en cours : Essentiel, Suivi (grille d'octobre), Hybride.
+Paiement unique, sans abonnement ni reconduction. Plus vendues, gardées pour les clients en cours : Essentiel,
+Suivi (grille d'octobre), Hybride, forfait Lite et Lite + Nutrition. Elles ne sont proposées nulle part — ni sur
+le site, ni dans tes réglages, ni dans les codes — et ne reparaissent dans l'espace coach que sur la fiche d'un
+client qui en a une en cours.
 
-## 2. Les 20 liens Stripe à créer
+## 2. Les 23 liens Stripe à créer
 
 Dans Stripe › **Catalogue de produits**, un lien de paiement par ligne. Puis colle chaque lien dans
 l'espace coach › **Offres & réglages** › *Prix et paiement*, dans le champ indiqué.
@@ -43,6 +46,19 @@ l'espace coach › **Offres & réglages** › *Prix et paiement*, dans le champ 
 | Sur mesure — 6 mois | 999 € | `surmesure_26` |
 | Sur mesure — 12 mois | 1 899 € | `surmesure_52` |
 
+Et trois liens pour l'**offre club**, à coller dans *Clubs* › « Paiement des clubs » :
+
+| À créer dans Stripe | Montant | Champ où coller le lien |
+|---|---|---|
+| Offre club — la saison complète | 590 € | `club_saison` |
+| Offre club — un cycle de 6 semaines | 149 € | `club_cycle` |
+| Offre club — accès joueurs, par joueur | 25 € | `club_joueur` |
+
+Pour l'accès joueurs, coche dans Stripe **« Les clients peuvent ajuster la quantité »** : une unité = un
+joueur pour la saison, et le club saisit son effectif. Un club qui prend la saison *et* les accès joueurs
+paie en deux fois (un lien Stripe ne porte qu'un seul montant), dans l'ordre affiché sur sa page de
+confirmation.
+
 **Un lien manquant n'est pas une panne** : le client lit « Antoine te contacte pour le paiement » et
 tu actives son accès à la main. C'est le trou **partiel** qui trompe — certaines durées payables en ligne,
 d'autres non, sans que rien ne le signale. L'espace coach te le dit maintenant à deux endroits : dans
@@ -62,7 +78,11 @@ référence » : il remplit le tableau, et rien n'est enregistré avant ton clic
 
 - **ESSAI7** : essai gratuit de 7 jours, bouton sur la page d'accueil.
 - **PIONNIERS** : −20 % sur une première commande, 20 premiers clients, jusqu'au 31 janvier 2027.
-- **Offre club** (vente entre professionnels, sur devis) : 590 € la saison, 149 € le cycle de 6 semaines, 25 € par joueur et par saison à partir de 15 joueurs.
+- **Offre club** (vente entre professionnels) : 590 € la saison, 149 € le cycle de 6 semaines, 25 € par joueur et
+  par saison à partir de 15 joueurs. Le club remplit toujours le formulaire — son nom et son contact sont
+  nécessaires à la facture — puis il **paie par carte tout de suite** (liens `club_*` ci-dessus) ou attend ton
+  devis et paie par virement. Dans les deux cas : tu vérifies l'encaissement, tu émets la facture au nom du club,
+  puis tu ouvres sa saison dans l'onglet Équipe. Rien ne s'ouvre tout seul — la date de début se règle avec lui.
 - **Partenariat NutriPure** : −10 % sur la première commande avec le code `LIMOUSI`. Réglable dans Offres & réglages ; la mention de partenariat est obligatoire, et le partenariat ne s'affiche pas sans elle.
 
 ## 5. Quand un prix change

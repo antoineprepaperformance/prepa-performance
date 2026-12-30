@@ -88,6 +88,13 @@ async def run():
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
         await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
+        # le Lite n'est plus vendu depuis le 17 novembre 2026 : sans abonné en cours, ses réglages ne
+        # s'affichent plus du tout (30 décembre 2026). « lite.vente » le remet en vente pour tester
+        # ses codes, ses prix et ses paiements.
+        ok(await co.locator("#lt-nm").count() == 0 and await co.locator("#pl-liten-mois_avance").count() == 0, "forfait Lite plus en vente : ni prix ni liens de paiement dans les réglages")
+        await co.evaluate("(() => { const B = window.__fakefs.load(); const s = B['settings/app'] || {}; B['settings/app'] = { ...s, lite: { ...(s.lite || {}), vente: true } }; window.__fakefs.save(B); })()")
+        await co.reload(); await co.wait_for_timeout(1500)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         grid = {k: await co.input_value("#pr-" + k) for k in ["auto0", "auto3", "ia0", "ia3", "suivi21", "suivi22", "surmesure0", "surmesure3"]}
         ok(grid == {"auto0": "12.9", "auto3": "109", "ia0": "19", "ia3": "159", "suivi21": "239", "suivi22": "449", "surmesure0": "199", "surmesure3": "1899"}, "grille du 17 novembre : 4 formules × 1, 3, 6, 12 mois", grid)
         ok(await co.locator("#pl-surmesure52").count() == 1 and await co.locator("#pl-auto8").count() == 0 and await co.locator("#pl-essentiel4").count() == 0, "liens Stripe : 16 liens (plus de lien 2 mois, plus d'Essentiel)")
@@ -116,8 +123,6 @@ async def run():
         ok(ctl["auto"] == 12.9 and ctl["ia"] == 29, "liens manquants : le montant exact à créer dans Stripe, celui que voit le client", ctl)
         ok(ctl["x2"] == [["Autonomie + coach IA · 1 mois", "Autonomie + coach IA · 12 mois"]] and ctl["ok"] == [] and ctl["vide"] == [], "liens Stripe : le même lien collé pour deux formules en vente est signalé", ctl)
         ok(ctl["ec"] == 4, "anciens prix enregistrés : les 4 écarts sont signalés", ctl)
-        # le Lite n'est plus vendu depuis le 17 novembre 2026 : « lite.vente » le remet en vente pour tester ses codes et ses paiements
-        await co.evaluate("(() => { const B = window.__fakefs.load(); const s = B['settings/app'] || {}; B['settings/app'] = { ...s, lite: { ...(s.lite || {}), vente: true } }; window.__fakefs.save(B); })()")
         await co.reload(); await co.wait_for_timeout(1500)
         await shot(co, "coach_grille")
         # code offert : Sur mesure 6 mois

@@ -59,12 +59,18 @@ function payLiensManquants(settings) {
   if (!remplis.length) return [];
   return attendus.filter((x) => !/^https:\/\//.test(String(liens[x.cle] || "").trim()));
 }
-/* Liens qui ne correspondent plus a aucune formule en vente : restes des grilles precedentes. */
+/* Liens qui ne correspondent plus a rien de vendable : restes des grilles precedentes. Les liens du
+   forfait Lite en font partie depuis qu'il n'est plus propose (17 novembre 2026) — plus personne ne peut
+   passer commande d'un Lite, donc plus aucun de ces liens ne peut servir ; ils redeviennent utiles si
+   Antoine remet le forfait en vente (reglage « lite.vente »). Les liens de l'offre club, eux, sont
+   attendus : ils ne dependent ni d'une formule ni d'une duree. */
 function payLiensOrphelins(settings) {
   const liens = (settings && settings.pay && settings.pay.links) || {};
   const connus = new Set();
   OFFERS.filter((o) => !o.retired).forEach((o) => DURS.forEach((d) => connus.add(o.id + "_" + d.w)));
-  return Object.keys(liens).filter((k) => !connus.has(k) && !k.startsWith("lite_") && /^https:\/\//.test(String(liens[k] || "").trim()));
+  CLUB_LIGNES.forEach((x) => connus.add("club_" + x.k));
+  const liteVendu = liteOn(settings);
+  return Object.keys(liens).filter((k) => !connus.has(k) && !(liteVendu && k.startsWith("lite_")) && /^https:\/\//.test(String(liens[k] || "").trim()));
 }
 /* Un même lien Stripe collé dans deux cases : un lien n'a qu'un montant, donc au moins une des deux formules
    se paierait au mauvais prix. Les restes d'anciennes grilles ne comptent pas (payLiensOrphelins les signale). */
@@ -178,7 +184,7 @@ function PartenaireBanner({ settings, profile }) {
   </section>`;
 }
 function clubConfidTxt() {
-  return "Quand un club remplit le formulaire de l'offre club sur le site, le vendeur reçoit ce que le club a écrit : nom du club, sport, nombre de joueurs, nom et coordonnées de la personne à contacter, et son message. Ces données servent uniquement à répondre à la demande et à établir un devis (base : mesures précontractuelles et intérêt légitime à répondre à une sollicitation). Elles ne concernent pas les joueurs, ne sont pas croisées avec les dossiers des clients, et sont supprimées 3 ans après le dernier contact — tout de suite sur simple demande (voir « Tes droits »). Aucune prospection automatisée n'est faite à partir de ce formulaire.";
+  return "Quand un club remplit le formulaire de l'offre club sur le site, le vendeur reçoit ce que le club a écrit : nom du club, sport, nombre de joueurs, nom et coordonnées de la personne à contacter, son message et la façon dont il souhaite payer. Ces données servent uniquement à répondre à la demande et à établir un devis (base : mesures précontractuelles et intérêt légitime à répondre à une sollicitation). Elles ne concernent pas les joueurs, ne sont pas croisées avec les dossiers des clients, et sont supprimées 3 ans après le dernier contact — tout de suite sur simple demande (voir « Tes droits »). Aucune prospection automatisée n'est faite à partir de ce formulaire.";
 }
 function clubCgvTxt(settings) {
   const c = CLUB.semCycle || 6;
@@ -186,9 +192,9 @@ function clubCgvTxt(settings) {
     offre: "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, les séances à télécharger au format PowerPoint, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de " + c + " semaines, posée sur les jours d'entraînement, l'horaire et le jour de match du club à partir de la date de début convenue. L'accès joueurs, s'il est pris, ouvre à chaque joueur désigné par le club un compte qui affiche la séance d'équipe du jour et son programme individuel.",
     charge: "Le club encadre lui-même ses séances : il reste responsable de l'encadrement, de la santé de ses joueurs, des certificats médicaux et du respect des consignes. L'offre club ne comprend ni présence sur le terrain ni suivi individuel des joueurs par le vendeur ; ce suivi passe par l'accès joueurs et les formules individuelles.",
     usage: "La programmation est fournie pour les équipes du club et pour la durée achetée. Elle ne peut être ni revendue, ni diffusée hors du club, ni réutilisée par un autre club ou dans une offre concurrente (article 12).",
-    pro: "Le club contracte pour son activité : le droit de rétractation de 14 jours de l'article 8, réservé aux consommateurs, ne s'applique pas. Le devis accepté et la facture tiennent lieu de contrat. Sauf accord écrit différent, le paiement se fait par virement à 30 jours à compter de la facture. En cas de retard, sont dues de plein droit des pénalités au taux de refinancement de la Banque centrale européenne majoré de 10 points et l'indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du code de commerce).",
+    pro: "Le club contracte pour son activité : le droit de rétractation de 14 jours de l'article 8, réservé aux consommateurs, ne s'applique pas. Le devis accepté et la facture tiennent lieu de contrat. Le paiement se fait au choix du club par carte bancaire au moment de la commande, quand ce moyen lui est proposé en ligne, ou par virement à 30 jours à compter de la facture ; dans les deux cas une facture est émise au nom du club, et l'accès est ouvert à réception du paiement. En cas de retard, sont dues de plein droit des pénalités au taux de refinancement de la Banque centrale européenne majoré de 10 points et l'indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du code de commerce).",
     prix: "Offre club (article 2 bis) : " + eur(clubPrice(settings, "saison")) + " la saison complète, " + eur(clubPrice(settings, "cycle")) + " le cycle de " + c
-      + " semaines, " + eur(clubPrice(settings, "joueur")) + " par joueur et par saison pour l'accès joueurs (à partir de " + plural(clubMinJ(settings), "joueur") + "), sur devis et sans abonnement.",
+      + " semaines, " + eur(clubPrice(settings, "joueur")) + " par joueur et par saison pour l'accès joueurs (à partir de " + plural(clubMinJ(settings), "joueur") + "), sur devis, payables par carte bancaire ou par virement, sans abonnement ni reconduction.",
   };
 }
 /* offre « premier club » : un geste de lancement, borné et daté, qu'Antoine peut couper d'un bouton */
@@ -204,6 +210,57 @@ function pionniersLive(settings) {
   return p && p.on === true && p.code && Number(p.pct) > 0 && (!p.untilMs || Date.now() <= p.untilMs) ? p : null;
 }
 function clubMinJ(settings) { const v = Number((settings && settings.club && settings.club.minJ) || CLUB.minJ || 15); return Number.isFinite(v) && v > 0 ? Math.round(v) : 15; }
+/* ---------- paiement de l'offre club ----------
+   Un club achetait seulement sur devis : il attendait le devis, puis payait par virement à 30 jours. Pour un
+   petit club qui veut démarrer tout de suite, c'était un mur — et pour Antoine, de la trésorerie qui arrive
+   un mois plus tard. Le devis reste la voie normale (la facture a besoin de l'identité de l'acheteur, et
+   l'accès joueurs dépend de l'effectif), mais le club peut maintenant payer par carte juste après sa
+   demande : les liens Stripe sont collés dans « Offres & réglages », un par ligne de la grille.
+   Les clés vivent dans settings.pay.links, comme les formules individuelles : « club_saison », « club_cycle »
+   et « club_joueur ». Rien de nouveau à installer côté Antoine, c'est le même tableau de liens. */
+/* « n » nomme la ligne dans les réglages d'Antoine ; « p » la nomme dans la phrase du club (« Payer la
+   saison complète »), parce qu'un titre mis en minuscules au milieu d'une phrase donne des boutons
+   bancals (« Payer accès joueurs »). */
+const CLUB_LIGNES = [{ k: "saison", n: "La saison complète", p: "la saison complète" }, { k: "cycle", n: "Un cycle", p: "le cycle" }, { k: "joueur", n: "Accès joueurs (par joueur)", p: "les accès joueurs" }];
+function clubPayLink(settings, k) {
+  const l = settings && settings.pay && settings.pay.links && settings.pay.links["club_" + k];
+  return l && /^https:\/\//.test(String(l).trim()) ? String(l).trim() : null;
+}
+/* ce qu'une demande doit payer : la saison ou le cycle, et l'accès joueurs quand il est demandé.
+   Le nombre de joueurs facturé ne descend jamais sous le minimum de la grille (clubMinJ). */
+function clubLignesDe(settings, offre, joueurs) {
+  const k = offre === "cycle" ? "cycle" : "saison";
+  const l0 = CLUB_LIGNES.find((x) => x.k === k) || {};
+  const base = [{ k, n: l0.n, p: l0.p, q: 1, pu: clubPrice(settings, k), total: clubPrice(settings, k) }];
+  if (offre !== "joueurs") return base;
+  const nj = Math.max(Math.round(Number(joueurs) || 0), clubMinJ(settings));
+  const pu = clubPrice(settings, "joueur") || 0;
+  const lj = CLUB_LIGNES.find((x) => x.k === "joueur") || {};
+  return [...base, { k: "joueur", n: "Accès joueurs", p: lj.p, q: nj, pu, total: nj * pu }];
+}
+function clubTotal(settings, offre, joueurs) { return clubLignesDe(settings, offre, joueurs).reduce((n, l) => n + (Number(l.total) || 0), 0); }
+/* payable par carte seulement si TOUTES les lignes de la demande ont leur lien : moitié par carte, moitié
+   par virement, ce serait deux factures et une confusion de plus pour le club comme pour la comptabilité. */
+function clubPayable(settings, offre, joueurs) {
+  const lignes = clubLignesDe(settings, offre, joueurs);
+  return lignes.every((l) => clubPayLink(settings, l.k)) ? lignes.map((l) => ({ ...l, lien: clubPayLink(settings, l.k) })) : null;
+}
+/* La référence portée au paiement : Antoine retrouve dans Stripe la demande qui l'a déclenché, sans avoir
+   à deviner. Un club n'a pas de compte dans l'application au moment où il paie — c'est la demande elle-même
+   qui sert d'identifiant. */
+function clubStripeUrl(link, id, email) {
+  return link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(("club__" + String(id || "")).replace(/[^A-Za-z0-9_-]/g, ""))
+    + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+}
+/* Contrôle, même esprit que payLiensManquants : on ne reproche rien quand aucun lien n'est collé (c'est
+   alors le devis seul, un choix assumé). Le piège, c'est le trou partiel — la saison payable en ligne et
+   le cycle non, ou l'accès joueurs oublié : le club clique, tombe sur « sur devis » et s'en va. */
+function clubLiensManquants(settings) {
+  if (!clubOn(settings)) return [];
+  const remplis = CLUB_LIGNES.filter((x) => clubPayLink(settings, x.k));
+  if (!remplis.length || remplis.length === CLUB_LIGNES.length) return [];
+  return CLUB_LIGNES.filter((x) => !clubPayLink(settings, x.k)).map((x) => ({ cle: "club_" + x.k, n: x.n, prix: clubPrice(settings, x.k) }));
+}
 function liteLabel(x) { const l = (x && (x.lite || x)) || {}; if (l.mode === "code" || x.kind === "code") return "Lite offert" + (x.weeks ? " · " + durName(x.weeks) : ""); return "Lite " + (l.nutri ? "+ Nutrition " : "") + (l.period === "an" ? "annuel" : "mensuel") + (l.mode === "abo" ? " (abonnement)" : " (paiement d'avance)"); }
 function litePer(period) { return period === "an" ? "an" : "mois"; }
 function orderLink(settings, o) { return o.offer === "lite" ? payLinkOf(settings, "lite", o.period + "_" + o.mode + (o.nutri ? "_n" : "")) : payLinkOf(settings, o.offer, o.weeks); }

@@ -279,11 +279,14 @@ function ClubDemandes({ db, settings, onListe }) {
     const j = x.offre === "joueurs" ? nj * (clubPrice(settings, "joueur") || 0) : 0;
     return eur((base || 0) + j) + (j ? " (" + eur(base) + " + " + plural(nj, "joueur") + ")" : "");
   };
-  return html`<div className="alert gold" id="a-devis"><div><b>${plural(list.length, "demande de devis club", "demandes de devis club")}</b>
-    ${list.map((x) => html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · <b>${x.club}</b>${x.sport ? " · " + x.sport : ""}${x.joueurs ? " · " + plural(x.joueurs, "joueur") : ""} · ${CLUB_OFFRES_N[x.offre] || x.offre} → ${chiffre(x)}
+  /* un club qui a choisi la carte a déjà le lien de paiement sous les yeux : ce n'est pas la même suite
+     pour Antoine (vérifier l'encaissement dans Stripe) que pour un devis à écrire. */
+  const carte = list.some((x) => x.pay === "carte");
+  return html`<div className="alert gold" id="a-devis"><div><b>${plural(list.length, "demande de club", "demandes de club")}</b>
+    ${list.map((x) => html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · <b>${x.club}</b>${x.sport ? " · " + x.sport : ""}${x.joueurs ? " · " + plural(x.joueurs, "joueur") : ""} · ${CLUB_OFFRES_N[x.offre] || x.offre} → ${chiffre(x)} · ${x.pay === "carte" ? "paiement par carte" : "sur devis"}
       <br /><span className="muted small">${x.name} · ${x.email}${x.tel ? " · " + x.tel : ""}${x.msg ? " · « " + x.msg + " »" : ""}</span>
       · <button type="button" className="linkbtn" onClick=${() => done(x)}>Traitée</button></p>`)}
-    <p className="small">À faire : envoyer le devis, puis à l'accord ouvrir la saison ou le cycle au club et créer les accès joueurs.</p></div></div>`;
+    <p className="small">${carte ? "À faire : vérifier l'encaissement dans Stripe (la référence de la demande y est portée), émettre la facture au nom du club, puis ouvrir la saison ou le cycle et créer les accès joueurs. Une demande « sur devis » : envoyer le devis d'abord." : "À faire : envoyer le devis, puis à l'accord ouvrir la saison ou le cycle au club et créer les accès joueurs."}</p></div></div>`;
 }
 /* ---------- Tableau de bord ---------- */
 /* « À traiter » : UNE liste, et un compteur qui dit la vérité.
@@ -300,7 +303,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const active = rows.filter((r) => r.info.plan && r.info.plan.status === "active" && (r.info.lite ? r.info.liteOk : r.info.dated ? r.info.datedOk : r.info.ps && r.info.ps.phase !== "fini"));
   const alerts = rows.flatMap((r) => r.info.alerts.map((a) => ({ ...a, r })));
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
-  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings);
+  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings), clubKo = clubLiensManquants(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
   const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: () => goReglages("paiement") }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
   const tous = [
@@ -315,6 +318,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
     ...(ecarts.length ? [{ ...reg, tone: "warn", id: "prix", v: ecarts.map((e) => e.offer + e.weeks + ":" + e.enregistre + "/" + e.reference), n: plural(ecarts.length, "prix différent de la grille", "prix différents de la grille") }] : []),
     ...(liensKo.length ? [{ ...reg, tone: "warn", id: "liens", v: liensKo.map((x) => x.cle), n: plural(liensKo.length, "lien de paiement manquant", "liens de paiement manquants") }] : []),
     ...(liensX2.length ? [{ ...reg, tone: "bad", id: "liensx2", v: liensX2.map((g) => g.join(" ")), n: "Même lien de paiement pour deux formules" }] : []),
+    ...(clubKo.length ? [{ ...reg, tone: "warn", id: "liensclub", v: clubKo.map((x) => x.cle), n: plural(clubKo.length, "ligne de l'offre club sans paiement en ligne", "lignes de l'offre club sans paiement en ligne"), go: () => goReglages("club") }] : []),
   ].map((x) => ({ ...x, etat: afEtat(etats, x.cle, x.id, x.v) }));
   /* trois listes : ce qui attend, ce que tu as vu, ce que tu as géré (40_atraiter.js) */
   const aFaire = tous.filter((x) => !afRange(x.etat, x.tone)), listeVus = tous.filter((x) => x.etat === "vu" && afRange(x.etat, x.tone)), listeGeres = tous.filter((x) => x.etat === "gere");

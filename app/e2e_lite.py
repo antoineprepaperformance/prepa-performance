@@ -94,6 +94,13 @@ async def run():
         await btn(co, "J'ai confirmé mon adresse")
         ok(await has(co, "Bonjour", 8000), "coach connecté")
         await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
+        # le forfait Lite n'est plus vendu : sans abonné en cours et sans remise en vente, ses réglages
+        # n'ont plus rien à régler et la carte n'est pas affichée (30 décembre 2026)
+        ok(await co.locator("#lt-m").count() == 0 and await co.locator("#pl-lite-mois_abo").count() == 0, "forfait Lite plus en vente : ni prix ni liens de paiement dans les réglages")
+        # « lite.vente » le remet en vente : la carte revient avec ses prix et ses liens, et on teste tout son parcours
+        await co.evaluate("(() => { const B = window.__fakefs.load(); const s = B['settings/app'] || {}; B['settings/app'] = { ...s, lite: { ...(s.lite || {}), vente: true } }; window.__fakefs.save(B); })()")
+        await co.reload(); await co.wait_for_timeout(1500)
+        await btn(co, "Offres & réglages", exact=True); await co.locator("#reg-sec button", has_text="Tout").click()
         ok(await co.input_value("#lt-m") == "9.9" and await co.input_value("#lt-a") == "89", "prix Lite par défaut : 9,90 € / mois, 89 € / an")
         await co.get_by_role("radio", name="Automatique (relais installé)").click()
         for k in ["mois_abo", "an_abo", "mois_avance", "an_avance"]: await co.fill("#pl-lite-" + k, "https://buy.stripe.com/test_lite_" + k)
@@ -107,8 +114,6 @@ async def run():
             await co.fill("#lg-" + k, v)
         await shot(co, "coach_reglages_lite")
         await co.get_by_role("button", name="Enregistrer", exact=True).first.click(); await co.wait_for_timeout(500)
-        # le Lite n'est plus vendu depuis le 17 novembre 2026 : « lite.vente » le remet en vente pour tester tout son parcours
-        await co.evaluate("(() => { const B = window.__fakefs.load(); const s = B['settings/app'] || {}; B['settings/app'] = { ...s, lite: { ...(s.lite || {}), vente: true } }; window.__fakefs.save(B); })()")
         await co.reload(); await co.wait_for_timeout(1500)
         st = await db(co, "settings/app")
         ok(st and st["lite"]["mois"] == 9.9 and st["lite"]["an"] == 89 and st["lite"]["portail"].startswith("https://billing") and st["pay"]["links"].get("lite_an_avance") == "https://buy.stripe.com/test_lite_an_avance" and st["video"]["coach"] == "suivi", "réglages Lite enregistrés (prix, 4 liens, portail, vidéo)", st and [st.get("lite"), st.get("pay")])

@@ -78,7 +78,7 @@ async def run():
             ok(dans("Pour les clubs", t), "page d'accueil : la section club existe", t[:200])
             ok("590 €" in t and "149 €" in t and "25 €" in t, "les trois prix sont affichés publiquement", [x for x in ("590 €", "149 €", "25 €") if x not in t])
             ok(dans("cycles de 6 semaines", t) and dans("minuteur", t), "ce que le club achète est dit : la saison découpée en cycles, déroulable au minuteur", t[t.find("Pour les clubs"):t.find("Pour les clubs") + 500])
-            ok(dans("TVA non applicable", t) and dans("devis, virement et facture", t) and dans("article 2 bis", t),
+            ok(dans("TVA non applicable", t) and dans("payable par carte au moment de la commande ou par virement après devis", t) and dans("article 2 bis", t),
                "les conditions de la vente entre professionnels sont annoncées", t[t.find("Pour les clubs"):t.find("Pour les clubs") + 900])
             ok(dans("responsable de l'encadrement", t), "ce que le club garde à sa charge est écrit avant l'achat")
             # l'offre « premier club » : visible, bornee, et coupable d'un bouton
@@ -109,8 +109,10 @@ async def run():
             d = dem[0]["v"] if dem else {}
             ok(d.get("club") == "US Test Rugby" and d.get("joueurs") == 28 and d.get("offre") == "joueurs" and d.get("email") == "paul@ustestrugby.fr" and d.get("done") is False,
                "la demande contient ce que le club a écrit, et rien d'autre", d)
-            ok(sorted(d.keys()) == sorted(["at", "club", "sport", "joueurs", "name", "email", "tel", "offre", "msg", "done"]),
+            ok(sorted(d.keys()) == sorted(["at", "club", "sport", "joueurs", "name", "email", "tel", "offre", "msg", "pay", "done"]),
                "aucun champ en trop : pas de donnée de joueur, pas de champ technique", sorted(d.keys()))
+            ok(d.get("pay") == "devis" and not dans("Payer", m),
+               "sans lien de paiement collé, le club reste sur le devis : aucun bouton de paiement promis", [d.get("pay"), m[:200]])
             await pub.screenshot(path=f"{OUT}/02_devis_envoye.png", full_page=True)
 
             # le recapitulatif telecharge : ce que le club garde pour son bureau
@@ -140,6 +142,61 @@ async def run():
             ok(all(v != "accepte" for v in essais.values()), "règles : champ en trop, offre inconnue, effectif absurde, demande déjà traitée, message énorme, identifiant invalide et lecture publique — tout est refusé", essais)
             apres = await pub.evaluate("() => Object.keys(window.__fakefs.load()).filter((k) => k.indexOf('demandes_club/') === 0).length")
             ok(apres == 1, "aucun document forgé n'est entré dans la base", apres)
+
+            # ---------- payer par carte : le trou signale par Antoine le 30 decembre 2026 ----------
+            # Un club voyait les prix, remplissait le formulaire... et attendait un devis : aucune facon de
+            # payer. Les liens Stripe de l'offre club comblent ce trou, sans rien promettre tant qu'ils
+            # ne sont pas colles.
+            ctl = await pub.evaluate("""() => { const u = "https://buy.stripe.com/", L = (o) => ({ pay: { links: o } });
+              const tout = L({ club_saison: u + "s", club_cycle: u + "c", club_joueur: u + "j" });
+              return { vide: clubPayable(null, "saison", 0), saisonSeule: !!clubPayable(L({ club_saison: u + "s" }), "saison", 0),
+                joueursSansLien: clubPayable(L({ club_saison: u + "s" }), "joueurs", 20),
+                joueursAvecLiens: (clubPayable(tout, "joueurs", 20) || []).length,
+                totalSaison: clubTotal(null, "saison", 0), totalCycle: clubTotal(null, "cycle", 0),
+                totalJoueurs: clubTotal(null, "joueurs", 20), totalPlancher: clubTotal(null, "joueurs", 3),
+                manqueRien: clubLiensManquants(tout).length, manquePartiel: clubLiensManquants(L({ club_saison: u + "s" })).map((x) => x.cle),
+                manqueAucun: clubLiensManquants(null).length, manqueOffreCoupee: clubLiensManquants({ club: { on: false }, pay: { links: { club_saison: u + "s" } } }).length,
+                ref: clubStripeUrl(u + "s", "cabc123", "paul@ustestrugby.fr") }; }""")
+            ok(ctl["vide"] is None and ctl["saisonSeule"] is True, "sans lien, rien n'est payable ; avec le lien de la saison, la saison l'est", ctl)
+            ok(ctl["joueursSansLien"] is None and ctl["joueursAvecLiens"] == 2,
+               "saison + accès joueurs : payable seulement si les deux lignes ont leur lien, et en deux paiements", ctl)
+            ok(ctl["totalSaison"] == 590 and ctl["totalCycle"] == 149 and ctl["totalJoueurs"] == 590 + 20 * 25,
+               "le montant d'une demande suit la grille : 590 €, 149 €, et 590 € + 20 joueurs", ctl)
+            ok(ctl["totalPlancher"] == 590 + 15 * 25, "sous le minimum de 15 joueurs, l'accès joueurs est compté au minimum", ctl["totalPlancher"])
+            ok(ctl["manqueRien"] == 0 and ctl["manqueAucun"] == 0 and ctl["manqueOffreCoupee"] == 0 and sorted(ctl["manquePartiel"]) == ["club_cycle", "club_joueur"],
+               "contrôle : un trou partiel est signalé, mais ni l'offre sur devis seul ni l'offre coupée", ctl)
+            ok("client_reference_id=club__cabc123" in ctl["ref"] and "prefilled_email=paul" in ctl["ref"],
+               "le paiement porte la référence de la demande : Antoine le retrouve dans Stripe", ctl["ref"])
+
+            await pub.evaluate("""() => { const B = window.__fakefs.load(); const u = "https://buy.stripe.com/";
+              B["settings/app"] = { ...(B["settings/app"] || {}), pay: { mode: "manuel", links: { club_saison: u + "test_club_saison", club_cycle: u + "test_club_cycle", club_joueur: u + "test_club_joueur" } } };
+              window.__fakefs.save(B); }""")
+            await pub.reload(); await pub.wait_for_timeout(2500)
+            t2 = esp(await pub.inner_text("body"))
+            ok(dans("Demander un devis ou payer en ligne", t2), "les liens collés, la page d'accueil propose aussi de payer en ligne", t2[t2.find("Pour les clubs"):t2.find("Pour les clubs") + 1500])
+            await pub.locator("#clubs").get_by_role("button", name="Demander un devis ou payer en ligne").click(); await pub.wait_for_timeout(600)
+            await pub.fill("#cd-c", "AS Test Hand")
+            await pub.fill("#cd-n", "Marie Entraîneuse")
+            await pub.fill("#cd-e", "marie@astesthand.fr")
+            await pub.fill("#cd-j", "18")
+            await pub.locator(".modal").get_by_role("radio", name="Saison + accès joueurs").click(); await pub.wait_for_timeout(300)
+            f2 = esp(await pub.locator(".modal").inner_text())
+            ok(dans("Comment tu veux payer", f2) and dans("1 040 €", f2),
+               "le formulaire annonce le montant exact de ce qui est choisi (590 € + 18 joueurs)", f2[-500:])
+            await pub.locator(".modal").get_by_role("button", name="Envoyer et payer").click(); await pub.wait_for_timeout(900)
+            m2 = esp(await pub.locator(".modal").inner_text())
+            ok(dans("Deux paiements", m2) and dans("Payer la saison complète", m2) and dans("Payer les accès joueurs", m2),
+               "la confirmation affiche les deux paiements, dans l'ordre, avec leur montant", m2[:600])
+            ok(dans("indique 18 accès", m2), "l'accès joueurs se paie à l'unité : le nombre à saisir est rappelé", m2[:800])
+            dem2 = await pub.evaluate("""() => Object.entries(window.__fakefs.load()).filter(([k]) => k.indexOf("demandes_club/") === 0)
+              .map(([k, v]) => ({ id: k.split("/")[1], ...v })).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0]""")
+            ok(dem2 and dem2.get("pay") == "carte" and dem2.get("club") == "AS Test Hand",
+               "la demande dit qu'il paie par carte : Antoine sait quoi vérifier dans Stripe", dem2)
+            lien = await pub.locator(".modal").get_by_role("link", name="Payer la saison complète — 590 €").first.get_attribute("href")
+            ok("test_club_saison" in (lien or "") and ("club__" + (dem2 or {}).get("id", "x")) in (lien or ""),
+               "le bouton mène au bon lien Stripe, avec la référence de cette demande", lien)
+            await pub.screenshot(path=f"{OUT}/04_club_paiement.png", full_page=True)
+            await pub.keyboard.press("Escape"); await pub.wait_for_timeout(400)
 
             # ---------- les conditions de vente et la confidentialite ----------
             await pub.locator(".modal").get_by_role("button", name="Fermer").first.click() if await pub.locator(".modal").get_by_role("button", name="Fermer").count() else await pub.keyboard.press("Escape")
@@ -196,14 +253,23 @@ async def run():
                 await co.get_by_role("button", name="Offres & réglages", exact=True).click(); await co.locator("#reg-sec button", has_text="Tout").click(); await co.wait_for_timeout(900)
                 v = [await co.input_value("#cb-s"), await co.input_value("#cb-c"), await co.input_value("#cb-j"), await co.input_value("#cb-mj")]
                 ok(v == ["590", "149", "25", "15"], "réglages du coach : la carte « Offre club » affiche la grille par défaut", v)
+                # les trois liens de paiement du club, avec le montant exact à créer dans Stripe sous chaque case
+                liens = {k: await co.locator("#pl-club-" + k).count() for k in ("saison", "cycle", "joueur")}
+                cartecl = esp(await co.locator(".card", has_text="Le club remplit toujours le formulaire").first.inner_text())
+                ok(all(liens.values()) and dans("590 €", cartecl) and dans("149 €", cartecl) and dans("25 €", cartecl),
+                   "réglages du coach : un lien de paiement par ligne de l'offre club, au prix de sa grille", [liens, cartecl[:300]])
                 await co.get_by_role("button", name="Tableau de bord", exact=True).click(); await co.wait_for_timeout(1200)
                 tb = esp(await co.inner_text("body"))
                 ok(dans("US Test Rugby", tb) and dans("1 290 €", tb.replace(" ", " ").replace(" ", " ")),
                    "tableau de bord : la demande apparaît avec son chiffrage (590 € + 28 joueurs × 25 €)", tb[:400])
-                await co.get_by_role("button", name="Traitée").first.click(); await co.wait_for_timeout(900)
+                # chaque demande dit comment le club veut payer : ce n'est pas la même suite pour Antoine
+                ok(dans("sur devis", tb) and dans("paiement par carte", tb) and dans("vérifier l'encaissement dans Stripe", tb),
+                   "tableau de bord : le moyen de paiement de chaque demande, et ce qu'il reste à faire", tb[tb.find("demandes de club"):tb.find("demandes de club") + 700])
+                await co.screenshot(path=f"{OUT}/05_coach_demande.png", full_page=True)
+                for _ in range(2):
+                    await co.get_by_role("button", name="Traitée").first.click(); await co.wait_for_timeout(900)
                 tb2 = esp(await co.inner_text("body"))
-                ok(not dans("US Test Rugby", tb2), "une demande marquée traitée disparaît du tableau de bord", tb2[:200])
-                await co.screenshot(path=f"{OUT}/04_coach_demande.png", full_page=True)
+                ok(not dans("US Test Rugby", tb2) and not dans("AS Test Hand", tb2), "les demandes marquées traitées disparaissent du tableau de bord", tb2[:200])
 
             ok(not errs, "aucune erreur dans la console", errs)
             print(f"\n{res['ok']} OK, {res['ko']} échecs" + (f", {res['skip']} ignorés" if res["skip"] else ""))

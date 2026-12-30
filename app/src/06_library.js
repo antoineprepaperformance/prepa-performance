@@ -257,6 +257,12 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
   const legInit = () => ({ ...legalInfo({}), ...(s0.legal || {}) });
   const liteInit = () => ({ on: true, mois: LITE.prix.mois, an: LITE.prix.an, nmois: (LITE.prixN || {}).mois, nan: (LITE.prixN || {}).an, portail: "", ...(s0.lite || {}) });
   const [lite, setLite] = useState(liteInit);
+  /* Forfait Lite : plus vendu depuis le 17 novembre 2026. Ses réglages n'ont plus qu'une raison d'être
+     affichés — un abonné encore en cours, dont le prix et le portail doivent rester justes. Sans abonné,
+     la carte n'a plus rien à régler et s'en va : une offre morte dans les réglages se relit comme une
+     offre vivante, et c'est ainsi qu'on finit par coller un lien de paiement qui ne servira jamais. */
+  const liteVendu = liteOn(settings);
+  const liteEncours = (rows || []).some((r) => !r.demo && r.plan && r.plan.offer === "lite" && (r.info ? r.info.liteOk : r.plan.status === "active"));
   /* offre club : prix par saison, par cycle et par joueur ; vente entre professionnels, sur devis */
   const clubInit = () => ({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(s0.club || {}) });
   const [club, setClub] = useState(clubInit);
@@ -324,7 +330,9 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
           ${m.length ? html`<b>${plural(m.length, "lien de paiement manquant", "liens de paiement manquants")}</b>
             <p>Ces formules n'ont pas de lien Stripe : le client qui les choisit lit « Antoine te contacte pour le paiement » au lieu de payer en ligne.</p>
             <details><summary className="small">Voir la liste</summary><ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul></details>` : null}
-          ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à aucune formule en vente (restes d'une grille précédente) : " + orf.join(", ")}.</p>` : null}
+          ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à rien de vendable (restes d'une grille précédente, ou du forfait Lite qui n'est plus proposé) : " + orf.join(", ")}.</p>
+            <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setPay((o) => ({ ...o, links: Object.fromEntries(Object.entries(o.links || {}).filter(([k]) => !orf.includes(k))) }))}>${plural(orf.length, "Retirer ce lien", "Retirer ces liens")}</${Btn}></div>
+            <p className="muted small">Le bouton vide seulement les cases : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Les paiements déjà encaissés par ces liens ne bougent pas, et tes clients en cours gardent leur accès.</p>` : null}
         </div></div>` : null; })()}
         <${Field} label="Activation après paiement"><${Seg} options=${[{ v: "manuel", n: "Je confirme moi-même" }, ...(window.IS_SITE ? [{ v: "auto", n: "Automatique (relais installé)" }] : [])]} value=${pay.mode} onChange=${(v) => setPay({ ...pay, mode: v })} /></${Field}>
         <p className="muted small">${pay.mode === "auto" ? "Le relais de paiement confirme chaque paiement Stripe et le site active l'accès tout seul, en quelques secondes." : "Chaque commande apparaît dans « À traiter » : vérifie le paiement dans Stripe puis clique sur « Paiement reçu · activer »."}</p>
@@ -347,7 +355,7 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
         <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
       <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
         <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
-    <${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026 : ces réglages servent seulement aux abonnés en cours. En autonomie : programmes, séances terrain, flash et récup, santé au quotidien, sans réponse aux bilans, sans correction vidéo par toi et sans coach IA. Lite + Nutrition ajoute l'objectif nutrition, le journal, les plats types, le scan et les recettes.">
+    ${liteVendu ? html`<${Card} title="Forfait Lite (remis en vente)" sub="Le réglage « lite.vente » a remis le forfait à l'inscription : ses prix et ses liens de paiement servent de nouveau. Pense aux conditions de vente (articles 3 et 7 bis) avant de le laisser ainsi.">
       <div className="form">
         <${Field} label="Proposé à l'inscription"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${lite.on !== false} onChange=${(v) => setLite({ ...lite, on: v })} /></${Field}>
         <div className="row2"><${Field} label="Prix mensuel (€)" id="lt-m"><input id="lt-m" inputMode="decimal" value=${lite.mois} onChange=${(e) => setLite({ ...lite, mois: e.target.value })} /></${Field}>
@@ -360,7 +368,16 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
         <p className="muted small">Abonnement : dans Stripe, crée un produit « Lite » avec un prix récurrent (mensuel et annuel) puis un lien de paiement pour chacun. Paiement d'avance : un prix unique. Même redirection après paiement que ci-dessus.</p>
         <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : le client y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
         ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
-      </div></${Card}>
+      </div></${Card}>` : liteEncours ? html`<${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026. Il ne se vend plus et ne se propose plus nulle part : ces réglages ne servent qu'à tes abonnés en cours, pour que leur prix et leur portail restent justes jusqu'à la fin de leur accès. Cette carte disparaîtra avec ton dernier abonné.">
+      <div className="form">
+        <div className="row2"><${Field} label="Prix mensuel (€)" id="lt-m"><input id="lt-m" inputMode="decimal" value=${lite.mois} onChange=${(e) => setLite({ ...lite, mois: e.target.value })} /></${Field}>
+          <${Field} label="Prix annuel (€)" id="lt-a"><input id="lt-a" inputMode="decimal" value=${lite.an} onChange=${(e) => setLite({ ...lite, an: e.target.value })} /></${Field}></div>
+        <div className="row2"><${Field} label="Lite + Nutrition, mensuel (€)" id="lt-nm"><input id="lt-nm" inputMode="decimal" value=${lite.nmois} onChange=${(e) => setLite({ ...lite, nmois: e.target.value })} /></${Field}>
+          <${Field} label="Lite + Nutrition, annuel (€)" id="lt-na"><input id="lt-na" inputMode="decimal" value=${lite.nan} onChange=${(e) => setLite({ ...lite, nan: e.target.value })} /></${Field}></div>
+        <p className="muted small">Ces prix sont ceux des abonnements en cours : les changer change ce que tes abonnés Lite lisent dans « Mes commandes ». Laisse-les tels quels, sauf erreur manifeste.</p>
+        <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : l'abonné y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
+        ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
+      </div></${Card}>` : null}
     </div>
     <div className="reg-s" data-reg="legal" hidden=${cache("legal")}>
     <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
@@ -383,7 +400,7 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
       </div></${Card}>
     </div>
     <div className="reg-s" data-reg="club" hidden=${cache("club")}>
-    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
+    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, facture, sans abonnement, payée par carte ou par virement (article 2 bis de tes conditions de vente). Les demandes arrivent sur ton tableau de bord.">
       <div className="form">
         <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
         <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
@@ -392,6 +409,15 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
           <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
         <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
         <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
+      </div></${Card}>
+    <${Card} title="Paiement des clubs" sub="Le club remplit toujours le formulaire — tu as besoin de son nom et de son contact pour la facture — puis il paie par carte tout de suite, ou attend ton devis et paie par virement. Sans lien collé ici, c'est le devis seul, comme avant.">
+      <div className="form">
+        ${(() => { const m = clubLiensManquants(settings); return m.length ? html`<div className="alert warn"><div><b>${plural(m.length, "ligne de l'offre club sans lien de paiement", "lignes de l'offre club sans lien de paiement")}</b>
+          <p>${"Un club qui demande cette ligne ne peut pas payer par carte alors que les autres se paient tout de suite : " + m.map((x) => x.n).join(", ") + "."}</p></div></div>` : null; })()}
+        <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th><th>Lien de paiement</th></tr></thead>
+          <tbody>${CLUB_LIGNES.map((x) => html`<tr key=${x.k}><th>${x.n}</th><td data-l="Lien de paiement"><input id=${"pl-club-" + x.k} aria-label=${"Lien " + x.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["club_" + x.k] || ""} onChange=${(e) => setLink("club_" + x.k, e.target.value)} /><small className=${(pay.links || {})["club_" + x.k] ? "ok-t" : ""}>${((pay.links || {})["club_" + x.k] ? "✓ " : "") + eur2(num(club[x.k]) || clubPrice(settings, x.k))}</small></td></tr>`)}</tbody></table></div>
+        <p className="muted small">Dans Stripe, un lien de paiement par ligne, au prix de la grille ci-dessus. Pour l'accès joueurs, coche « Les clients peuvent ajuster la quantité » : une unité = un joueur pour la saison, et le club saisit son effectif. Dans « Après le paiement », la même redirection que pour les formules. Un club qui prend la saison + les accès joueurs paie en deux fois, dans l'ordre affiché sur sa page de confirmation.</p>
+        <p className="muted small">Le paiement par carte n'ouvre rien tout seul : la demande reste dans « À traiter » avec la mention du paiement, tu vérifies l'encaissement dans Stripe, tu émets la facture au nom du club, puis tu ouvres sa saison dans l'onglet Équipe. C'est voulu — la date de début et le calendrier du club se règlent avec lui.</p>
       </div></${Card}>
     </div>
     <div className="reg-s" data-reg="suivi" hidden=${cache("suivi")}>

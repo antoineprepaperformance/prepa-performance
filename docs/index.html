@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Antoine Prépa Performance">
 <meta property="og:description" content="Programmes de préparation physique en ligne par Antoine Limousi, préparateur physique à Bordeaux : perte de poids, muscle, force, vitesse, sports collectifs, course, retour de blessure. Séances guidées, bilans et suivi chaque semaine.">
-<meta name="app-build" content="b05f164f1d">
+<meta name="app-build" content="44a45539c5">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1487,7 +1487,7 @@ service cloud.firestore {
     // Aucune donnee de joueur ici : seulement le club, son sport, son effectif et la personne a contacter.
     match /demandes_club/{cid} {
       allow create: if cid.matches('^c[a-z0-9]{6,20}$')
-        && request.resource.data.keys().hasOnly(['at', 'club', 'sport', 'joueurs', 'name', 'email', 'tel', 'offre', 'msg', 'done'])
+        && request.resource.data.keys().hasOnly(['at', 'club', 'sport', 'joueurs', 'name', 'email', 'tel', 'offre', 'msg', 'pay', 'done'])
         && request.resource.data.club is string && request.resource.data.club.size() >= 2 && request.resource.data.club.size() <= 100
         && request.resource.data.sport is string && request.resource.data.sport.size() <= 40
         && request.resource.data.joueurs is int && request.resource.data.joueurs >= 0 && request.resource.data.joueurs <= 200
@@ -1495,6 +1495,7 @@ service cloud.firestore {
         && request.resource.data.email is string && request.resource.data.email.size() <= 200 && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
         && request.resource.data.tel is string && request.resource.data.tel.size() <= 30
         && request.resource.data.offre in ['saison', 'cycle', 'joueurs']
+        && (!('pay' in request.resource.data) || request.resource.data.pay in ['carte', 'devis'])
         && request.resource.data.msg is string && request.resource.data.msg.size() <= 800
         && request.resource.data.at is string && request.resource.data.at.size() <= 40 && request.resource.data.done == false;
       allow read, update, delete: if isCoach();
@@ -4326,11 +4327,14 @@ function ClubDemandes({ db, settings, onListe }) {
     const j = x.offre === "joueurs" ? nj * (clubPrice(settings, "joueur") || 0) : 0;
     return eur((base || 0) + j) + (j ? " (" + eur(base) + " + " + plural(nj, "joueur") + ")" : "");
   };
-  return html`<div className="alert gold" id="a-devis"><div><b>${plural(list.length, "demande de devis club", "demandes de devis club")}</b>
-    ${list.map((x) => html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · <b>${x.club}</b>${x.sport ? " · " + x.sport : ""}${x.joueurs ? " · " + plural(x.joueurs, "joueur") : ""} · ${CLUB_OFFRES_N[x.offre] || x.offre} → ${chiffre(x)}
+  /* un club qui a choisi la carte a déjà le lien de paiement sous les yeux : ce n'est pas la même suite
+     pour Antoine (vérifier l'encaissement dans Stripe) que pour un devis à écrire. */
+  const carte = list.some((x) => x.pay === "carte");
+  return html`<div className="alert gold" id="a-devis"><div><b>${plural(list.length, "demande de club", "demandes de club")}</b>
+    ${list.map((x) => html`<p key=${x.id}>${new Date(x.at).toLocaleString("fr-FR")} · <b>${x.club}</b>${x.sport ? " · " + x.sport : ""}${x.joueurs ? " · " + plural(x.joueurs, "joueur") : ""} · ${CLUB_OFFRES_N[x.offre] || x.offre} → ${chiffre(x)} · ${x.pay === "carte" ? "paiement par carte" : "sur devis"}
       <br /><span className="muted small">${x.name} · ${x.email}${x.tel ? " · " + x.tel : ""}${x.msg ? " · « " + x.msg + " »" : ""}</span>
       · <button type="button" className="linkbtn" onClick=${() => done(x)}>Traitée</button></p>`)}
-    <p className="small">À faire : envoyer le devis, puis à l'accord ouvrir la saison ou le cycle au club et créer les accès joueurs.</p></div></div>`;
+    <p className="small">${carte ? "À faire : vérifier l'encaissement dans Stripe (la référence de la demande y est portée), émettre la facture au nom du club, puis ouvrir la saison ou le cycle et créer les accès joueurs. Une demande « sur devis » : envoyer le devis d'abord." : "À faire : envoyer le devis, puis à l'accord ouvrir la saison ou le cycle au club et créer les accès joueurs."}</p></div></div>`;
 }
 /* ---------- Tableau de bord ---------- */
 /* « À traiter » : UNE liste, et un compteur qui dit la vérité.
@@ -4347,7 +4351,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
   const active = rows.filter((r) => r.info.plan && r.info.plan.status === "active" && (r.info.lite ? r.info.liteOk : r.info.dated ? r.info.datedOk : r.info.ps && r.info.ps.phase !== "fini"));
   const alerts = rows.flatMap((r) => r.info.alerts.map((a) => ({ ...a, r })));
   const order = { bad: 0, warn: 1, gold: 2, muted: 3 };
-  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings);
+  const ecarts = tarifEcarts(settings), liensKo = payLiensManquants(settings), liensX2 = payLiensDoublons(settings), clubKo = clubLiensManquants(settings);
   const saute = (id) => { try { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} };
   const reg = { qui: "Offres & réglages", cle: "_reglages", sous: "", at: null, go: () => goReglages("paiement") }, site = { qui: "Depuis le site", cle: "_site", sous: "", at: null };
   const tous = [
@@ -4362,6 +4366,7 @@ function Dashboard({ rows, demoOn, realCount, setShowDemo, openClient, onAdd, on
     ...(ecarts.length ? [{ ...reg, tone: "warn", id: "prix", v: ecarts.map((e) => e.offer + e.weeks + ":" + e.enregistre + "/" + e.reference), n: plural(ecarts.length, "prix différent de la grille", "prix différents de la grille") }] : []),
     ...(liensKo.length ? [{ ...reg, tone: "warn", id: "liens", v: liensKo.map((x) => x.cle), n: plural(liensKo.length, "lien de paiement manquant", "liens de paiement manquants") }] : []),
     ...(liensX2.length ? [{ ...reg, tone: "bad", id: "liensx2", v: liensX2.map((g) => g.join(" ")), n: "Même lien de paiement pour deux formules" }] : []),
+    ...(clubKo.length ? [{ ...reg, tone: "warn", id: "liensclub", v: clubKo.map((x) => x.cle), n: plural(clubKo.length, "ligne de l'offre club sans paiement en ligne", "lignes de l'offre club sans paiement en ligne"), go: () => goReglages("club") }] : []),
   ].map((x) => ({ ...x, etat: afEtat(etats, x.cle, x.id, x.v) }));
   /* trois listes : ce qui attend, ce que tu as vu, ce que tu as géré (40_atraiter.js) */
   const aFaire = tous.filter((x) => !afRange(x.etat, x.tone)), listeVus = tous.filter((x) => x.etat === "vu" && afRange(x.etat, x.tone)), listeGeres = tous.filter((x) => x.etat === "gere");
@@ -5338,6 +5343,12 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
   const legInit = () => ({ ...legalInfo({}), ...(s0.legal || {}) });
   const liteInit = () => ({ on: true, mois: LITE.prix.mois, an: LITE.prix.an, nmois: (LITE.prixN || {}).mois, nan: (LITE.prixN || {}).an, portail: "", ...(s0.lite || {}) });
   const [lite, setLite] = useState(liteInit);
+  /* Forfait Lite : plus vendu depuis le 17 novembre 2026. Ses réglages n'ont plus qu'une raison d'être
+     affichés — un abonné encore en cours, dont le prix et le portail doivent rester justes. Sans abonné,
+     la carte n'a plus rien à régler et s'en va : une offre morte dans les réglages se relit comme une
+     offre vivante, et c'est ainsi qu'on finit par coller un lien de paiement qui ne servira jamais. */
+  const liteVendu = liteOn(settings);
+  const liteEncours = (rows || []).some((r) => !r.demo && r.plan && r.plan.offer === "lite" && (r.info ? r.info.liteOk : r.plan.status === "active"));
   /* offre club : prix par saison, par cycle et par joueur ; vente entre professionnels, sur devis */
   const clubInit = () => ({ on: true, saison: clubPrice(null, "saison"), cycle: clubPrice(null, "cycle"), joueur: clubPrice(null, "joueur"), minJ: clubMinJ(null), pionnier: true, ...(s0.club || {}) });
   const [club, setClub] = useState(clubInit);
@@ -5405,7 +5416,9 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
           ${m.length ? html`<b>${plural(m.length, "lien de paiement manquant", "liens de paiement manquants")}</b>
             <p>Ces formules n'ont pas de lien Stripe : le client qui les choisit lit « Antoine te contacte pour le paiement » au lieu de payer en ligne.</p>
             <details><summary className="small">Voir la liste</summary><ul className="small">${m.map((x) => html`<li key=${x.cle}>${x.n + " · " + x.dur + (x.prix ? " (" + eur2(x.prix) + ")" : "") + " — champ « " + x.cle + " »"}</li>`)}</ul></details>` : null}
-          ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à aucune formule en vente (restes d'une grille précédente) : " + orf.join(", ")}.</p>` : null}
+          ${orf.length ? html`<p className="small">${plural(orf.length, "lien ne correspond", "liens ne correspondent") + " plus à rien de vendable (restes d'une grille précédente, ou du forfait Lite qui n'est plus proposé) : " + orf.join(", ")}.</p>
+            <div className="btnrow"><${Btn} small kind="ghost" onClick=${() => setPay((o) => ({ ...o, links: Object.fromEntries(Object.entries(o.links || {}).filter(([k]) => !orf.includes(k))) }))}>${plural(orf.length, "Retirer ce lien", "Retirer ces liens")}</${Btn}></div>
+            <p className="muted small">Le bouton vide seulement les cases : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Les paiements déjà encaissés par ces liens ne bougent pas, et tes clients en cours gardent leur accès.</p>` : null}
         </div></div>` : null; })()}
         <${Field} label="Activation après paiement"><${Seg} options=${[{ v: "manuel", n: "Je confirme moi-même" }, ...(window.IS_SITE ? [{ v: "auto", n: "Automatique (relais installé)" }] : [])]} value=${pay.mode} onChange=${(v) => setPay({ ...pay, mode: v })} /></${Field}>
         <p className="muted small">${pay.mode === "auto" ? "Le relais de paiement confirme chaque paiement Stripe et le site active l'accès tout seul, en quelques secondes." : "Chaque commande apparaît dans « À traiter » : vérifie le paiement dans Stripe puis clique sur « Paiement reçu · activer »."}</p>
@@ -5428,7 +5441,7 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
         <p className="muted small">Le bouton remplit seulement le tableau : rien n'est enregistré tant que tu n'as pas cliqué sur Enregistrer. Si un prix change, refais aussi son lien Stripe : un lien garde le montant avec lequel il a été créé.</p></div></div>` : null; })()}
       <div className="row2"><${Field} label="Formule Sur mesure"><${Seg} options=${[{ v: true, n: "Ouverte aux commandes" }, { v: false, n: "Complète" }]} value=${smS.on !== false} onChange=${(v) => setSmS({ ...smS, on: v })} /></${Field}>
         <${Field} label="Places Sur mesure" id="sm-places" hint="Affiché sur la page d'accueil ; passe en « Complète » quand toutes les places sont prises."><input id="sm-places" inputMode="numeric" value=${smS.places} onChange=${(e) => setSmS({ ...smS, places: e.target.value.replace(/[^\d]/g, "").slice(0, 2) })} /></${Field}></div></${Card}>
-    <${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026 : ces réglages servent seulement aux abonnés en cours. En autonomie : programmes, séances terrain, flash et récup, santé au quotidien, sans réponse aux bilans, sans correction vidéo par toi et sans coach IA. Lite + Nutrition ajoute l'objectif nutrition, le journal, les plats types, le scan et les recettes.">
+    ${liteVendu ? html`<${Card} title="Forfait Lite (remis en vente)" sub="Le réglage « lite.vente » a remis le forfait à l'inscription : ses prix et ses liens de paiement servent de nouveau. Pense aux conditions de vente (articles 3 et 7 bis) avant de le laisser ainsi.">
       <div className="form">
         <${Field} label="Proposé à l'inscription"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${lite.on !== false} onChange=${(v) => setLite({ ...lite, on: v })} /></${Field}>
         <div className="row2"><${Field} label="Prix mensuel (€)" id="lt-m"><input id="lt-m" inputMode="decimal" value=${lite.mois} onChange=${(e) => setLite({ ...lite, mois: e.target.value })} /></${Field}>
@@ -5441,7 +5454,16 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
         <p className="muted small">Abonnement : dans Stripe, crée un produit « Lite » avec un prix récurrent (mensuel et annuel) puis un lien de paiement pour chacun. Paiement d'avance : un prix unique. Même redirection après paiement que ci-dessus.</p>
         <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : le client y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
         ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
-      </div></${Card}>
+      </div></${Card}>` : liteEncours ? html`<${Card} title="Forfait Lite (plus en vente)" sub="Remplacé par la formule Autonomie le 17 novembre 2026. Il ne se vend plus et ne se propose plus nulle part : ces réglages ne servent qu'à tes abonnés en cours, pour que leur prix et leur portail restent justes jusqu'à la fin de leur accès. Cette carte disparaîtra avec ton dernier abonné.">
+      <div className="form">
+        <div className="row2"><${Field} label="Prix mensuel (€)" id="lt-m"><input id="lt-m" inputMode="decimal" value=${lite.mois} onChange=${(e) => setLite({ ...lite, mois: e.target.value })} /></${Field}>
+          <${Field} label="Prix annuel (€)" id="lt-a"><input id="lt-a" inputMode="decimal" value=${lite.an} onChange=${(e) => setLite({ ...lite, an: e.target.value })} /></${Field}></div>
+        <div className="row2"><${Field} label="Lite + Nutrition, mensuel (€)" id="lt-nm"><input id="lt-nm" inputMode="decimal" value=${lite.nmois} onChange=${(e) => setLite({ ...lite, nmois: e.target.value })} /></${Field}>
+          <${Field} label="Lite + Nutrition, annuel (€)" id="lt-na"><input id="lt-na" inputMode="decimal" value=${lite.nan} onChange=${(e) => setLite({ ...lite, nan: e.target.value })} /></${Field}></div>
+        <p className="muted small">Ces prix sont ceux des abonnements en cours : les changer change ce que tes abonnés Lite lisent dans « Mes commandes ». Laisse-les tels quels, sauf erreur manifeste.</p>
+        <${Field} label="Portail client Stripe (facultatif)" id="lt-portail" hint="Lien de connexion du portail client Stripe : l'abonné y gère sa carte et ses factures."><input id="lt-portail" value=${lite.portail || ""} placeholder="https://billing.stripe.com/p/login/…" onChange=${(e) => setLite({ ...lite, portail: e.target.value })} /></${Field}>
+        ${badUrl ? html`<p className="small warn-t">Une adresse doit commencer par https://</p>` : null}
+      </div></${Card}>` : null}
     </div>
     <div className="reg-s" data-reg="legal" hidden=${cache("legal")}>
     <${Card} title="Tes coordonnées" sub="Ton téléphone et ton e-mail ne sont pas montrés en contact : tes clients t'écrivent dans la messagerie. Ils servent de coordonnées par défaut dans tes mentions légales (obligatoires). Ton Instagram s'affiche sur la page d'accueil."><div className="form">
@@ -5464,7 +5486,7 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
       </div></${Card}>
     </div>
     <div className="reg-s" data-reg="club" hidden=${cache("club")}>
-    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, virement, facture, sans abonnement (article 2 bis de tes conditions de vente). Les demandes de devis arrivent sur ton tableau de bord.">
+    <${Card} title="Offre club" sub="La programmation d'une saison d'équipe vendue à un club, par saison ou par cycle. Vente entre professionnels : devis, facture, sans abonnement, payée par carte ou par virement (article 2 bis de tes conditions de vente). Les demandes arrivent sur ton tableau de bord.">
       <div className="form">
         <${Field} label="Affichée sur la page d'accueil"><${Seg} options=${[{ v: true, n: "Oui" }, { v: false, n: "Non" }]} value=${club.on !== false} onChange=${(v) => setClub({ ...club, on: v })} /></${Field}>
         <div className="row2"><${Field} label="La saison complète (€)" id="cb-s"><input id="cb-s" inputMode="decimal" value=${club.saison} onChange=${(e) => setClub({ ...club, saison: e.target.value })} /></${Field}>
@@ -5473,6 +5495,15 @@ function SettingsView({ settings, db, dl, rows, onPreview, sec0, onSec, garde })
           <${Field} label="Minimum de joueurs" id="cb-mj"><input id="cb-mj" inputMode="numeric" value=${club.minJ} onChange=${(e) => setClub({ ...club, minJ: e.target.value })} /></${Field}></div>
         <${Field} label="Offre « premier club »" hint=${(CLUB.pionnier || {}).titre || ""}><${Seg} options=${[{ v: true, n: "Affichée" }, { v: false, n: "Retirée" }]} value=${club.pionnier !== false} onChange=${(v) => setClub({ ...club, pionnier: v })} /></${Field}>
         <p className="muted small">Repères du marché (novembre 2026) : une saison de préparation physique vendue en PDF à un club amateur, 100 € ; une plateforme de suivi de charge pour club amateur, 79 €/mois sans programmation ; les plateformes par équipe à l'étranger, environ 28 € par athlète et par an ; une heure de préparateur physique indépendant, 60 à 150 €. Presque tout se fait sur devis dans ce marché : afficher ton prix est un avantage.</p>
+      </div></${Card}>
+    <${Card} title="Paiement des clubs" sub="Le club remplit toujours le formulaire — tu as besoin de son nom et de son contact pour la facture — puis il paie par carte tout de suite, ou attend ton devis et paie par virement. Sans lien collé ici, c'est le devis seul, comme avant.">
+      <div className="form">
+        ${(() => { const m = clubLiensManquants(settings); return m.length ? html`<div className="alert warn"><div><b>${plural(m.length, "ligne de l'offre club sans lien de paiement", "lignes de l'offre club sans lien de paiement")}</b>
+          <p>${"Un club qui demande cette ligne ne peut pas payer par carte alors que les autres se paient tout de suite : " + m.map((x) => x.n).join(", ") + "."}</p></div></div>` : null; })()}
+        <div className="tscroll"><table className="ptable linktable"><thead><tr><th>Lien Stripe</th><th>Lien de paiement</th></tr></thead>
+          <tbody>${CLUB_LIGNES.map((x) => html`<tr key=${x.k}><th>${x.n}</th><td data-l="Lien de paiement"><input id=${"pl-club-" + x.k} aria-label=${"Lien " + x.n} placeholder="https://buy.stripe.com/…" value=${(pay.links || {})["club_" + x.k] || ""} onChange=${(e) => setLink("club_" + x.k, e.target.value)} /><small className=${(pay.links || {})["club_" + x.k] ? "ok-t" : ""}>${((pay.links || {})["club_" + x.k] ? "✓ " : "") + eur2(num(club[x.k]) || clubPrice(settings, x.k))}</small></td></tr>`)}</tbody></table></div>
+        <p className="muted small">Dans Stripe, un lien de paiement par ligne, au prix de la grille ci-dessus. Pour l'accès joueurs, coche « Les clients peuvent ajuster la quantité » : une unité = un joueur pour la saison, et le club saisit son effectif. Dans « Après le paiement », la même redirection que pour les formules. Un club qui prend la saison + les accès joueurs paie en deux fois, dans l'ordre affiché sur sa page de confirmation.</p>
+        <p className="muted small">Le paiement par carte n'ouvre rien tout seul : la demande reste dans « À traiter » avec la mention du paiement, tu vérifies l'encaissement dans Stripe, tu émets la facture au nom du club, puis tu ouvres sa saison dans l'onglet Équipe. C'est voulu — la date de début et le calendrier du club se règlent avec lui.</p>
       </div></${Card}>
     </div>
     <div className="reg-s" data-reg="suivi" hidden=${cache("suivi")}>
@@ -8235,12 +8266,18 @@ function payLiensManquants(settings) {
   if (!remplis.length) return [];
   return attendus.filter((x) => !/^https:\/\//.test(String(liens[x.cle] || "").trim()));
 }
-/* Liens qui ne correspondent plus a aucune formule en vente : restes des grilles precedentes. */
+/* Liens qui ne correspondent plus a rien de vendable : restes des grilles precedentes. Les liens du
+   forfait Lite en font partie depuis qu'il n'est plus propose (17 novembre 2026) — plus personne ne peut
+   passer commande d'un Lite, donc plus aucun de ces liens ne peut servir ; ils redeviennent utiles si
+   Antoine remet le forfait en vente (reglage « lite.vente »). Les liens de l'offre club, eux, sont
+   attendus : ils ne dependent ni d'une formule ni d'une duree. */
 function payLiensOrphelins(settings) {
   const liens = (settings && settings.pay && settings.pay.links) || {};
   const connus = new Set();
   OFFERS.filter((o) => !o.retired).forEach((o) => DURS.forEach((d) => connus.add(o.id + "_" + d.w)));
-  return Object.keys(liens).filter((k) => !connus.has(k) && !k.startsWith("lite_") && /^https:\/\//.test(String(liens[k] || "").trim()));
+  CLUB_LIGNES.forEach((x) => connus.add("club_" + x.k));
+  const liteVendu = liteOn(settings);
+  return Object.keys(liens).filter((k) => !connus.has(k) && !(liteVendu && k.startsWith("lite_")) && /^https:\/\//.test(String(liens[k] || "").trim()));
 }
 /* Un même lien Stripe collé dans deux cases : un lien n'a qu'un montant, donc au moins une des deux formules
    se paierait au mauvais prix. Les restes d'anciennes grilles ne comptent pas (payLiensOrphelins les signale). */
@@ -8354,7 +8391,7 @@ function PartenaireBanner({ settings, profile }) {
   </section>`;
 }
 function clubConfidTxt() {
-  return "Quand un club remplit le formulaire de l'offre club sur le site, le vendeur reçoit ce que le club a écrit : nom du club, sport, nombre de joueurs, nom et coordonnées de la personne à contacter, et son message. Ces données servent uniquement à répondre à la demande et à établir un devis (base : mesures précontractuelles et intérêt légitime à répondre à une sollicitation). Elles ne concernent pas les joueurs, ne sont pas croisées avec les dossiers des clients, et sont supprimées 3 ans après le dernier contact — tout de suite sur simple demande (voir « Tes droits »). Aucune prospection automatisée n'est faite à partir de ce formulaire.";
+  return "Quand un club remplit le formulaire de l'offre club sur le site, le vendeur reçoit ce que le club a écrit : nom du club, sport, nombre de joueurs, nom et coordonnées de la personne à contacter, son message et la façon dont il souhaite payer. Ces données servent uniquement à répondre à la demande et à établir un devis (base : mesures précontractuelles et intérêt légitime à répondre à une sollicitation). Elles ne concernent pas les joueurs, ne sont pas croisées avec les dossiers des clients, et sont supprimées 3 ans après le dernier contact — tout de suite sur simple demande (voir « Tes droits »). Aucune prospection automatisée n'est faite à partir de ce formulaire.";
 }
 function clubCgvTxt(settings) {
   const c = CLUB.semCycle || 6;
@@ -8362,9 +8399,9 @@ function clubCgvTxt(settings) {
     offre: "L'offre club est vendue à un club (association ou société) pour ses propres équipes, et non à un particulier. Elle donne accès dans l'application à la programmation physique d'une saison d'équipe — chaque séance avec son thème, ses activités et leurs durées, le minuteur de séance, les séances à télécharger au format PowerPoint, la bibliothèque d'exercices, les fiches terrain et les tests — pour la saison complète ou pour un ou plusieurs cycles de " + c + " semaines, posée sur les jours d'entraînement, l'horaire et le jour de match du club à partir de la date de début convenue. L'accès joueurs, s'il est pris, ouvre à chaque joueur désigné par le club un compte qui affiche la séance d'équipe du jour et son programme individuel.",
     charge: "Le club encadre lui-même ses séances : il reste responsable de l'encadrement, de la santé de ses joueurs, des certificats médicaux et du respect des consignes. L'offre club ne comprend ni présence sur le terrain ni suivi individuel des joueurs par le vendeur ; ce suivi passe par l'accès joueurs et les formules individuelles.",
     usage: "La programmation est fournie pour les équipes du club et pour la durée achetée. Elle ne peut être ni revendue, ni diffusée hors du club, ni réutilisée par un autre club ou dans une offre concurrente (article 12).",
-    pro: "Le club contracte pour son activité : le droit de rétractation de 14 jours de l'article 8, réservé aux consommateurs, ne s'applique pas. Le devis accepté et la facture tiennent lieu de contrat. Sauf accord écrit différent, le paiement se fait par virement à 30 jours à compter de la facture. En cas de retard, sont dues de plein droit des pénalités au taux de refinancement de la Banque centrale européenne majoré de 10 points et l'indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du code de commerce).",
+    pro: "Le club contracte pour son activité : le droit de rétractation de 14 jours de l'article 8, réservé aux consommateurs, ne s'applique pas. Le devis accepté et la facture tiennent lieu de contrat. Le paiement se fait au choix du club par carte bancaire au moment de la commande, quand ce moyen lui est proposé en ligne, ou par virement à 30 jours à compter de la facture ; dans les deux cas une facture est émise au nom du club, et l'accès est ouvert à réception du paiement. En cas de retard, sont dues de plein droit des pénalités au taux de refinancement de la Banque centrale européenne majoré de 10 points et l'indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du code de commerce).",
     prix: "Offre club (article 2 bis) : " + eur(clubPrice(settings, "saison")) + " la saison complète, " + eur(clubPrice(settings, "cycle")) + " le cycle de " + c
-      + " semaines, " + eur(clubPrice(settings, "joueur")) + " par joueur et par saison pour l'accès joueurs (à partir de " + plural(clubMinJ(settings), "joueur") + "), sur devis et sans abonnement.",
+      + " semaines, " + eur(clubPrice(settings, "joueur")) + " par joueur et par saison pour l'accès joueurs (à partir de " + plural(clubMinJ(settings), "joueur") + "), sur devis, payables par carte bancaire ou par virement, sans abonnement ni reconduction.",
   };
 }
 /* offre « premier club » : un geste de lancement, borné et daté, qu'Antoine peut couper d'un bouton */
@@ -8380,6 +8417,57 @@ function pionniersLive(settings) {
   return p && p.on === true && p.code && Number(p.pct) > 0 && (!p.untilMs || Date.now() <= p.untilMs) ? p : null;
 }
 function clubMinJ(settings) { const v = Number((settings && settings.club && settings.club.minJ) || CLUB.minJ || 15); return Number.isFinite(v) && v > 0 ? Math.round(v) : 15; }
+/* ---------- paiement de l'offre club ----------
+   Un club achetait seulement sur devis : il attendait le devis, puis payait par virement à 30 jours. Pour un
+   petit club qui veut démarrer tout de suite, c'était un mur — et pour Antoine, de la trésorerie qui arrive
+   un mois plus tard. Le devis reste la voie normale (la facture a besoin de l'identité de l'acheteur, et
+   l'accès joueurs dépend de l'effectif), mais le club peut maintenant payer par carte juste après sa
+   demande : les liens Stripe sont collés dans « Offres & réglages », un par ligne de la grille.
+   Les clés vivent dans settings.pay.links, comme les formules individuelles : « club_saison », « club_cycle »
+   et « club_joueur ». Rien de nouveau à installer côté Antoine, c'est le même tableau de liens. */
+/* « n » nomme la ligne dans les réglages d'Antoine ; « p » la nomme dans la phrase du club (« Payer la
+   saison complète »), parce qu'un titre mis en minuscules au milieu d'une phrase donne des boutons
+   bancals (« Payer accès joueurs »). */
+const CLUB_LIGNES = [{ k: "saison", n: "La saison complète", p: "la saison complète" }, { k: "cycle", n: "Un cycle", p: "le cycle" }, { k: "joueur", n: "Accès joueurs (par joueur)", p: "les accès joueurs" }];
+function clubPayLink(settings, k) {
+  const l = settings && settings.pay && settings.pay.links && settings.pay.links["club_" + k];
+  return l && /^https:\/\//.test(String(l).trim()) ? String(l).trim() : null;
+}
+/* ce qu'une demande doit payer : la saison ou le cycle, et l'accès joueurs quand il est demandé.
+   Le nombre de joueurs facturé ne descend jamais sous le minimum de la grille (clubMinJ). */
+function clubLignesDe(settings, offre, joueurs) {
+  const k = offre === "cycle" ? "cycle" : "saison";
+  const l0 = CLUB_LIGNES.find((x) => x.k === k) || {};
+  const base = [{ k, n: l0.n, p: l0.p, q: 1, pu: clubPrice(settings, k), total: clubPrice(settings, k) }];
+  if (offre !== "joueurs") return base;
+  const nj = Math.max(Math.round(Number(joueurs) || 0), clubMinJ(settings));
+  const pu = clubPrice(settings, "joueur") || 0;
+  const lj = CLUB_LIGNES.find((x) => x.k === "joueur") || {};
+  return [...base, { k: "joueur", n: "Accès joueurs", p: lj.p, q: nj, pu, total: nj * pu }];
+}
+function clubTotal(settings, offre, joueurs) { return clubLignesDe(settings, offre, joueurs).reduce((n, l) => n + (Number(l.total) || 0), 0); }
+/* payable par carte seulement si TOUTES les lignes de la demande ont leur lien : moitié par carte, moitié
+   par virement, ce serait deux factures et une confusion de plus pour le club comme pour la comptabilité. */
+function clubPayable(settings, offre, joueurs) {
+  const lignes = clubLignesDe(settings, offre, joueurs);
+  return lignes.every((l) => clubPayLink(settings, l.k)) ? lignes.map((l) => ({ ...l, lien: clubPayLink(settings, l.k) })) : null;
+}
+/* La référence portée au paiement : Antoine retrouve dans Stripe la demande qui l'a déclenché, sans avoir
+   à deviner. Un club n'a pas de compte dans l'application au moment où il paie — c'est la demande elle-même
+   qui sert d'identifiant. */
+function clubStripeUrl(link, id, email) {
+  return link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(("club__" + String(id || "")).replace(/[^A-Za-z0-9_-]/g, ""))
+    + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+}
+/* Contrôle, même esprit que payLiensManquants : on ne reproche rien quand aucun lien n'est collé (c'est
+   alors le devis seul, un choix assumé). Le piège, c'est le trou partiel — la saison payable en ligne et
+   le cycle non, ou l'accès joueurs oublié : le club clique, tombe sur « sur devis » et s'en va. */
+function clubLiensManquants(settings) {
+  if (!clubOn(settings)) return [];
+  const remplis = CLUB_LIGNES.filter((x) => clubPayLink(settings, x.k));
+  if (!remplis.length || remplis.length === CLUB_LIGNES.length) return [];
+  return CLUB_LIGNES.filter((x) => !clubPayLink(settings, x.k)).map((x) => ({ cle: "club_" + x.k, n: x.n, prix: clubPrice(settings, x.k) }));
+}
 function liteLabel(x) { const l = (x && (x.lite || x)) || {}; if (l.mode === "code" || x.kind === "code") return "Lite offert" + (x.weeks ? " · " + durName(x.weeks) : ""); return "Lite " + (l.nutri ? "+ Nutrition " : "") + (l.period === "an" ? "annuel" : "mensuel") + (l.mode === "abo" ? " (abonnement)" : " (paiement d'avance)"); }
 function litePer(period) { return period === "an" ? "an" : "mois"; }
 function orderLink(settings, o) { return o.offer === "lite" ? payLinkOf(settings, "lite", o.period + "_" + o.mode + (o.nutri ? "_n" : "")) : payLinkOf(settings, o.offer, o.weeks); }
@@ -16055,30 +16143,50 @@ function PublicCancel({ settings, onLogin }) {
    presque tout se fait sur devis, et un petit club veut connaître le prix avant d'écrire. */
 const CLUB_OFFRES = [{ v: "saison", n: "La saison complète" }, { v: "cycle", n: "Un cycle pour essayer" }, { v: "joueurs", n: "Saison + accès joueurs" }];
 function ClubDevis({ settings, onClose }) {
-  const [f, setF] = useState({ club: "", sport: "", joueurs: "", name: "", email: "", tel: "", offre: "saison", msg: "" });
+  const [f, setF] = useState({ club: "", sport: "", joueurs: "", name: "", email: "", tel: "", offre: "saison", msg: "", pay: "carte" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState(null);
   const L = legalInfo(settings);
   const ok = f.club.trim().length >= 2 && f.name.trim().length >= 2 && /^\S+@\S+\.\S+$/.test(f.email.trim());
+  /* le club paie par carte si toutes les lignes de SA demande ont leur lien : la saison seule, le cycle
+     seul, ou la saison et les accès joueurs. Sinon, c'est le devis — et on ne lui propose rien qu'il ne
+     puisse faire. */
+  const payable = clubPayable(settings, f.offre, f.joueurs);
   const recap = (d) => ["DEMANDE DE DEVIS — OFFRE CLUB", "", L.marque + " — " + L.editeur + (L.siret ? " — SIRET " + L.siret : ""), L.email, "",
     "Envoyée le : " + new Date(d.at).toLocaleString("fr-FR"), "Club : " + d.club, "Sport : " + (d.sport || "—"), "Joueurs : " + (d.joueurs || "—"),
     "Contact : " + d.name + " — " + d.email + (d.tel ? " — " + d.tel : ""), "Demande : " + ((CLUB_OFFRES.find((o) => o.v === d.offre) || {}).n || d.offre),
-    d.msg ? "Message : " + d.msg : "", "", "Prix affichés au moment de la demande : " + eur(clubPrice(settings, "saison")) + " la saison, " + eur(clubPrice(settings, "cycle")) + " le cycle, "
+    d.msg ? "Message : " + d.msg : "", "Paiement : " + (d.pay === "carte" ? "par carte bancaire, en ligne" : "par virement, après devis et facture"), "",
+    "Montant de la demande : " + eur(clubTotal(settings, d.offre, d.joueurs)),
+    "Prix affichés au moment de la demande : " + eur(clubPrice(settings, "saison")) + " la saison, " + eur(clubPrice(settings, "cycle")) + " le cycle, "
       + eur(clubPrice(settings, "joueur")) + " par joueur et par saison. Devis ferme à venir."].filter(Boolean).join("\n");
   const send = async () => {
     setBusy(true); setErr("");
     try {
       const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
       const d = { at: nowISO(), club: f.club.trim().slice(0, 100), sport: f.sport.trim().slice(0, 40), joueurs: clamp(Math.round(num(f.joueurs) || 0), 0, 200),
-        name: f.name.trim().slice(0, 100), email: f.email.trim().toLowerCase().slice(0, 200), tel: f.tel.trim().slice(0, 30), offre: f.offre, msg: f.msg.trim().slice(0, 800), done: false };
+        name: f.name.trim().slice(0, 100), email: f.email.trim().toLowerCase().slice(0, 200), tel: f.tel.trim().slice(0, 30), offre: f.offre, msg: f.msg.trim().slice(0, 800),
+        pay: payable && f.pay === "carte" ? "carte" : "devis", done: false };
       await window.SITE.fs.doc("demandes_club/" + id).set(d);
-      setDone(d);
+      setDone({ ...d, id });
     } catch (e) { setErr("Envoi impossible : vérifie ta connexion, ou écris à " + (L.email || "Antoine") + "."); } finally { setBusy(false); }
   };
-  if (done) return html`<div className="stack"><div className="alert okb" role="status"><div><b>Demande reçue</b>
-    <p>${L.editeur} te répond avec un devis, sous 48 h ouvrées. Rien n'est engagé : le devis fixe le prix, le périmètre et la date de début, et c'est toi qui décides ensuite.</p></div></div>
-    <button type="button" className="linkbtn" onClick=${() => saveText("demande-devis-club.txt", recap(done))}>Télécharger le récapitulatif</button></div>`;
+  if (done) {
+    /* paiement par carte : une ligne par paiement, dans l'ordre, avec son montant. Deux paiements quand le
+       club prend la saison ET les accès joueurs : un lien Stripe ne porte qu'un seul prix, et l'accès
+       joueurs se compte à l'unité. On le dit, plutôt que de le laisser découvrir. */
+    const lignes = done.pay === "carte" ? clubPayable(settings, done.offre, done.joueurs) : null;
+    return html`<div className="stack"><div className="alert okb" role="status"><div><b>Demande reçue</b>
+      <p>${lignes ? L.editeur + " a reçu ta demande et t'enverra ta facture au nom du club. Tu peux payer tout de suite par carte, ou attendre son devis : rien n'est engagé tant que tu n'as pas payé."
+        : L.editeur + " te répond avec un devis, sous 48 h ouvrées. Rien n'est engagé : le devis fixe le prix, le périmètre et la date de début, et c'est toi qui décides ensuite."}</p></div></div>
+      ${lignes ? html`<div className="stack">
+        ${lignes.length > 1 ? html`<p className="small">${"Deux paiements, dans cet ordre : " + lignes.map((l) => l.p + " (" + eur(l.total) + ")").join(", puis ") + ". Total : " + eur(clubTotal(settings, done.offre, done.joueurs)) + "."}</p>` : null}
+        ${lignes.map((l) => html`<a key=${l.k} className="btn" href=${clubStripeUrl(l.lien, done.id, done.email)} target="_blank" rel="noopener">${"Payer " + l.p + " — " + eur(l.total)}</a>`)}
+        ${lignes.some((l) => l.k === "joueur") ? html`<p className="muted small">${"Sur la page de paiement des accès joueurs, indique " + plural(lignes.find((l) => l.k === "joueur").q, "accès") + " : une unité = un joueur pour la saison."}</p>` : null}
+        <p className="muted small">${"Paiement sécurisé par Stripe. Ta saison s'ouvre une fois le paiement reçu : " + L.editeur + " te recontacte pour ta date de début, tes jours d'entraînement et tes codes d'accès."}</p>
+      </div>` : null}
+      <button type="button" className="linkbtn" onClick=${() => saveText("demande-devis-club.txt", recap(done))}>Télécharger le récapitulatif</button></div>`;
+  }
   return html`<div className="stack form">
     <p className="small">Dis-moi l'essentiel : je réponds avec un devis et, si tu veux, un cycle d'exemple à regarder avant de décider.</p>
     <div className="row2"><${Field} label="Nom du club" id="cd-c"><input id="cd-c" value=${f.club} onChange=${(e) => setF({ ...f, club: e.target.value })} placeholder="US Exemple Rugby" /></${Field}>
@@ -16089,9 +16197,12 @@ function ClubDevis({ settings, onClose }) {
       <${Field} label="Ton e-mail" id="cd-e"><input id="cd-e" type="email" value=${f.email} onChange=${(e) => setF({ ...f, email: e.target.value })} /></${Field}></div>
     <${Field} label="Téléphone (facultatif)" id="cd-t"><input id="cd-t" value=${f.tel} onChange=${(e) => setF({ ...f, tel: e.target.value })} /></${Field}>
     <${Field} label="Ta situation, en deux lignes (facultatif)" id="cd-m" hint="Effectif, jours d'entraînement, ce que tu cherches à améliorer."><textarea id="cd-m" rows="3" value=${f.msg} onChange=${(e) => setF({ ...f, msg: e.target.value })}></textarea></${Field}>
+    ${payable ? html`<${Field} label="Comment tu veux payer" hint="Dans les deux cas, tu reçois une facture au nom de ton club, et rien n'est prélevé automatiquement ensuite.">
+      <${Seg} id="cd-p" options=${[{ v: "carte", n: "Par carte, tout de suite" }, { v: "devis", n: "Sur devis, par virement" }]} value=${f.pay} onChange=${(v) => setF({ ...f, pay: v })} /></${Field}>
+      <p className="muted small">${f.pay === "carte" ? "Le bouton de paiement s'affiche dès que ta demande est envoyée : " + eur(clubTotal(settings, f.offre, f.joueurs)) + " pour ce que tu as choisi." : "Devis sous 48 h ouvrées, puis virement à 30 jours à compter de la facture."}</p>` : null}
     ${err ? html`<p className="small warn-t" role="alert">${err}</p>` : null}
     <p className="muted small">Ce que je reçois : ce que tu écris ici, rien de plus. Aucune donnée de joueur. Supprimé 3 ans après le dernier contact, ou tout de suite si tu le demandes.</p>
-    <${Btn} block onClick=${send} disabled=${!ok || busy}>${busy ? "Envoi…" : "Demander un devis"}</${Btn}>
+    <${Btn} block onClick=${send} disabled=${!ok || busy}>${busy ? "Envoi…" : payable && f.pay === "carte" ? "Envoyer et payer" : "Demander un devis"}</${Btn}>
   </div>`;
 }
 function ClubSection({ settings, onDevis }) {
@@ -16114,8 +16225,9 @@ function ClubSection({ settings, onDevis }) {
     </div>
     ${clubPionnier(settings) ? html`<div className="alert gold"><div><b>${clubPionnier(settings).titre}</b><p>${clubPionnier(settings).texte}</p></div></div>` : null}
     <ul className="rlist small">${(CLUB.quoi || []).map((t, i) => html`<li key=${i}><span>${t}</span></li>`)}</ul>
-    <p className="muted small">${tvaLine(settings)}. ${CLUB.nonInclus} Vente entre professionnels : devis, virement et facture, sans abonnement ni reconduction (article 2 bis des conditions de vente).</p>
-    <div className="btnrow center"><${Btn} onClick=${onDevis}>Demander un devis</${Btn}></div>
+    <p className="muted small">${tvaLine(settings)}. ${CLUB.nonInclus} Vente entre professionnels : facture au nom du club, sans abonnement ni reconduction, payable par carte au moment de la commande ou par virement après devis (article 2 bis des conditions de vente).</p>
+    <div className="btnrow center"><${Btn} onClick=${onDevis}>${clubPayable(settings, "saison", 0) ? "Demander un devis ou payer en ligne" : "Demander un devis"}</${Btn}></div>
+    ${clubPayable(settings, "saison", 0) ? html`<p className="muted small center">Deux minutes : tu dis qui tu es et ce que tu veux, puis tu paies par carte ou tu attends le devis.</p>` : null}
   </section>`;
 }
 /* lien d'offre : ?code=XXXX est gardé jusqu'à la fin de l'inscription */
@@ -16247,7 +16359,7 @@ function Landing() {
       <p className="small">Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.</p>
       <div className="btnrow"><${Btn} onClick=${() => { setContact(false); setAuth("signup"); }}>Créer mon compte et t'écrire</${Btn}><${Btn} kind="ghost" onClick=${() => { setContact(false); setAuth("login"); }}>J'ai déjà un compte</${Btn}></div>
       ${contactItems(coach).length ? html`<p className="muted small">Tu peux aussi m'écrire sur Instagram :</p><${ContactLinks} coach=${coach} />` : null}</div>` : null}</${Modal}>
-    <${Modal} open=${club} title="Offre club : demander un devis" onClose=${() => setClub(false)}>${club ? html`<${ClubDevis} settings=${settings} onClose=${() => setClub(false)} />` : null}</${Modal}>
+    <${Modal} open=${club} title=${clubPayable(settings, "saison", 0) ? "Offre club : devis ou paiement" : "Offre club : demander un devis"} onClose=${() => setClub(false)}>${club ? html`<${ClubDevis} settings=${settings} onClose=${() => setClub(false)} />` : null}</${Modal}>
     <${Modal} open=${cancel} title="Résilier votre contrat" onClose=${() => setCancel(false)}>${cancel ? html`<${PublicCancel} settings=${settings} onLogin=${() => { setCancel(false); setAuth("login"); }} />` : null}</${Modal}>
     <${Modal} open=${!!auth} title=${auth === "login" ? "Connexion" : "Créer mon compte"} onClose=${() => setAuth(null)}>${auth ? html`<${AuthPanel} mode0=${auth} onClose=${() => setAuth(null)} />` : null}</${Modal}>
     <${LegalModal} open=${!!legal} kind0=${legal || "cgv"} settings=${settings} onClose=${() => { setLegal(null); try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }} />

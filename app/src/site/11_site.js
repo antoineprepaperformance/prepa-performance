@@ -138,30 +138,50 @@ function PublicCancel({ settings, onLogin }) {
    presque tout se fait sur devis, et un petit club veut connaître le prix avant d'écrire. */
 const CLUB_OFFRES = [{ v: "saison", n: "La saison complète" }, { v: "cycle", n: "Un cycle pour essayer" }, { v: "joueurs", n: "Saison + accès joueurs" }];
 function ClubDevis({ settings, onClose }) {
-  const [f, setF] = useState({ club: "", sport: "", joueurs: "", name: "", email: "", tel: "", offre: "saison", msg: "" });
+  const [f, setF] = useState({ club: "", sport: "", joueurs: "", name: "", email: "", tel: "", offre: "saison", msg: "", pay: "carte" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState(null);
   const L = legalInfo(settings);
   const ok = f.club.trim().length >= 2 && f.name.trim().length >= 2 && /^\S+@\S+\.\S+$/.test(f.email.trim());
+  /* le club paie par carte si toutes les lignes de SA demande ont leur lien : la saison seule, le cycle
+     seul, ou la saison et les accès joueurs. Sinon, c'est le devis — et on ne lui propose rien qu'il ne
+     puisse faire. */
+  const payable = clubPayable(settings, f.offre, f.joueurs);
   const recap = (d) => ["DEMANDE DE DEVIS — OFFRE CLUB", "", L.marque + " — " + L.editeur + (L.siret ? " — SIRET " + L.siret : ""), L.email, "",
     "Envoyée le : " + new Date(d.at).toLocaleString("fr-FR"), "Club : " + d.club, "Sport : " + (d.sport || "—"), "Joueurs : " + (d.joueurs || "—"),
     "Contact : " + d.name + " — " + d.email + (d.tel ? " — " + d.tel : ""), "Demande : " + ((CLUB_OFFRES.find((o) => o.v === d.offre) || {}).n || d.offre),
-    d.msg ? "Message : " + d.msg : "", "", "Prix affichés au moment de la demande : " + eur(clubPrice(settings, "saison")) + " la saison, " + eur(clubPrice(settings, "cycle")) + " le cycle, "
+    d.msg ? "Message : " + d.msg : "", "Paiement : " + (d.pay === "carte" ? "par carte bancaire, en ligne" : "par virement, après devis et facture"), "",
+    "Montant de la demande : " + eur(clubTotal(settings, d.offre, d.joueurs)),
+    "Prix affichés au moment de la demande : " + eur(clubPrice(settings, "saison")) + " la saison, " + eur(clubPrice(settings, "cycle")) + " le cycle, "
       + eur(clubPrice(settings, "joueur")) + " par joueur et par saison. Devis ferme à venir."].filter(Boolean).join("\n");
   const send = async () => {
     setBusy(true); setErr("");
     try {
       const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
       const d = { at: nowISO(), club: f.club.trim().slice(0, 100), sport: f.sport.trim().slice(0, 40), joueurs: clamp(Math.round(num(f.joueurs) || 0), 0, 200),
-        name: f.name.trim().slice(0, 100), email: f.email.trim().toLowerCase().slice(0, 200), tel: f.tel.trim().slice(0, 30), offre: f.offre, msg: f.msg.trim().slice(0, 800), done: false };
+        name: f.name.trim().slice(0, 100), email: f.email.trim().toLowerCase().slice(0, 200), tel: f.tel.trim().slice(0, 30), offre: f.offre, msg: f.msg.trim().slice(0, 800),
+        pay: payable && f.pay === "carte" ? "carte" : "devis", done: false };
       await window.SITE.fs.doc("demandes_club/" + id).set(d);
-      setDone(d);
+      setDone({ ...d, id });
     } catch (e) { setErr("Envoi impossible : vérifie ta connexion, ou écris à " + (L.email || "Antoine") + "."); } finally { setBusy(false); }
   };
-  if (done) return html`<div className="stack"><div className="alert okb" role="status"><div><b>Demande reçue</b>
-    <p>${L.editeur} te répond avec un devis, sous 48 h ouvrées. Rien n'est engagé : le devis fixe le prix, le périmètre et la date de début, et c'est toi qui décides ensuite.</p></div></div>
-    <button type="button" className="linkbtn" onClick=${() => saveText("demande-devis-club.txt", recap(done))}>Télécharger le récapitulatif</button></div>`;
+  if (done) {
+    /* paiement par carte : une ligne par paiement, dans l'ordre, avec son montant. Deux paiements quand le
+       club prend la saison ET les accès joueurs : un lien Stripe ne porte qu'un seul prix, et l'accès
+       joueurs se compte à l'unité. On le dit, plutôt que de le laisser découvrir. */
+    const lignes = done.pay === "carte" ? clubPayable(settings, done.offre, done.joueurs) : null;
+    return html`<div className="stack"><div className="alert okb" role="status"><div><b>Demande reçue</b>
+      <p>${lignes ? L.editeur + " a reçu ta demande et t'enverra ta facture au nom du club. Tu peux payer tout de suite par carte, ou attendre son devis : rien n'est engagé tant que tu n'as pas payé."
+        : L.editeur + " te répond avec un devis, sous 48 h ouvrées. Rien n'est engagé : le devis fixe le prix, le périmètre et la date de début, et c'est toi qui décides ensuite."}</p></div></div>
+      ${lignes ? html`<div className="stack">
+        ${lignes.length > 1 ? html`<p className="small">${"Deux paiements, dans cet ordre : " + lignes.map((l) => l.p + " (" + eur(l.total) + ")").join(", puis ") + ". Total : " + eur(clubTotal(settings, done.offre, done.joueurs)) + "."}</p>` : null}
+        ${lignes.map((l) => html`<a key=${l.k} className="btn" href=${clubStripeUrl(l.lien, done.id, done.email)} target="_blank" rel="noopener">${"Payer " + l.p + " — " + eur(l.total)}</a>`)}
+        ${lignes.some((l) => l.k === "joueur") ? html`<p className="muted small">${"Sur la page de paiement des accès joueurs, indique " + plural(lignes.find((l) => l.k === "joueur").q, "accès") + " : une unité = un joueur pour la saison."}</p>` : null}
+        <p className="muted small">${"Paiement sécurisé par Stripe. Ta saison s'ouvre une fois le paiement reçu : " + L.editeur + " te recontacte pour ta date de début, tes jours d'entraînement et tes codes d'accès."}</p>
+      </div>` : null}
+      <button type="button" className="linkbtn" onClick=${() => saveText("demande-devis-club.txt", recap(done))}>Télécharger le récapitulatif</button></div>`;
+  }
   return html`<div className="stack form">
     <p className="small">Dis-moi l'essentiel : je réponds avec un devis et, si tu veux, un cycle d'exemple à regarder avant de décider.</p>
     <div className="row2"><${Field} label="Nom du club" id="cd-c"><input id="cd-c" value=${f.club} onChange=${(e) => setF({ ...f, club: e.target.value })} placeholder="US Exemple Rugby" /></${Field}>
@@ -172,9 +192,12 @@ function ClubDevis({ settings, onClose }) {
       <${Field} label="Ton e-mail" id="cd-e"><input id="cd-e" type="email" value=${f.email} onChange=${(e) => setF({ ...f, email: e.target.value })} /></${Field}></div>
     <${Field} label="Téléphone (facultatif)" id="cd-t"><input id="cd-t" value=${f.tel} onChange=${(e) => setF({ ...f, tel: e.target.value })} /></${Field}>
     <${Field} label="Ta situation, en deux lignes (facultatif)" id="cd-m" hint="Effectif, jours d'entraînement, ce que tu cherches à améliorer."><textarea id="cd-m" rows="3" value=${f.msg} onChange=${(e) => setF({ ...f, msg: e.target.value })}></textarea></${Field}>
+    ${payable ? html`<${Field} label="Comment tu veux payer" hint="Dans les deux cas, tu reçois une facture au nom de ton club, et rien n'est prélevé automatiquement ensuite.">
+      <${Seg} id="cd-p" options=${[{ v: "carte", n: "Par carte, tout de suite" }, { v: "devis", n: "Sur devis, par virement" }]} value=${f.pay} onChange=${(v) => setF({ ...f, pay: v })} /></${Field}>
+      <p className="muted small">${f.pay === "carte" ? "Le bouton de paiement s'affiche dès que ta demande est envoyée : " + eur(clubTotal(settings, f.offre, f.joueurs)) + " pour ce que tu as choisi." : "Devis sous 48 h ouvrées, puis virement à 30 jours à compter de la facture."}</p>` : null}
     ${err ? html`<p className="small warn-t" role="alert">${err}</p>` : null}
     <p className="muted small">Ce que je reçois : ce que tu écris ici, rien de plus. Aucune donnée de joueur. Supprimé 3 ans après le dernier contact, ou tout de suite si tu le demandes.</p>
-    <${Btn} block onClick=${send} disabled=${!ok || busy}>${busy ? "Envoi…" : "Demander un devis"}</${Btn}>
+    <${Btn} block onClick=${send} disabled=${!ok || busy}>${busy ? "Envoi…" : payable && f.pay === "carte" ? "Envoyer et payer" : "Demander un devis"}</${Btn}>
   </div>`;
 }
 function ClubSection({ settings, onDevis }) {
@@ -197,8 +220,9 @@ function ClubSection({ settings, onDevis }) {
     </div>
     ${clubPionnier(settings) ? html`<div className="alert gold"><div><b>${clubPionnier(settings).titre}</b><p>${clubPionnier(settings).texte}</p></div></div>` : null}
     <ul className="rlist small">${(CLUB.quoi || []).map((t, i) => html`<li key=${i}><span>${t}</span></li>`)}</ul>
-    <p className="muted small">${tvaLine(settings)}. ${CLUB.nonInclus} Vente entre professionnels : devis, virement et facture, sans abonnement ni reconduction (article 2 bis des conditions de vente).</p>
-    <div className="btnrow center"><${Btn} onClick=${onDevis}>Demander un devis</${Btn}></div>
+    <p className="muted small">${tvaLine(settings)}. ${CLUB.nonInclus} Vente entre professionnels : facture au nom du club, sans abonnement ni reconduction, payable par carte au moment de la commande ou par virement après devis (article 2 bis des conditions de vente).</p>
+    <div className="btnrow center"><${Btn} onClick=${onDevis}>${clubPayable(settings, "saison", 0) ? "Demander un devis ou payer en ligne" : "Demander un devis"}</${Btn}></div>
+    ${clubPayable(settings, "saison", 0) ? html`<p className="muted small center">Deux minutes : tu dis qui tu es et ce que tu veux, puis tu paies par carte ou tu attends le devis.</p>` : null}
   </section>`;
 }
 /* lien d'offre : ?code=XXXX est gardé jusqu'à la fin de l'inscription */
@@ -330,7 +354,7 @@ function Landing() {
       <p className="small">Une question sur un programme, une formule ou ta situation ? Écris-moi dans la messagerie de l'application : crée ton compte gratuit (une minute, sans engagement ni paiement), puis touche la bulle en haut à droite de ton espace.</p>
       <div className="btnrow"><${Btn} onClick=${() => { setContact(false); setAuth("signup"); }}>Créer mon compte et t'écrire</${Btn}><${Btn} kind="ghost" onClick=${() => { setContact(false); setAuth("login"); }}>J'ai déjà un compte</${Btn}></div>
       ${contactItems(coach).length ? html`<p className="muted small">Tu peux aussi m'écrire sur Instagram :</p><${ContactLinks} coach=${coach} />` : null}</div>` : null}</${Modal}>
-    <${Modal} open=${club} title="Offre club : demander un devis" onClose=${() => setClub(false)}>${club ? html`<${ClubDevis} settings=${settings} onClose=${() => setClub(false)} />` : null}</${Modal}>
+    <${Modal} open=${club} title=${clubPayable(settings, "saison", 0) ? "Offre club : devis ou paiement" : "Offre club : demander un devis"} onClose=${() => setClub(false)}>${club ? html`<${ClubDevis} settings=${settings} onClose=${() => setClub(false)} />` : null}</${Modal}>
     <${Modal} open=${cancel} title="Résilier votre contrat" onClose=${() => setCancel(false)}>${cancel ? html`<${PublicCancel} settings=${settings} onLogin=${() => { setCancel(false); setAuth("login"); }} />` : null}</${Modal}>
     <${Modal} open=${!!auth} title=${auth === "login" ? "Connexion" : "Créer mon compte"} onClose=${() => setAuth(null)}>${auth ? html`<${AuthPanel} mode0=${auth} onClose=${() => setAuth(null)} />` : null}</${Modal}>
     <${LegalModal} open=${!!legal} kind0=${legal || "cgv"} settings=${settings} onClose=${() => { setLegal(null); try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }} />
